@@ -1,0 +1,20 @@
+name = "coloring_triangle_free"
+version = "0.1.0"
+defaultTargets = ["ColoringTriangleFree"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Verbatim, unmodified copy of the library of the 5/4 paper
+# (papers/rapid_mixing_coloring_below_five_quarters/lean); imported for its general lemmas.
+[[lean_lib]]
+name = "ColoringFiveQuarters"
+
+[[lean_lib]]
+name = "ColoringTriangleFree"
+
+[[lean_exe]]
+name = "checkslab"
+root = "CheckSlab"

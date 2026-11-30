@@ -1,0 +1,10 @@
+.lake/
+lake-packages/
+build/
+*.olean
+*.ilean
+__pycache__/
+.DS_Store
+lean/.lake
+lean/run_logs/
+lean/run_logs_driver.out
