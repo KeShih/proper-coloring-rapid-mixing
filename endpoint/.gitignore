@@ -4,3 +4,5 @@
 *.ilean
 *.trace
 *.ndjson
+# The small Nat.mod control is required for offline verification.
+!/verification/arena33/init-mod.ndjson

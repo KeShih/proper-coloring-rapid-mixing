@@ -2,7 +2,7 @@
 
 This repository contains the machine-checked **Lean 4** formalizations and verification artifacts for [`hexagon:2612.00325`](https://hexagonmath.org/abs/2612.00325):
 
-- **[`endpoint/`](endpoint/)** (**Version 2** — *A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*, [`hexagon:2612.00325v2`](https://hexagonmath.org/abs/2612.00325)): end-to-end Lean 4 proof (`v4.33.1` and native `v4.36.0` port, **only Lean's three standard axioms**, zero `sorry`, zero `native_decide`) of Jerrum's conjecture (1995) on rapid mixing for all $q \ge \Delta + 2$, verified via `Comparator` and six independent Lean kernel implementations.
+- **[`endpoint/`](endpoint/)** (**Version 2** — *A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*, [`hexagon:2612.00325v2`](https://hexagonmath.org/abs/2612.00325)): end-to-end Lean 4 proof (`v4.33.1` and native `v4.36.0` port, **only Lean's three standard axioms**, zero `sorry`, zero `native_decide`) of Jerrum's conjecture (1995) on rapid mixing for all $q \ge \Delta + 2$, checked with `Comparator` and six checker programs.
 - **[`lean/`](lean/) & [`verification/`](verification/)** (**Version 1** — *Glauber Dynamics for Graph Colorings Near the Maximum Degree*, [`hexagon:2612.00325v1`](https://hexagonmath.org/abs/2612.00325v1)): $\Omega(1/n)$ spectral-gap formalization for general graphs at $q \ge 1.1555\,\Delta$ and triangle-free list colorings at $|L_v| \ge \deg(v) + \varepsilon\Delta$, together with C++ interval-arithmetic verification.
 
 ---
@@ -30,7 +30,7 @@ example : Endpoint.Statement.{u} := Endpoint.polynomial_mixing
 
 ### Multi-Kernel & Comparator Verification
 
-Both the original **Lean 4.33.1** development ([`endpoint/lean/`](endpoint/lean/), `788` project modules, `17,973` declarations, `12,473` theorems) and its native **Lean 4.36.0** port ([`endpoint/lean436/`](endpoint/lean436/), `722` modules) depend **only on Lean's three standard axioms** (`propext`, `Classical.choice`, `Quot.sound`). Both exports passed standalone `Comparator` statement comparison (including stock `lake comparator --paranoid` on Lean 4.36.0) and all six independent kernel checkers inside a Linux `bubblewrap` sandbox:
+Both the original **Lean 4.33.1** development ([`endpoint/lean/`](endpoint/lean/), `788` project modules, `17,973` declarations, `12,473` theorems) and its native **Lean 4.36.0** port ([`endpoint/lean436/`](endpoint/lean436/), `722` modules) depend **only on Lean's three standard axioms** (`propext`, `Classical.choice`, `Quot.sound`). The table summarizes the recorded Linux sandbox runs on precompiled exports. Six checker programs accepted each export in the configurations shown. The two Lean C++ programs share a kernel implementation. For 4.33.1, the successful run used a version-matched Lean4Lean. The [stock 4.36.0 configuration rejected the 4.33.1 export](endpoint/verification/README.md) at `Nat.mod`. The native 4.36.0 port passed stock `lake comparator --paranoid`.
 
 | Verification check | Lean 4.33.1 (`arena33`) | Stock Lean 4.36.0 (`--paranoid`) |
 |---|---|---|
@@ -43,17 +43,22 @@ Both the original **Lean 4.33.1** development ([`endpoint/lean/`](endpoint/lean/
 | `Comparator` statement & axiom check | PASS (`Your solution is okay!`, exit 0) | PASS (`Your solution is okay!`, exit 0) |
 | Negative control (`TheoremA -> True`) | REJECTED ([`control.log`](endpoint/verification/stock/control.log)) | REJECTED ([`negative36.log`](endpoint/lean436/logs/negative36.log)) |
 
-See [`endpoint/VERIFICATION.md`](endpoint/VERIFICATION.md) and [`endpoint/verification/README.md`](endpoint/verification/README.md) for module maps and reproduction instructions:
+### Reproducing Part I
 
-```sh
-cd endpoint/lean
-lake exe cache get
-sh verify.sh
-```
+Run these offline checks from the repository root. They verify the files in the checkout and the recorded 4.33.1 verdicts. They do not invoke Lean.
 
 ```sh
 python3 endpoint/verification/verify.py --compact
+(cd endpoint/lean436 && shasum -a 256 -c SHA256SUMS)
 ```
+
+To build the 4.33.1 development, audit its dependencies and replay project declarations, run
+
+```sh
+(cd endpoint/lean && lake exe cache get && sh verify.sh)
+```
+
+For the proof map, export steps and Linux Comparator runs, see the [reproduction guide](endpoint/README.md). The repository omits the large exports for both versions. Comparator in dual-export mode checks serialized declarations and skips source compilation.
 
 ---
 

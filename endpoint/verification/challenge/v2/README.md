@@ -26,6 +26,7 @@ Use Lean 4.33.1, Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474` and l
 ```sh
 sh build.sh /absolute/path/to/.lake/packages /absolute/path/to/lean4export
 shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c EXPORT_SHA256SUMS
 ```
 
-The script overwrites Negative.lean from Challenge.lean. Its exports `challenge.ndjson` and `negative.ndjson` correspond to the comparator inputs `question.ndjson` and `wrong.ndjson`. The [repeat build](reproduce.log) checked both files byte for byte against those inputs. [SHA256SUMS](SHA256SUMS) records the exact files from the run.
+The script overwrites Negative.lean from Challenge.lean. Its exports `challenge.ndjson` and `negative.ndjson` correspond to the comparator inputs `question.ndjson` and `wrong.ndjson`. The [repeat build](reproduce.log) checked both files byte for byte against those inputs. [SHA256SUMS](SHA256SUMS) covers the checkout. [EXPORT_SHA256SUMS](EXPORT_SHA256SUMS) records both generated exports.

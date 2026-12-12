@@ -29,6 +29,7 @@ With a trusted build of those packages available, copy this directory to a fresh
 sh build.sh /absolute/path/to/.lake/packages
 python3 audit.py challenge.ndjson negative.ndjson
 shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c EXPORT_SHA256SUMS
 ```
 
 The build generates [Negative.lean](Negative.lean) from the positive challenge. Its two outputs are `challenge.ndjson` and `negative.ndjson`. Both include the three theorem targets, the three permitted axioms, and the primitive declarations required by Lean 4.36.0's Lake comparator. The two goal stubs generate the expected warnings in each input. In a separate clean Linux environment, supply the complete solution export and run the following commands with absolute paths to the challenge directory and solution data. Keep any untrusted source build isolated.
@@ -50,4 +51,4 @@ else
 fi
 ```
 
-The exported-input mode compares and checks the supplied files. Bind those files to their source snapshot separately. [SHA256SUMS](SHA256SUMS) records the challenge inputs and outputs for this purpose.
+The exported-input mode compares and checks the supplied files. Bind those files to their source snapshot separately. [SHA256SUMS](SHA256SUMS) covers the checkout. [EXPORT_SHA256SUMS](EXPORT_SHA256SUMS) records both generated exports.

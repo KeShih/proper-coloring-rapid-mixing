@@ -19,7 +19,7 @@ def check(condition, message):
 
 
 def verify_list(manifest, base):
-    for row in manifest.read_text().splitlines():
+    for row in manifest.read_text(encoding="utf-8").splitlines():
         expected, name = row.split("  ", 1)
         file = base / name
         check(file.is_file(), "Missing file " + str(file))
@@ -36,18 +36,21 @@ if (root / "coloring-endpoint.zip").is_file():
           "e91aac8404fb77cedc6cfab9e3a29db161f6f993ffd9f2f9fb92b9739bcb2536",
           "Wrong source release")
 else:
-    check((root.parent / "lean" / "Endpoint" / "Conclusion.lean").is_file(),
-          "Missing unpacked lean/ project")
+    project = root.parent / "lean"
+    verify_list(root / "SOURCE_SHA256SUMS", project)
+    check((project / "comparator.json").read_bytes() == (root / "inputs/targets.json").read_bytes(),
+          "The source checkout uses a different Comparator configuration")
+    print("Verified the Lean 4.33.1 project against the source release manifest.")
 for name in ["challenge/v2/targets.json", "arena33/targets.json"]:
     check((root / name).read_bytes() == (root / "inputs/targets.json").read_bytes(), name)
 if args.compact:
-    print("Compact evidence verified. The three large exports were skipped.")
+    print("Verified compact Lean 4.33.1 evidence. Skipped the three large exports.")
 else:
     verify_list(root / "inputs/EXPORT_SHA256SUMS", args.inputs or root / "inputs")
     print("Verified compact evidence and all three export hashes.")
 for run in ["check", "verdict", "control"]:
     check((root / "stock" / (run + ".exit")).read_text().strip() == "1", run)
-    log = (root / "stock" / (run + ".log")).read_text()
+    log = (root / "stock" / (run + ".log")).read_text(encoding="utf-8")
     if run == "control":
         check("Challenge and solution theorem statement do not match: 'Endpoint.theoremA'" in log, run)
     else:

@@ -88,17 +88,18 @@ automation:
         stock Lean 4.36.0 `lake comparator --paranoid` (official Lean C++ kernel,
         leanchecker-paranoid, Lean4Lean, Nanoda, Con-Leche, Con-Ron).
   notes: >-
-    Proof discovery, Lean 4 formalization, and independent multi-kernel auditing were carried
+    Proof discovery, Lean 4 formalization, and multi-kernel auditing were carried
     out collaboratively with language-model agents under human supervision.
 
 review:
   status: "author-verified"
   notes: >-
-    All 17,973 declarations in the import closure were audited for axiom hygiene and replayed
-    in the Lean kernel; both the Lean 4.33.1 export and the native Lean 4.36.0 port passed
-    Comparator statement comparison (including stock 4.36.0 `lake comparator --paranoid`) and
-    all six independent Lean kernel checkers inside a Linux bubblewrap sandbox, in addition to
-    eight independent AI-assisted audit sessions.
+    The 4.33.1 audit covered 17,973 project declarations. The kernel replay covered
+    17,952, including all 12,473 theorems. It excluded 21 compiler-generated runtime
+    implementations. Six checker programs accepted the exports under Linux bubblewrap
+    with a version-matched Lean4Lean for 4.33.1 and stock Comparator --paranoid for
+    the native 4.36.0 port. The two Lean C++ checkers share a kernel implementation.
+    The export checks skip source compilation. Eight AI-assisted reviews were also conducted.
 
 alignment:
   namespace: "Endpoint"
@@ -111,11 +112,15 @@ alignment:
       lean: "Endpoint.polynomial_mixing"
       module: "endpoint/lean/Endpoint/Conclusion.lean"
       status: "proved"
-    - source: "Corollary 2(i) (reversibility, PSD, and spectral-gap comparison for Metropolis dynamics)"
+    - source: "Corollary 2(i), reversibility and positive semidefiniteness for Metropolis dynamics with q > 0"
+      lean: "ColoringFiveQuarters.metropolis_isRevPSD"
+      module: "endpoint/lean/ColoringFiveQuarters/Consequences.lean"
+      status: "proved"
+    - source: "Auxiliary Metropolis gap comparison assuming a unit-rate gap, Delta > 0 and q >= 5 Delta / 4"
       lean: "ColoringFiveQuarters.metropolis_gap"
       module: "endpoint/lean/ColoringFiveQuarters/Consequences.lean"
       status: "proved"
-    - source: "Greedy existence of proper colorings at surplus >= 2"
+    - source: "Existence of proper list colorings at surplus >= 2"
       lean: "ColoringFiveQuarters.Ω_nonempty"
-      module: "endpoint/lean/ColoringFiveQuarters/Defs.lean"
+      module: "endpoint/lean/ColoringFiveQuarters/Consequences.lean"
       status: "proved"
