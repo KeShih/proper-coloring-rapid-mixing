@@ -2,16 +2,16 @@
 
 This repository contains the machine-checked **Lean 4** formalizations and verification artifacts for [`hexagon:2612.00325`](https://hexagonmath.org/abs/2612.00325):
 
-- **[`endpoint/`](endpoint/)** (**Version 2** — *Glauber Dynamics for Graph Colorings Mixes in Polynomial Time for $q \ge \Delta + 2$*): end-to-end Lean 4 proof (`v4.33.1` and native `v4.36.0` port, **only Lean's three standard axioms**, zero `sorry`, zero `native_decide`) of uniform polynomial mixing for all $q \ge \Delta + 2$, verified via `Comparator` and six independent Lean kernel implementations.
+- **[`endpoint/`](endpoint/)** (**Version 2** — *A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*, [`hexagon:2612.00325v2`](https://hexagonmath.org/abs/2612.00325)): end-to-end Lean 4 proof (`v4.33.1` and native `v4.36.0` port, **only Lean's three standard axioms**, zero `sorry`, zero `native_decide`) of Jerrum's conjecture (1995) on rapid mixing for all $q \ge \Delta + 2$, verified via `Comparator` and six independent Lean kernel implementations.
 - **[`lean/`](lean/) & [`verification/`](verification/)** (**Version 1** — *Glauber Dynamics for Graph Colorings Near the Maximum Degree*, [`hexagon:2612.00325v1`](https://hexagonmath.org/abs/2612.00325v1)): $\Omega(1/n)$ spectral-gap formalization for general graphs at $q \ge 1.1555\,\Delta$ and triangle-free list colorings at $|L_v| \ge \deg(v) + \varepsilon\Delta$, together with C++ interval-arithmetic verification.
 
 ---
 
-## Part I — Uniform Polynomial Mixing for $q \ge \Delta + 2$ ([`endpoint/`](endpoint/), Version 2)
+## Part I — Proof of Jerrum's Conjecture for $q \ge \Delta + 2$ ([`endpoint/`](endpoint/), Version 2)
 
 There exists an absolute integer constant $C \ge 2$ such that for every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices of maximum degree $\Delta$ and every integer $q \ge \Delta + 2$, the random-site heat-bath Glauber dynamics $P$ on proper $q$-colorings $\Omega(G, q)$ is reversible and positive semidefinite, with
 
-$$\operatorname{gap}(P) \ge (n + 1)^{-C}, \qquad t_{\mathrm{mix}}(\varepsilon) \le 2(n + 1)^C\bigl(1 + \log(1/\varepsilon)\bigr) \quad \forall\,\varepsilon \in (0, 1).$$
+$$\mathrm{gap}(P) \ge (n + 1)^{-C}, \qquad t_{\mathrm{mix}}(\varepsilon) \le 2(n + 1)^C(1 + \log(1/\varepsilon)) \quad \forall\,\varepsilon \in (0, 1).$$
 
 ### Entry-Point Declarations
 

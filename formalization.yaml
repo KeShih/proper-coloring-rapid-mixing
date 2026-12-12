@@ -15,16 +15,16 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Glauber Dynamics for Graph Colorings Mixes in Polynomial Time for q >= Delta + 2"
+  - title: "A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings"
     id: "https://hexagonmath.org/abs/2612.00325"
     type: "original-proof"
-    location: "Theorem A"
+    location: "Theorem 1"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Version 2 of hexagon:2612.00325 presents the uniform polynomial mixing bound for all
-      q >= Delta + 2 and links Theorem A directly to Endpoint.theoremA and
-      Endpoint.polynomial_mixing in this repository.
+      Version 2 of hexagon:2612.00325 proves Jerrum's conjecture (1995) for all q >= Delta + 2
+      and links Theorem 1 directly to Endpoint.theoremA and Endpoint.polynomial_mixing in this
+      repository.
 
 related_formalizations: []
 
@@ -103,13 +103,17 @@ review:
 alignment:
   namespace: "Endpoint"
   statements:
-    - source: "Theorem A (least worst-start mixing time and spectral gap)"
+    - source: "Theorem 1 (least worst-start mixing time and spectral gap)"
       lean: "Endpoint.theoremA"
       module: "endpoint/lean/Endpoint/Conclusion.lean"
       status: "proved"
-    - source: "Theorem A (uniform all-times TV and spectral-gap guarantee)"
+    - source: "Theorem 1 (uniform all-times TV and spectral-gap guarantee)"
       lean: "Endpoint.polynomial_mixing"
       module: "endpoint/lean/Endpoint/Conclusion.lean"
+      status: "proved"
+    - source: "Corollary 2(i) (reversibility, PSD, and spectral-gap comparison for Metropolis dynamics)"
+      lean: "ColoringFiveQuarters.metropolis_gap"
+      module: "endpoint/lean/ColoringFiveQuarters/Consequences.lean"
       status: "proved"
     - source: "Greedy existence of proper colorings at surplus >= 2"
       lean: "ColoringFiveQuarters.Ω_nonempty"
