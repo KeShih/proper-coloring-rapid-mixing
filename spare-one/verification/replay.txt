@@ -1,0 +1,26 @@
+Replay root SpareOne.
+Collected 5141 declarations in 220 project modules.
+Checking 38 repeated theorem proofs under fresh names.
+The base environment contains 4764 non-project modules.
+Kernel replay checked 5138 declarations including 3231 theorems.
+Excluded 3 generated runtime helpers with checked definitions.
+Among these, 35 SpareOne modules contributed 285 checked declarations including 223 theorems.
+Replayed SpareOne.reachable_on_colorings
+Replayed SpareOne.forest_coercivity
+Replayed SpareOne.kernel_eq_vertexColor
+Replayed SpareOne.sampler_gap
+Replayed SpareOne.sampler_mixing
+Replayed SpareOne.EdgeOrder.exists_order
+Replayed SpareOne.EdgeOrder.exact_count
+Replayed SpareOne.EdgeOrder.law
+Replayed SpareOne.EdgeOrder.count_success
+Replayed SpareOne.list_count
+Replayed SpareOne.delta_plus_one
+Replayed SpareOne.list_count_confidence
+Replayed SpareOne.delta_plus_one_confidence
+Replayed SpareOne.amplified_cost
+Replayed SpareOne.tapeEstimate_success
+Replayed SpareOne.tapeMedian_fair
+Replayed SpareOne.delta_plus_one_fpras
+Traversed 42170 declarations including transitive dependencies.
+Axioms used #[propext, Classical.choice, Quot.sound]

@@ -1,13 +1,37 @@
-# Rapid Mixing of Glauber Dynamics for Proper Colorings
+# An FPRAS for $(\Delta+1)$-Colorings and Rapid Mixing at $q \ge \Delta+2$
 
-This repository contains the machine-checked **Lean 4** formalizations and verification artifacts for [`hexagon:2612.00325`](https://hexagonmath.org/abs/2612.00325):
+The two main results hold for **every finite simple graph** of maximum degree $\Delta$.
 
-- **[`endpoint/`](endpoint/)** (**Version 2** — *A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*, [`hexagon:2612.00325v2`](https://hexagonmath.org/abs/2612.00325)): end-to-end Lean 4 proof (`v4.33.1` and native `v4.36.0` port, **only Lean's three standard axioms**, zero `sorry`, zero `native_decide`) of Jerrum's conjecture (1995) on rapid mixing for all $q \ge \Delta + 2$, checked with `Comparator` and six checker programs.
-- **[`lean/`](lean/) & [`verification/`](verification/)** (**Version 1** — *Glauber Dynamics for Graph Colorings Near the Maximum Degree*, [`hexagon:2612.00325v1`](https://hexagonmath.org/abs/2612.00325v1)): $\Omega(1/n)$ spectral-gap formalization for general graphs at $q \ge 1.1555\,\Delta$ and triangle-free list colorings at $|L_v| \ge \deg(v) + \varepsilon\Delta$, together with C++ interval-arithmetic verification.
+| Number of colors | Result | Lean proof |
+|---|---|---|
+| **$q = \Delta+1$** | **Fully polynomial randomized approximation scheme (FPRAS)** for the number of proper colorings | [Counting theorem](spare-one/SpareOne.lean) · [Verification](spare-one/README.md) |
+| $q \ge \Delta+2$ | Polynomial mixing of single-site heat-bath Glauber dynamics (Jerrum’s conjecture) | [Mixing theorem](endpoint/lean/Endpoint/Conclusion.lean) · [Verification](endpoint/README.md) |
+
+## Part I — Counting proper $(\Delta+1)$-colorings
+
+Let $Z$ be the number of proper colorings with $q=\Delta+1$ labeled colors. For any $0<\varepsilon,\delta<1$, the algorithm returns an estimate $\widehat Z$ satisfying
+
+$$\Pr\!\left[|\widehat Z-Z|\le \varepsilon Z\right]\ge 1-\delta.$$
+
+The sampler swaps two colors on a whole **tree component**. This matters already on a clique, where a proper $(\Delta+1)$-coloring admits no single-site change. Inserting edges one at a time turns the sampling guarantee into a count. The proof also treats lists with at least $\deg(v)+1$ colors at each vertex.
+
+[`SpareOne.delta_plus_one_fpras`](spare-one/SpareOne.lean) proves the success probability on a finite tape of uniform bit blocks and a polynomial bound on the number of proposals. The empty vertex set has [exact count one](spare-one/SpareOne/EdgeProduct.lean). The [proof guide](spare-one/README.md) explains the bit complexity and how to reproduce the checks.
+
+```sh
+cd spare-one
+lake exe cache get
+lake build SpareOne
+lake env lean -j1 Check.lean
+lake env lean -j1 --run Replay.lean
+```
+
+The counting proof has a separate [Lean 4.33.1 kernel replay](spare-one/verification/replay.txt) and [axiom audit](spare-one/verification/axioms.txt). The multi-checker results in Part II apply to the mixing proof.
 
 ---
 
-## Part I — Proof of Jerrum's Conjecture for $q \ge \Delta + 2$ ([`endpoint/`](endpoint/), Version 2)
+## Part II — Proof of Jerrum's Conjecture for $q \ge \Delta + 2$ ([`endpoint/`](endpoint/), Version 2)
+
+This is the formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*](https://hexagonmath.org/abs/2612.00325) (Version 2).
 
 There exists an absolute integer constant $C \ge 2$ such that for every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices of maximum degree $\Delta$ and every integer $q \ge \Delta + 2$, the random-site heat-bath Glauber dynamics $P$ on proper $q$-colorings $\Omega(G, q)$ is reversible and positive semidefinite, with
 
@@ -43,7 +67,7 @@ Both the original **Lean 4.33.1** development ([`endpoint/lean/`](endpoint/lean/
 | `Comparator` statement & axiom check | PASS (`Your solution is okay!`, exit 0) | PASS (`Your solution is okay!`, exit 0) |
 | Negative control (`TheoremA -> True`) | REJECTED ([`control.log`](endpoint/verification/stock/control.log)) | REJECTED ([`negative36.log`](endpoint/lean436/logs/negative36.log)) |
 
-### Reproducing Part I
+### Reproducing Part II
 
 Run these offline checks from the repository root. They verify the files in the checkout and the recorded 4.33.1 verdicts. They do not invoke Lean.
 
@@ -62,9 +86,9 @@ For the proof map, export steps and Linux Comparator runs, see the [reproduction
 
 ---
 
-## Part II — $\Omega(1/n)$ Spectral Gap at $1.1555\,\Delta$ and on Triangle-Free Graphs ([`lean/`](lean/) & [`verification/`](verification/), Version 1)
+## Part III — $\Omega(1/n)$ Spectral Gap at $1.1555\,\Delta$ and on Triangle-Free Graphs ([`lean/`](lean/) & [`verification/`](verification/), Version 1)
 
-For all sufficiently large $\Delta$:
+The earlier paper [*Glauber Dynamics for Graph Colorings Near the Maximum Degree*](https://hexagonmath.org/abs/2612.00325v1) gives the following results for all sufficiently large $\Delta$.
 
 | | Graphs | Colors | Result |
 |---|---|---|---|
@@ -79,7 +103,7 @@ For all sufficiently large $\Delta$:
 | v1 Theorem A, unconditionally | `theorem_A_unconditional` | the two rows above combined |
 | The numerical inequality, independently | — | C++ directed-rounding interval arithmetic over `953,655,051` boxes in [`verification/`](verification/) |
 
-### Rebuilding Part II
+### Rebuilding Part III
 
 ```sh
 cd lean
@@ -93,8 +117,8 @@ python3 verify.py witness.json --first 0 --end 8   # quick test on slabs 0-7
 python3 reproduce.py                               # all 720 slabs
 ```
 
-See [`lean/STATUS.md`](lean/STATUS.md) and [`verification/README.md`](verification/README.md) for full details on Part II.
+See [`lean/STATUS.md`](lean/STATUS.md) and [`verification/README.md`](verification/README.md) for full details on Part III.
 
 ## License
 
-Released under the [Apache-2.0 License](LICENSE). Metadata conforms to [`formalization.yaml` (v0.4)](formalization.yaml).
+Released under the [Apache-2.0 License](LICENSE). [`formalization.yaml`](formalization.yaml) describes the Version 2 mixing proof in Part II.

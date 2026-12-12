@@ -1,0 +1,10 @@
+name = "spare_one"
+version = "0.1.0"
+defaultTargets = ["SpareOne"]
+
+[[require]]
+name = "coloring_endpoint"
+path = "../endpoint/lean"
+
+[[lean_lib]]
+name = "SpareOne"
