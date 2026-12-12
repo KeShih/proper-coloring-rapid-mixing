@@ -1,0 +1,5 @@
+Linux endpoint-gold36 6.12.28 #1 SMP Tue May 20 15:19:05 UTC 2025 aarch64 GNU/Linux
+bubblewrap 0.12.0
+uid=1000(judge) gid=1000(judge) groups=1000(judge)
+Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)

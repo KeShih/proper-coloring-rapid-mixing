@@ -1,0 +1,446 @@
+--- a/lean/ColoringFiveQuarters/Consequences.lean
++++ b/lean/ColoringFiveQuarters/Consequences.lean
+@@ -279,5 +279,5 @@
+   let ham : (V → C) → ℕ := fun σ' => (Finset.univ.filter (fun v : V => σ' v ≠ τ v)).card
+   induction hd : ham σ using Nat.strong_induction_on generalizing σ with
+-  | h d ih =>
++  | ind d ih =>
+     by_cases h0 : d = 0
+     · subst h0
+@@ -2640,8 +2640,8 @@
+ /-- `Fintype` instance on `ColorSite L` without requiring `Fintype C`. -/
+ instance instFintypeColorSite (L : V → Finset C) : Fintype (ColorSite L) :=
+-  Fintype.ofFinset (Finset.univ.biUnion (fun v : V => (L v).image (Prod.mk v))) (by
++  Fintype.ofFinset (p := {p : V × C | p.2 ∈ L p.1})
++    (Finset.univ.biUnion (fun v : V => (L v).image (Prod.mk v))) (by
+     intro ⟨v, c⟩
+-    simp
+-    rfl)
++    simp)
+ 
+ lemma sum_colorSite_eq {β : Type*} [AddCommMonoid β] (L : V → Finset C)
+--- a/lean/ColoringFiveQuarters/StarOperators.lean
++++ b/lean/ColoringFiveQuarters/StarOperators.lean
+@@ -1221,4 +1221,5 @@
+   ring
+ 
++set_option maxHeartbeats 2000000 in
+ lemma ThetaUV_eq_four_Huv_nonadj {F : SimpleGraph V} [DecidableRel F.Adj] (L : V → Finset C)
+     {u v : V} (huv : u ≠ v) (hnadj : ¬ F.Adj u v) (f : (V → C) → ℝ) :
+@@ -2653,4 +2654,5 @@
+     linarith [show (2 / s₀) * pInv F L σ v = 2 * (pInv F L σ v / s₀) by ring]
+ 
++set_option maxHeartbeats 2000000 in
+ lemma two_QuQv_normSq_le_adj {F : SimpleGraph V} [DecidableRel F.Adj] (L : V → Finset C)
+     {s₀ : ℝ} (hs0 : 0 < s₀) (hL : ∀ v, (F.degree v : ℝ) + s₀ ≤ (L v).card)
+--- a/lean/Endpoint/ActualComparison.lean
++++ b/lean/Endpoint/ActualComparison.lean
+@@ -28,5 +28,5 @@
+   ext i
+   simp only [mem_sdiff,mem_filter,not_and,not_lt]
+-  tauto
++  exact ⟨fun h => ⟨h.1, fun _ => h.2⟩, fun h => ⟨h.1, h.2 h.1⟩⟩
+ 
+ set_option maxHeartbeats 2400000 in
+--- a/lean/Endpoint/Cubes.lean
++++ b/lean/Endpoint/Cubes.lean
+@@ -307,4 +307,5 @@
+   rw [this]
+ 
++set_option maxHeartbeats 2000000 in
+ lemma edge_surj_pair (hx : x ∈ pinned G L s σ) (hy : y ∈ pinned G L s σ)
+     (h : TreeFlip G s x y) (hab : a ≠ b) (hp : pick a b = a)
+--- a/lean/Endpoint/DrawEstimateProduct.lean
++++ b/lean/Endpoint/DrawEstimateProduct.lean
+@@ -44,5 +44,5 @@
+   have hprod : |remainder B (max (B 8) (c * q / 2)) 8| ≤ ((4/c) * V / q)^8 := by
+     rw [remainder, Finset.abs_prod]
+-    simpa only [prod_const, card_range] using prod_le_prod
++    simpa only [prod_const, card_range] using prod_le_prod₀
+       (fun j _ => abs_nonneg _) hf
+   calc
+--- a/lean/Endpoint/DrawEstimateScalar.lean
++++ b/lean/Endpoint/DrawEstimateScalar.lean
+@@ -24,5 +24,5 @@
+   have hp : |remainder b z j| ≤ (1+2*R/c)^8 := by
+     rw [remainder, Finset.abs_prod]
+-    refine (prod_le_prod (fun k _ => abs_nonneg _) (fun k _ => hf k)).trans ?_
++    refine (prod_le_prod₀ (fun k _ => abs_nonneg _) (fun k _ => hf k)).trans ?_
+     rw [prod_const,card_range]
+     exact pow_le_pow_right₀ (by simpa using show 0 ≤ 2*R/c by positivity) hj.le
+--- a/lean/Endpoint/ErrScorePairTreeEstWeight.lean
++++ b/lean/Endpoint/ErrScorePairTreeEstWeight.lean
+@@ -25,7 +25,10 @@
+ private lemma continuous_pair_kernel (r : ℝ) :
+     Continuous (fun p => 2 * (1-p) * sample s r Q P N 1 p) := by
+-  refine Continuous.mul (by fun_prop) ?_
++  refine Continuous.mul (f := fun p : ℝ => 2 * (1-p)) (g := sample s r Q P N 1)
++    (by fun_prop) ?_
+   unfold sample
+-  refine Continuous.mul (continuous_finsetProd Q ?_) continuous_const
++  refine Continuous.mul (continuous_finsetProd
++    (f := fun v p => if v ∈ P then 1 / r else if v ∈ N then p / r else 1 - p / r)
++    Q ?_) continuous_const
+   intro v _
+   by_cases hv : v ∈ P
+--- a/lean/Endpoint/Explore.lean
++++ b/lean/Endpoint/Explore.lean
+@@ -22,5 +22,5 @@
+   simp only [prod_const_one, mul_one] at h
+   rw [← h, exp_sum]
+-  exact prod_le_prod (fun i hi => add_nonneg (hw i hi) zero_le_one)
++  exact prod_le_prod₀ (fun i hi => add_nonneg (hw i hi) zero_le_one)
+     fun i _ => add_one_le_exp (w i)
+ 
+--- a/lean/Endpoint/External/AvoidanceLLL.lean
++++ b/lean/Endpoint/External/AvoidanceLLL.lean
+@@ -210,5 +210,5 @@
+     Real.exp (-4 * ∑ k, prob S (E k)) ≤ prob S (avoid E univ) := by
+   rw [mul_sum, Real.exp_sum]
+-  refine le_trans (prod_le_prod (fun _ _ => (Real.exp_pos _).le) fun k _ => ?_)
++  refine le_trans (prod_le_prod₀ (fun _ _ => (Real.exp_pos _).le) fun k _ => ?_)
+     (avoid_ge_of_small h hsmall univ)
+   exact exp_le_of_small (prob_nonneg S (E k)) (hsmall k)
+--- a/lean/Endpoint/External/AvoidanceVector.lean
++++ b/lean/Endpoint/External/AvoidanceVector.lean
+@@ -60,5 +60,5 @@
+       _ ≤ ∏ i, (1 / ((S i).card : ℝ)) := prob_point S hne v
+       _ ≤ ∏ _i : ι, (8 / M₀) := by
+-        apply prod_le_prod (fun i _ => by positivity)
++        apply prod_le_prod₀ (fun i _ => by positivity)
+         intro i _
+         have hc : (0:ℝ) < (S i).card := by exact_mod_cast (hne i).card_pos
+--- a/lean/Endpoint/External/BlockFiber.lean
++++ b/lean/Endpoint/External/BlockFiber.lean
+@@ -14,4 +14,6 @@
+   so the conditional variance equals the conditional energy at `v`.
+ -/
++
++set_option maxRecDepth 8192
+ 
+ open Finset ColoringFiveQuarters Endpoint.Pinning
+--- a/lean/Endpoint/External/DiscoveryGrowth.lean
++++ b/lean/Endpoint/External/DiscoveryGrowth.lean
+@@ -841,5 +841,5 @@
+       _ = ∏ β ∈ (E.found X j).toFinset, Real.exp (-(((E.stagesOf X j β).map (E.need β)).sum : ℝ)) := by
+           rw [← sum_neg_distrib, Real.exp_sum]
+-      _ ≤ _ := prod_le_prod (fun β _ => (Real.exp_pos _).le)
++      _ ≤ _ := prod_le_prod₀ (fun β _ => (Real.exp_pos _).le)
+           fun β _ => block_bound hK β _ (E.log_stages X j β)
+   have hE : ∏ β ∈ (E.found X j).toFinset, Real.exp (K.u * (rows (E.label X β)).card) =
+--- a/lean/Endpoint/External/DiscoveryHit.lean
++++ b/lean/Endpoint/External/DiscoveryHit.lean
+@@ -521,5 +521,5 @@
+   calc ∏ s ∈ E.sat i, (1 + 2 * cc E K s)
+       ≤ ∏ s ∈ E.sat i, Real.exp (2 * cc E K s) := by
+-        refine prod_le_prod (fun s _ => ?_) (fun s _ => ?_)
++        refine prod_le_prod₀ (fun s _ => ?_) (fun s _ => ?_)
+         · have := cc_nonneg hK s
+           linarith
+@@ -567,5 +567,5 @@
+   have h1 : ∏ s ∈ E.sat i, (1 + cc E K s) ≤ Real.exp (∑ s ∈ E.sat i, cc E K s) := by
+     rw [Real.exp_sum]
+-    exact prod_le_prod (fun s _ => by have := cc_nonneg hK s; linarith)
++    exact prod_le_prod₀ (fun s _ => by have := cc_nonneg hK s; linarith)
+       (fun s _ => by have := Real.add_one_le_exp (cc E K s); linarith)
+   have h0 : 0 ≤ ∏ s ∈ E.sat i, (1 + cc E K s) :=
+--- a/lean/Endpoint/External/DiscoveryMoment.lean
++++ b/lean/Endpoint/External/DiscoveryMoment.lean
+@@ -152,5 +152,5 @@
+   calc
+     _ ≤ ∏ z ∈ S, Real.exp (fct G Y b z) := by
+-      apply prod_le_prod
++      apply prod_le_prod₀
+       · exact fun z _ => add_nonneg zero_le_one (fct_nonneg hb z)
+       · intro z _
+--- a/lean/Endpoint/External/Island.lean
++++ b/lean/Endpoint/External/Island.lean
+@@ -23,4 +23,6 @@
+ * `q < islandQ`: the gap `1 / (m 2^Δ)` of `Endpoint.Pinning.gap_of_pairBound`.
+ -/
++
++set_option maxRecDepth 8192
+ 
+ open Finset ColoringFiveQuarters Endpoint.Pinning
+--- a/lean/Endpoint/External/IslandAdvice.lean
++++ b/lean/Endpoint/External/IslandAdvice.lean
+@@ -66,5 +66,5 @@
+   refine mul_le_mul ?_ h2 (h0 _) (pow_nonneg hA _)
+   calc ∏ i : Fin n, g i.castSucc ≤ ∏ _i : Fin n, A :=
+-        Finset.prod_le_prod (fun i _ => h0 _) (fun i _ => h1 _ (by simp))
++        Finset.prod_le_prod₀ (fun i _ => h0 _) (fun i _ => h1 _ (by simp))
+     _ = A ^ n := by simp
+ 
+--- a/lean/Endpoint/External/JointSupportBiased.lean
++++ b/lean/Endpoint/External/JointSupportBiased.lean
+@@ -17,4 +17,5 @@
+   `R(R) = R` (`retained_idem`), and `eq:retain` (`retain_count`) bounds `H_i(z)`.
+ -/
++set_option maxRecDepth 8192
+ 
+ open Finset ColoringFiveQuarters Endpoint.External.Compression
+--- a/lean/Endpoint/External/JointSupportClean.lean
++++ b/lean/Endpoint/External/JointSupportClean.lean
+@@ -580,5 +580,5 @@
+     unfold ell
+     rw [Finset.mul_sum, Real.exp_sum]
+-    exact Finset.prod_le_prod (fun s _ => (Real.exp_pos _).le)
++    exact Finset.prod_le_prod₀ (fun s _ => (Real.exp_pos _).le)
+       (fun s _ => one_sub_ge_exp (hp0 s) (hp1 s))
+   have hell0 : ∀ y, 0 ≤ ell D y := fun y => Finset.sum_nonneg fun s _ => hp0 s
+--- a/lean/Endpoint/External/JointSupportContract.lean
++++ b/lean/Endpoint/External/JointSupportContract.lean
+@@ -1,3 +1,5 @@
+ import Endpoint.External.JointSupportRecurrence
++
++set_option maxRecDepth 8192
+ 
+ /-! # Contraction of the support ratios `M_j`
+@@ -198,5 +200,5 @@
+       unfold Wt
+       rw [← Finset.prod_pow_eq_pow_sum]
+-      refine Finset.prod_le_prod (fun i _ => by positivity) fun i hi => ?_
++      refine Finset.prod_le_prod₀ (fun i _ => by positivity) fun i hi => ?_
+       have hval : Valid G (D.F.Y i) (z i) := by
+         rw [← hx' i hi]; exact supp_valid hab _ x
+--- a/lean/Endpoint/External/JointSupportFinal.lean
++++ b/lean/Endpoint/External/JointSupportFinal.lean
+@@ -353,5 +353,5 @@
+     Finset.sum_nonneg fun x _ => hm x
+   have hprod : ∏ s ∈ Fs, 1 / finalFloor D s ≤ ∏ s ∈ Fs, singleFactor D s := by
+-    refine Finset.prod_le_prod (fun s hs => (one_div_pos.mpr (hθ s ?_)).le) fun s hs => ?_
++    refine Finset.prod_le_prod₀ (fun s hs => (one_div_pos.mpr (hθ s ?_)).le) fun s hs => ?_
+     · rw [← List.mem_toFinset, hlS]; exact hF hs
+     · have hr := roundFloor_pos' D hS s
+--- a/lean/Endpoint/External/JointSupportRecurrence.lean
++++ b/lean/Endpoint/External/JointSupportRecurrence.lean
+@@ -1,4 +1,7 @@
+ import Endpoint.External.JointSupportClean
+ import Endpoint.External.JointSupportBiased
++
++set_option maxRecDepth 8192
++
+ 
+ /-! # The support ratios: `support:recurrence`
+--- a/lean/Endpoint/External/JointSupportRetain.lean
++++ b/lean/Endpoint/External/JointSupportRetain.lean
+@@ -413,5 +413,5 @@
+     ∏ v ∈ c, (1 + a v) ≤ Real.exp (∑ v ∈ c, a v) := by
+   rw [Real.exp_sum]
+-  exact prod_le_prod (fun v _ => by linarith [ha v])
++  exact prod_le_prod₀ (fun v _ => by linarith [ha v])
+     (fun v _ => by linarith [Real.add_one_le_exp (a v)])
+ 
+--- a/lean/Endpoint/External/JointSupportWeight.lean
++++ b/lean/Endpoint/External/JointSupportWeight.lean
+@@ -118,5 +118,5 @@
+     rw [← card_erase_add_one hm, pow_succ']
+     have hq' : (1:ℝ) ≤ q := by exact_mod_cast hq
+-    have hp := prod_le_prod (s := A.erase (classMin G Y A h)) (f := fun _ => (2 * q : ℝ)⁻¹)
++    have hp := prod_le_prod₀ (s := A.erase (classMin G Y A h)) (f := fun _ => (2 * q : ℝ)⁻¹)
+       (g := price G Y) (fun _ _ => by positivity) (fun v _ => price_lower hq hY v)
+     rw [prod_const] at hp
+@@ -275,5 +275,5 @@
+   simp only [prod_const_one, mul_one] at h
+   rw [← h, Real.exp_sum]
+-  exact prod_le_prod (fun i hi => add_nonneg (hw i hi) zero_le_one)
++  exact prod_le_prod₀ (fun i hi => add_nonneg (hw i hi) zero_le_one)
+     fun i _ => Real.add_one_le_exp (w i)
+ 
+--- a/lean/Endpoint/External/RouteIntegrateBridge.lean
++++ b/lean/Endpoint/External/RouteIntegrateBridge.lean
+@@ -144,5 +144,5 @@
+         ∏ s ∈ Fs with s ∉ Γ.D.low, (1 / Γ.D.aMin) / q := by
+     rw [← Finset.prod_ite]
+-    exact Finset.prod_le_prod (fun s hs => (singleFactor_le Γ.D hq (hF hs)).1)
++    exact Finset.prod_le_prod₀ (fun s hs => (singleFactor_le Γ.D hq (hF hs)).1)
+       (fun s hs => (singleFactor_le Γ.D hq (hF hs)).2)
+   have hW0 : 0 ≤ Wt Γ.D I z :=
+--- a/lean/Endpoint/External/RouteProbabilityChain.lean
++++ b/lean/Endpoint/External/RouteProbabilityChain.lean
+@@ -256,5 +256,5 @@
+   calc ∏ j ∈ range l.length, 1 / ((C.opts (k + j) (stateAt s l j)).card : ℝ)
+       ≤ ∏ _j ∈ range l.length, 2 / A := by
+-        refine prod_le_prod (fun j _ => by positivity) fun j hj => ?_
++        refine prod_le_prod₀ (fun j _ => by positivity) fun j hj => ?_
+         rw [mem_range] at hj
+         have h := hcard j hj
+--- a/lean/Endpoint/External/RouteProbabilityDonor.lean
++++ b/lean/Endpoint/External/RouteProbabilityDonor.lean
+@@ -343,5 +343,5 @@
+     calc _ = ∏ _i : Fin S.m', (((q : ℝ) - 2) * ((q : ℝ) - 3) / 8) := by
+           rw [prod_const, card_univ, Fintype.card_fin]
+-      _ ≤ _ := prod_le_prod (fun _ _ => hM0) (fun i _ => hgp i)
++      _ ≤ _ := prod_le_prod₀ (fun _ _ => hM0) (fun i _ => hgp i)
+   have hex : Real.exp (-(S.m' : ℝ) / 4) ≤ prob (S.gp z) (avoid (S.evE z) univ) := by
+     refine le_trans (Real.exp_le_exp.mpr ?_) hexp
+--- a/lean/Endpoint/External/RouteVisitsNode.lean
++++ b/lean/Endpoint/External/RouteVisitsNode.lean
+@@ -329,5 +329,5 @@
+   calc
+     _ ≤ ∏ z ∈ S, Real.exp (fctY G Y z) := by
+-      apply prod_le_prod
++      apply prod_le_prod₀
+       · exact fun z _ => add_nonneg zero_le_one (fctY_nn Y z)
+       · intro z _
+--- a/lean/Endpoint/HistoryInsertSuffix.lean
++++ b/lean/Endpoint/HistoryInsertSuffix.lean
+@@ -88,5 +88,5 @@
+     (hq : (A.erase i d z hp).possible j y) :
+     Agree ((A.erase i d z hp).erase j d y hq) ((A.erase j d y hy).erase i d z hz) := by
+-  refine ⟨rfl, ?_, ?_, ?_⟩
++  refine ⟨Eq.refl A.original, ?_, ?_, ?_⟩
+   · have hs := A.two_steps i j d z y h hy
+     rw [← A.op_after j i d y z h.symm hp] at hs
+--- a/lean/Endpoint/MultiChargesSum.lean
++++ b/lean/Endpoint/MultiChargesSum.lean
+@@ -61,7 +61,8 @@
+ local notation "a" => (contractMass hn.ne (w ∘ Subtype.val))
+ local notation "z" => (Subtype.mk x hn.ne : Z)
+-local notation "q" => ((card (L (Subtype.val x) ∪ L (Subtype.val y)) : ℝ) - 1)
++local notation "q" => ((card ((L (Subtype.val x) ⊔ L (Subtype.val y))) : ℝ) - 1)
+ local notation "A" => {t // t ∈ Ω (support C) K}
+ 
++set_option maxHeartbeats 2000000 in
+ theorem TwoNeighbors.charge_pair (σ : V → ℕ) (τ : Y → ℕ) (τ' : Z → ℕ)
+     (hT : T.card = 3) (hL : ∀ i, L i ⊆ T) (hv : L v = T)
+--- a/lean/Endpoint/ReleaseMultiplicity.lean
++++ b/lean/Endpoint/ReleaseMultiplicity.lean
+@@ -72,5 +72,5 @@
+   calc
+     _ ≤ ∏ z ∈ S, Real.exp (factor G b z) := by
+-      apply prod_le_prod
++      apply prod_le_prod₀
+       · exact fun z _ => add_nonneg zero_le_one (factor_nonneg G hb z)
+       · intro z _
+--- a/lean/Endpoint/ReportLaw.lean
++++ b/lean/Endpoint/ReportLaw.lean
+@@ -136,4 +136,5 @@
+   split_ifs <;> tauto
+ 
++set_option maxHeartbeats 2000000 in
+ /-- Raw normalization on the fixed space of all indices. -/
+ theorem mass_sum (hs : s.card ≤ Fintype.card C) :
+--- a/lean/Endpoint/RouteLikelihood.lean
++++ b/lean/Endpoint/RouteLikelihood.lean
+@@ -206,5 +206,5 @@
+   calc
+     _ ≤ ∏ i ∈ S, (p y i * Real.exp (k i / (a * q))) :=
+-      prod_le_prod (fun i _ => hp x i) hstep
++      prod_le_prod₀ (fun i _ => hp x i) hstep
+     _ ≤ _ := by
+       rw [prod_mul_distrib, ← Real.exp_sum]
+--- a/lean/Endpoint/SectorModes.lean
++++ b/lean/Endpoint/SectorModes.lean
+@@ -159,4 +159,5 @@
+     ((B G L s σ).name k.val.1) (fun _ => rfl) k.val.2
+ 
++set_option maxHeartbeats 2000000 in
+ private theorem forward_key (k : ↥(modes G L s σ T e)) :
+     (forward x₀ c k).1.val = ((sectorPinnedEquiv x₀ c (origin k)).val,k.val.1.val.2) := by
+--- a/lean/Endpoint/SweepDiscovery.lean
++++ b/lean/Endpoint/SweepDiscovery.lean
+@@ -26,5 +26,5 @@
+   let m := fun s => if s ∈ D.low then (1/D.c) / (D.F.gamma s * q) else (1 / D.aMin) / q
+   have hm : (∏ s ∈ Fs, singleFactor D s) ≤ ∏ s ∈ Fs, m s :=
+-    prod_le_prod (fun s hs => (singleFactor_le D hq (hF hs)).1)
++    prod_le_prod₀ (fun s hs => (singleFactor_le D hq (hF hs)).1)
+       (fun s hs => (singleFactor_le D hq (hF hs)).2)
+   refine hm.trans_eq ?_
+--- a/lean/lake-manifest.json
++++ b/lean/lake-manifest.json
+@@ -1,3 +1,3 @@
+-{"version": "1.2.0",
++{"version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages":
+@@ -6,8 +6,8 @@
+    "subDir": null,
+    "scope": "",
+-   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "inherited": false,
+    "configFile": "lakefile.lean"},
+@@ -16,5 +16,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "name": "plausible",
+    "manifestFile": "lake-manifest.json",
+@@ -26,5 +26,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "name": "LeanSearchClient",
+    "manifestFile": "lake-manifest.json",
+@@ -36,5 +36,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "name": "importGraph",
+    "manifestFile": "lake-manifest.json",
+@@ -46,5 +46,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "name": "proofwidgets",
+    "manifestFile": "lake-manifest.json",
+@@ -56,5 +56,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "name": "aesop",
+    "manifestFile": "lake-manifest.json",
+@@ -66,5 +66,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "name": "Qq",
+    "manifestFile": "lake-manifest.json",
+@@ -76,5 +76,5 @@
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+@@ -86,11 +86,11 @@
+    "subDir": null,
+    "scope": "leanprover",
+-   "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+    "name": "Cli",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.33.0",
++   "inputRev": "v4.36.0",
+    "inherited": true,
+    "configFile": "lakefile.toml"}],
+- "name": "coloring_triangle_free",
++ "name": "coloring_endpoint",
+  "lakeDir": ".lake",
+- "fixedToolchain": true}
++ "fixedToolchain": false}
+--- a/lean/lakefile.toml
++++ b/lean/lakefile.toml
+@@ -6,5 +6,5 @@
+ name = "mathlib"
+ git = "https://github.com/leanprover-community/mathlib4.git"
+-rev = "0df444a360eaa60ab8c11dca51a86af692955474"
++rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ 
+ [[lean_lib]]
+--- a/lean/lean-toolchain
++++ b/lean/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0

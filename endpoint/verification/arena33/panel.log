@@ -1,0 +1,64 @@
+uid=1000(judge) gid=1000(judge) groups=1000(judge)
+Linux endpoint-gold 6.12.28 #1 SMP Tue May 20 15:19:05 UTC 2025 aarch64 GNU/Linux
+Cpus_allowed_list:	4-5
+bubblewrap 0.12.0
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+9ae6ae8483652453b9a8ac980d8ea3e8f3c952463be8cab7f9e758ec1f0c4929  /mnt/input/targets.json
+0e702238cd5cad4d62cbc50c8ecc5be6364614facf54a17fb35410683f63a095  /mnt/input/question.ndjson
+d402de6561d5c55686c806e82429426a8f8d25d515d699fb4a3c8df78a008a3b  /mnt/input/complete.ndjson
+f000833d7adbaff96cd8dffe35cf20bcb03a21cff3905596c534342b87496b3e  panel.json
+d0b1520425c03b9d109b06dfeef6c0e86c646618882cbe3c754c921055b58ef7  arena/.lake/build/bin/lean4lean
+8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa  /mnt/input/lean36/bin/lake
+a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06  /mnt/input/lean36/bin/leanchecker
+6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268  /mnt/input/lean36/bin/leanchecker-paranoid
+836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c  /mnt/input/lean36/bin/nanoda_bin
+693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98  /mnt/input/lean36/bin/con-leche
+79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff  /mnt/input/lean36/bin/con-ron
++ exec /usr/bin/time -v stdbuf -oL -eL lake comparator --config panel.json --challenge-from-export /mnt/input/question.ndjson --solution-from-export /mnt/input/complete.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running Lean4Lean Arena 4.33 kernel on solution
+[anonymous]:thmDecl Endpoint.Palette.SectorModes.orient_iff: lean4lean took 1251
+[anonymous]:thmDecl Endpoint.History.Frame.exchange_agree: lean4lean took 1575
+[anonymous]:thmDecl _private.Endpoint.KeyRecovery.0.Endpoint.External.RouteVisits.kd_key_false: lean4lean took 2450
+checked 58215 declarations
+Lean4Lean Arena 4.33 kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 58214 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 58214 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "stdbuf -oL -eL lake comparator --config panel.json --challenge-from-export /mnt/input/question.ndjson --solution-from-export /mnt/input/complete.ndjson"
+	User time (seconds): 31.60
+	System time (seconds): 2.42
+	Percent of CPU this job got: 6%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:20.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1008160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 983
+	Minor (reclaiming a frame) page faults: 273958
+	Voluntary context switches: 1403
+	Involuntary context switches: 82
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

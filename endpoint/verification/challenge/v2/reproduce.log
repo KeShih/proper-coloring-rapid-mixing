@@ -1,0 +1,10 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Challenge.lean:58:8: warning: declaration uses `sorry`
+Challenge.lean:60:8: warning: declaration uses `sorry`
+Negative.lean:58:8: warning: declaration uses `sorry`
+Negative.lean:60:8: warning: declaration uses `sorry`
+74ee8a75fc0e566579d13a0bcb2807ef8c6ef934539fc42013f5d8c7b1c1df24  Challenge.lean
+0e702238cd5cad4d62cbc50c8ecc5be6364614facf54a17fb35410683f63a095  challenge.ndjson
+7f2299ab25e9b31ffe8106098c06f9fea338b4943899dd582e07aed32f3531d8  Negative.lean
+38989a1f58ded5ed48d84a50acdb3ec8a2842648dbf2b857a91e4b57c3fb3235  negative.ndjson
+PASS. Fresh challenge and negative control match supplied NDJSON files byte for byte.

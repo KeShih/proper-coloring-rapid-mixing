@@ -1,0 +1,6 @@
+../../inputs/solution36.ndjson {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'} 45837 theorems
+ColoringFiveQuarters.Ω_nonempty type and value references (3164985, 3165059)
+Endpoint.polynomial_mixing type and value references (4662991, 10451930)
+Endpoint.theoremA type and value references (10452942, 10453414)
+Solution axioms ['Classical.choice', 'Quot.sound', 'propext']
+PASS. The export contains all three targets.

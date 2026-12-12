@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Polynomial Mixing for Graph Colorings with Two Spare Colors"
+  description: >-
+    Machine-checked Lean 4 proof of uniform polynomial-time mixing and inverse-polynomial
+    spectral gap for the single-site heat-bath Glauber dynamics on proper q-colorings of
+    every nonempty finite simple graph whenever q >= Delta + 2, with a single universal
+    exponent independent of maximum degree, palette size, and target accuracy.
+  authors:
+    - "Project contributors"
+  responsible_maintainers:
+    - "Ke Shi"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Glauber Dynamics for Graph Colorings Mixes in Polynomial Time for q >= Delta + 2"
+    id: "https://hexagonmath.org/abs/2612.00325"
+    type: "original-proof"
+    location: "Theorem A"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Version 2 of hexagon:2612.00325 presents the uniform polynomial mixing bound for all
+      q >= Delta + 2 and links Theorem A directly to Endpoint.theoremA and
+      Endpoint.polynomial_mixing in this repository.
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "cs.DS"
+    - "math.PR"
+    - "math.CO"
+    - "cs.DM"
+    - "cs.LO"
+  msc2020:
+    - "60J10"
+    - "05C15"
+    - "68W20"
+    - "68V20"
+    - "82C20"
+
+status:
+  scope: >-
+    Complete end-to-end proof of Endpoint.polynomial_mixing (all-times total-variation and
+    spectral-gap guarantee) and Endpoint.theoremA (least worst-start mixing time formulation)
+    across 788 modules (17,973 declarations, 12,473 theorems), using only Lean's three
+    standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Endpoint.polynomial_mixing"
+      file: "endpoint/lean/Endpoint/Conclusion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "endpoint/lean/comparator.json"
+    - declaration: "Endpoint.theoremA"
+      file: "endpoint/lean/Endpoint/Conclusion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "endpoint/lean/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.2-astra"
+        - "claude-opus-5-5"
+        - "claude-fable-5-2"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Codex, Claude Code, Antigravity"
+      tool_setup: >-
+        Lean 4 (v4.33.1 and native v4.36.0 port) with pinned Mathlib, kernel replay harness
+        (Replay.lean, Audit.lean), and sandboxed multi-kernel Comparator verification including
+        stock Lean 4.36.0 `lake comparator --paranoid` (official Lean C++ kernel,
+        leanchecker-paranoid, Lean4Lean, Nanoda, Con-Leche, Con-Ron).
+  notes: >-
+    Proof discovery, Lean 4 formalization, and independent multi-kernel auditing were carried
+    out collaboratively with language-model agents under human supervision.
+
+review:
+  status: "author-verified"
+  notes: >-
+    All 17,973 declarations in the import closure were audited for axiom hygiene and replayed
+    in the Lean kernel; both the Lean 4.33.1 export and the native Lean 4.36.0 port passed
+    Comparator statement comparison (including stock 4.36.0 `lake comparator --paranoid`) and
+    all six independent Lean kernel checkers inside a Linux bubblewrap sandbox, in addition to
+    eight independent AI-assisted audit sessions.
+
+alignment:
+  namespace: "Endpoint"
+  statements:
+    - source: "Theorem A (least worst-start mixing time and spectral gap)"
+      lean: "Endpoint.theoremA"
+      module: "endpoint/lean/Endpoint/Conclusion.lean"
+      status: "proved"
+    - source: "Theorem A (uniform all-times TV and spectral-gap guarantee)"
+      lean: "Endpoint.polynomial_mixing"
+      module: "endpoint/lean/Endpoint/Conclusion.lean"
+      status: "proved"
+    - source: "Greedy existence of proper colorings at surplus >= 2"
+      lean: "ColoringFiveQuarters.Ω_nonempty"
+      module: "endpoint/lean/ColoringFiveQuarters/Defs.lean"
+      status: "proved"

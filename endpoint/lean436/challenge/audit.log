@@ -1,0 +1,12 @@
+challenge.ndjson {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}
+ColoringFiveQuarters.Ω_nonempty type and value references (1183698, 1185931)
+Endpoint.polynomial_mixing type and value references (1167709, 1167760)
+Endpoint.theoremA type and value references (1187522, 1187567)
+Question-side axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']
+PASS. The export contains all three targets.
+negative.ndjson {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}
+ColoringFiveQuarters.Ω_nonempty type and value references (1172479, 1174713)
+Endpoint.polynomial_mixing type and value references (1167709, 1167760)
+Endpoint.theoremA type and value references (2025, 1167805)
+Question-side axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']
+PASS. The export contains all three targets.

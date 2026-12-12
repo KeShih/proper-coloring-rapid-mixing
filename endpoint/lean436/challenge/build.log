@@ -1,0 +1,9 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Challenge.lean:58:8: warning: declaration uses `sorry`
+Challenge.lean:60:8: warning: declaration uses `sorry`
+Negative.lean:58:8: warning: declaration uses `sorry`
+Negative.lean:60:8: warning: declaration uses `sorry`
+74ee8a75fc0e566579d13a0bcb2807ef8c6ef934539fc42013f5d8c7b1c1df24  Challenge.lean
+5903119ef5f653f541d1d8feb5f837eb85b9eb5a0d3b436969953e149d4e07a4  challenge.ndjson
+7f2299ab25e9b31ffe8106098c06f9fea338b4943899dd582e07aed32f3531d8  Negative.lean
+0792ac8ca944c62ef6de50fb7bddf788b1d9c8de1017e457701bfb654c76b2c5  negative.ndjson

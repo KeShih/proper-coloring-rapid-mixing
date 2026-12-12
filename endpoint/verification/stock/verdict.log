@@ -1,0 +1,45 @@
++ /usr/bin/time -v stdbuf -oL -eL lake comparator --config /mnt/input/targets.json --paranoid --challenge-from-export /mnt/input/question.ndjson --solution-from-export /mnt/input/complete.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'
+lean4lean kernel rejected the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 58214 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 58214 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+error: lean4lean exited with 1
+Lean default kernel accepts the solution
+Command exited with non-zero status 1
+	Command being timed: "stdbuf -oL -eL lake comparator --config /mnt/input/targets.json --paranoid --challenge-from-export /mnt/input/question.ndjson --solution-from-export /mnt/input/complete.ndjson"
+	User time (seconds): 28.66
+	System time (seconds): 1.79
+	Percent of CPU this job got: 4%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:38.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 919240
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1010
+	Minor (reclaiming a frame) page faults: 267026
+	Voluntary context switches: 1326
+	Involuntary context switches: 76
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

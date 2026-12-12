@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Endpoint.Conclusion",
+  "theorem_names": [
+    "Endpoint.polynomial_mixing",
+    "Endpoint.theoremA",
+    "ColoringFiveQuarters.Ω_nonempty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

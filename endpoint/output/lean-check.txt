@@ -1,0 +1,768 @@
+Build completed successfully (9494 jobs).
+Audited 17973 declarations in 788 modules, including 12473 theorems and 5735 private declarations.
+Included 21 recursive runtime helpers with checked definitions.
+Traversed 61948 dependencies from all project declaration bodies.
+Project axioms [propext, Classical.choice, Quot.sound]
+Collected 17973 declarations in 788 project modules.
+Checking 217 repeated theorem proofs under fresh names.
+The base environment contains 10498 non-project modules.
+Kernel replay checked 17952 declarations including 12473 theorems.
+Excluded 21 generated runtime helpers with checked definitions.
+Endpoint.polynomial_mixing.{u} : Endpoint.Statement
+Endpoint.theoremA.{u} : Endpoint.TheoremA
+def Endpoint.distance.{u} : {V : Type u} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℕ → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q t x =>
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) fun y =>
+    ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+      (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) t x y
+def Endpoint.worstDistance.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → (q : ℕ) → G.maxDegree + 2 ≤ q → ℕ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q hq t =>
+  (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).sup' ⋯ (Endpoint.distance G q t)
+def Endpoint.mixingTime.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] →
+          (q : ℕ) → (hq : G.maxDegree + 2 ≤ q) → (ε : ℝ) → (∃ t, Endpoint.worstDistance G q hq t ≤ ε) → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q hq ε hex => Nat.find hex
+def ColoringFiveQuarters.tvDist.{u_1} : {α : Type u_1} → Finset α → (α → ℝ) → ℝ :=
+fun {α} Ω₀ p => 1 / 2 * ∑ y ∈ Ω₀, |p y - 1 / ↑Ω₀.card|
+def ColoringFiveQuarters.markovPow.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset α → (α → α → ℝ) → ℕ → α → α → ℝ :=
+fun {α} [DecidableEq α] Ω₀ M x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => α → α → ℝ) x (ColoringFiveQuarters.markovPow._f Ω₀ M) x_1 x_2
+def ColoringFiveQuarters.heatBathKernel.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [Fintype V] →
+      [DecidableEq V] →
+        [DecidableEq C] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset C) → (V → C) → (V → C) → ℝ :=
+fun {V} {C} [Fintype V] [DecidableEq V] [DecidableEq C] G [DecidableRel G.Adj] L σ τ =>
+  (∑ v, ColoringFiveQuarters.siteHeatBathKernel G L v σ τ) / ↑(Fintype.card V)
+def ColoringFiveQuarters.HasChainGap.{u_1} : {α : Type u_1} → Finset α → (α → α → ℝ) → ℝ → Prop :=
+fun {α} Ω₀ M γ =>
+  ∀ (f : α → ℝ),
+    γ * ColoringFiveQuarters.finVar Ω₀ f ≤
+      ColoringFiveQuarters.finInner Ω₀ f fun x => f x - ColoringFiveQuarters.markovApply Ω₀ M f x
+def Endpoint.Statement.{u} : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+      [inst_3 : DecidableRel F.Adj] (k : ℕ),
+      (∀ (v : W), F.degree v + 2 ≤ k) → Endpoint.guarantee F k ((↑(Fintype.card W) + 1) ^ C)
+'Endpoint.polynomial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_via_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.record_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.psi_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.psi_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.keyOf_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.keyWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.keyOf_mem_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.factor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.factorProd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.first_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.second_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.factor_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.factor_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.pot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteVisits.visit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.tags_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.route_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.recordSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.visits_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.tail_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteIntegrate.route_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.TheoremA.{u} : Prop :=
+∃ C,
+  2 ≤ C ∧
+    ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+      [inst_3 : DecidableRel F.Adj] (k : ℕ) (hk : F.maxDegree + 2 ≤ k),
+      have B := (↑(Fintype.card W) + 1) ^ C;
+      ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+          (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) ∧
+        ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+            (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) (1 / B) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ε < 1 →
+                ∃ (hex : ∃ t, Endpoint.worstDistance F k hk t ≤ ε),
+                  IsLeast {t | Endpoint.worstDistance F k hk t ≤ ε} (Endpoint.mixingTime F k hk ε hex) ∧
+                    ↑(Endpoint.mixingTime F k hk ε hex) ≤ 2 * B * (1 + Real.log (1 / ε)) ∧
+                      ↑(Endpoint.mixingTime F k hk ε hex) ≤ ↑C * B * (1 + Real.log (1 / ε))
+def Endpoint.RecordBound.{u} : Prop :=
+∃ Y,
+  ∀ (a : ℝ),
+    0 < a →
+      4 * a ≤ min (Y.b * Y.t ^ 2) (Y.η / 8000000) → ∀ (p : Endpoint.ScheduleParams a Y.ζ), ∃ D C, Y.RecordEstimate p D C
+def Endpoint.ActualScales.RecordEstimate.{u} : (Y : Endpoint.ActualScales) →
+  {a : ℝ} → Endpoint.ScheduleParams a Y.ζ → ℕ → ℝ → Prop :=
+fun Y {a} p D C =>
+  ∀ (V : Type u) [inst : Fintype V] [inst_1 : LinearOrder V] [inst_2 : Nonempty V] (G : SimpleGraph V)
+    [inst_3 : DecidableRel G.Adj] (q : ℕ) [NeZero q] (hdeg : ∀ (v : V), G.degree v + 2 ≤ q),
+    10000 ≤ q →
+      q ≤ 2 * Fintype.card V →
+        ∀ (I : Finset V) (hI : Endpoint.PaletteFloor.Joint G q Y.t Y.η I) (l : ℕ),
+          have K := Y.constants p;
+          have P := Y.setup hI hdeg;
+          0 < l →
+            Endpoint.External.RouteExplore.Small K q l →
+              ∀ {H : Type u} {f : (V → ℕ) → ℝ} {pr : Endpoint.RevealProfile H} {k : ℕ}
+                {t : Endpoint.TerminalLaw G q f pr k} {E : Endpoint.TerminalEdges t}
+                {h : E.IncidenceBound (↑(Fintype.card V) * ↑q)} {good : Fin E.count → Fin t.lifts → Bool}
+                (F : Endpoint.External.RouteModel.RouteFamily E h good P.F.routePartition),
+                F.A = ⌊a * ↑q⌋₊ →
+                  F.b₀ = P.F.baseBlock →
+                    (∀ (e : Fin E.count) (u : Fin t.lifts),
+                        (E.lifts h good).source e u ≠ 0 →
+                          Endpoint.History.Frame.RecordedSource P K l (↑(t.joint.base u)) (F.setup e u)) →
+                      ∀ (x : ↥(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))),
+                        ∀ τ ≤ 4 * Fintype.card V + 1, F.recordSum τ ↑x ≤ (↑(Fintype.card V) + 1) ^ D * Real.exp (C * ↑l)
+'Endpoint.endpoint_of_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.comparison_of_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteExplore.setupOf_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteExplore.setupOf_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteExplore.setupOf_donor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.theoremA_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.ActualScales.RoutingBound.{u} : (X : Endpoint.ActualScales) →
+  {a : ℝ} → Endpoint.ScheduleParams a X.ζ → Prop :=
+fun X {a} s =>
+  ∀ (d : ℕ) (r : ℝ) (V : Type u) [inst : Fintype V] [inst_1 : LinearOrder V] [Nonempty V] (G : SimpleGraph V)
+    [inst_3 : DecidableRel G.Adj] (q : ℕ) [NeZero q] (hdeg : ∀ (v : V), G.degree v + 2 ≤ q),
+    10000 ≤ q →
+      q ≤ 2 * Fintype.card V →
+        ∀ (I : Finset V) (hI : Endpoint.PaletteFloor.Joint G q X.t X.η I) (l : ℕ),
+          have K := X.constants s;
+          have P := X.setup hI hdeg;
+          ↑l ≤ r * Real.log (↑(Fintype.card V) + 1) →
+            4 * ((3 + 129 * K.C4) * ↑l + 2) ≤ a * ↑q →
+              ∀ (f : (V → ℕ) → ℝ),
+                ∑ x ∈ Endpoint.Sweep.combinedBad P K l,
+                      1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card * f ↑x ^ 2 ≤
+                    1 / (↑(Fintype.card V) + 1) ^ (d + 6) →
+                  have S := Endpoint.Geometry.leftover G (↑q) X.t X.η I;
+                  have H := Endpoint.PaletteFloor.candidates G S X.ζ;
+                  have j := Function.Embedding.subtype fun x => x ∈ S;
+                  ∀ (c : Fin q) (h : ∀ (i : V), G.degree i < Fintype.card (Fin q)),
+                    Nonempty
+                      (Endpoint.TerminalData G q f
+                        ((Endpoint.History.Frame.initial G h).acceptedProfile c j (fun x => f (Fin.val ∘ x)) (a * ↑q) H
+                          (s.p * ↑q) (s.steps q (Fintype.card ↥S)))
+                        s.k₀ d (Endpoint.TerminalPrices.A (X.routePower s r) r (a / 2)))
+'Endpoint.ActualScales.endpoint_of_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualScales.discovery_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualExplore.Setup.bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ActualExplore.Setup.good_of_not_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Sweep.discovery_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_tree_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.oriented_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.VisitPrices.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.TerminalScales.{u} : Prop :=
+∃ C b K κ η ζ t,
+  Endpoint.PaletteFloor.Coefficients C b K κ ∧
+    0 < η ∧
+      η ≤ Endpoint.PaletteFloor.fineMax b ∧
+        0 < ζ ∧
+          ζ ≤ 1 / 10 ∧
+            0 < t ∧
+              t ≤ Endpoint.PaletteFloor.seedMax η ∧
+                ∀ (α : ℝ), 0 < α → ∃ a, 2000 * a ≤ α ∧ ∃ s, Endpoint.TerminalComparison s t η
+def Endpoint.TerminalComparison.{u} : {a ζ : ℝ} → Endpoint.ScheduleParams a ζ → ℝ → ℝ → Prop :=
+fun {a ζ} s t η =>
+  ∀ (D : ℕ),
+    ∃ B M J,
+      ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ),
+        (∀ (v : W), G.degree v + 2 ≤ q) →
+          ↑M * Real.log (↑(Fintype.card W) + 1) ≤ ↑q →
+            q ≤ 2 * Fintype.card W →
+              ∀ (I : Finset W),
+                Endpoint.PaletteFloor.Joint G q t η I →
+                  ∀ (f : (W → ℕ) → ℝ),
+                    ColoringFiveQuarters.finE (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f = 0 →
+                      ColoringFiveQuarters.finNormSq (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f =
+                          1 →
+                        ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                              (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ≤
+                            1 / (↑(Fintype.card W) + 1) ^ J →
+                          have S := Endpoint.Geometry.leftover G (↑q) t η I;
+                          have H := Endpoint.PaletteFloor.candidates G S ζ;
+                          have j := Function.Embedding.subtype fun x => x ∈ S;
+                          ∃ d,
+                            ∃ (h : ∀ (i : W), G.degree i < Fintype.card (Fin q)),
+                              Nonempty
+                                (Endpoint.TerminalData G q f
+                                  ((Endpoint.History.Frame.initial G h).acceptedProfile d j (fun x => f (Fin.val ∘ x))
+                                    (a * ↑q) H (s.p * ↑q) (s.steps q (Fintype.card ↥S)))
+                                  s.k₀ D B)
+'Endpoint.External.JointSupport.nuPrime_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.JointSupport.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.JointSupport.badmass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Sweep.bad_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Sweep.crowded_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_terminal_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.route_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_route_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_run_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_run_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_tree_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_tree_exception_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_boundary_erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_forbid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_run_negB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalEdges.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalEdges.same_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.endpoint_pairFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.edge_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.routeTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.routeIdent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteModel.RouteFamily.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Fine.Setting.route_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.Plan.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.Search.terminal_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Sweep.terminal_bad_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Sweep.terminal_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Discovery.Explorer.explore_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteModel.RouteFamily.visits_le_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_terminal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.join_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.route_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteModel.ofRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteModel.RouteFamily.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.RouteModel.RouteFamily.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_history_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_opposite_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.Joint.fine_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.BlockLayout.coloring_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.GraphTests.marked_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.LastInputs.{u} : {a ζ : ℝ} → Endpoint.ScheduleParams a ζ → ℝ → ℝ → Prop :=
+fun {a ζ} s t η =>
+  ∀ (D : ℕ),
+    ∃ B,
+      ∀ (r : ℕ),
+        ∃ M J,
+          ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ),
+            (∀ (v : W), G.degree v + 2 ≤ q) →
+              ↑M * Real.log (↑(Fintype.card W) + 1) ≤ ↑q →
+                q ≤ 2 * Fintype.card W →
+                  ∀ (I : Finset W),
+                    Endpoint.PaletteFloor.Joint G q t η I →
+                      ∀ (f : (W → ℕ) → ℝ),
+                        ColoringFiveQuarters.finE (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f = 0 →
+                          ColoringFiveQuarters.finNormSq (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                                f =
+                              1 →
+                            ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                                  (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ≤
+                                1 / (↑(Fintype.card W) + 1) ^ J →
+                              have S := Endpoint.Geometry.leftover G (↑q) t η I;
+                              have H := Endpoint.PaletteFloor.candidates G S ζ;
+                              have j := Function.Embedding.subtype fun x => x ∈ S;
+                              ColoringFiveQuarters.finE (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                                    (Endpoint.Order.exception (Endpoint.crowded G q S a) f) ≤
+                                  1 / (↑(Fintype.card W) + 1) ^ r ∧
+                                ∃ d,
+                                  ∃ (h : ∀ (i : W), G.degree i < Fintype.card (Fin q)),
+                                    Nonempty
+                                      (Endpoint.TerminalData G q f
+                                        ((Endpoint.History.Frame.initial G h).acceptedProfile d j
+                                          (fun x => f (Fin.val ∘ x)) (a * ↑q) H (s.p * ↑q)
+                                          (s.steps q (Fintype.card ↥S)))
+                                        s.k₀ D B)
+Endpoint.endpoint_of_last_inputs.{u} {t η ζ : ℝ} (hη : 0 < η) (hη' : η ≤ Endpoint.PaletteFloor.coarse) (ht : 0 < t)
+  (hta : t ≤ η / 100) (hz : ζ ≤ 1 / 10)
+  (hlast : ∀ (α : ℝ), 0 < α → ∃ a, 2000 * a ≤ α ∧ ∃ s, Endpoint.LastInputs s t η) : Endpoint.Statement
+'Endpoint.endpoint_of_last_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.local_of_last_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.exceptions_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.reveal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.two_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.scheduled_local_of_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.score_from_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalEdges.meeting_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalPrices.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.endpoint_of_schedule.{u} {a ζ : ℝ} {s : Endpoint.ScheduleParams a ζ} {K : ℕ} (hK : 2 ≤ K)
+  (hs : Endpoint.ScheduledEstimates s K) : Endpoint.Statement
+def Endpoint.ScheduledEstimates.{u} : {a ζ : ℝ} → Endpoint.ScheduleParams a ζ → ℕ → Prop :=
+fun {a ζ} s K =>
+  ∀ (D : ℕ),
+    ∃ B,
+      ∀ (r : ℕ),
+        ∃ M J,
+          ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ),
+            (∀ (v : W), G.degree v + 2 ≤ q) →
+              s.q₀ ≤ q →
+                ↑M * Real.log (↑(Fintype.card W) + 1) ≤ ↑q →
+                  q ≤ 2 * Fintype.card W →
+                    ∀ (f : (W → ℕ) → ℝ),
+                      ColoringFiveQuarters.finE (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f = 0 →
+                        ColoringFiveQuarters.finNormSq (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f =
+                            1 →
+                          ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                                (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ≤
+                              1 / (↑(Fintype.card W) + 1) ^ J →
+                            ∃ S H d,
+                              ∃ (h : ∀ (i : W), G.degree i < Fintype.card (Fin q)),
+                                ∃ bad,
+                                  have A := Endpoint.History.Frame.initial G h;
+                                  have j := Function.Embedding.subtype fun x => x ∈ S;
+                                  have F := fun x => f (Fin.val ∘ x);
+                                  have n := s.steps q (Fintype.card ↥S);
+                                  (∀ v ∈ H, ζ * ↑q ≤ ↑(A.near j v).card) ∧
+                                    (∀ σ ∈ A.space,
+                                        ∀ i ∈ Set.range ⇑j,
+                                          ↑(ColoringFiveQuarters.availCard A.graph A.palette σ i) < 3 * (a * ↑q) →
+                                            bad σ) ∧
+                                      ColoringFiveQuarters.finE A.space (Endpoint.Order.exception bad F) ≤
+                                          1 / (↑(Fintype.card W) + 1) ^ (r + 2) ∧
+                                        (∀ t < n,
+                                            ∀ (ht : t < Fintype.card ↥S),
+                                              Nonempty
+                                                (A.ScoreBounds d j F ht a (1 / (↑(Fintype.card W) + 1) ^ r) q K)) ∧
+                                          Nonempty
+                                            (Endpoint.TerminalData G q f
+                                              (A.acceptedProfile d j F (a * ↑q) H (s.p * ↑q) n) s.k₀ D B)
+'Endpoint.reveal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ScheduledEstimates.localEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.eight_tree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.eight_score_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.coefficients_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.coarse_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.coarse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.incoming_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.actual_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.jointLift_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.pin_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.pinMass_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalForest.Model.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.IndexedLaw.uniform_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ScheduleParams.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ScheduleParams.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.scheduled_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.eight_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.score_of_local_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Thinning.restricted_moment_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Thinning.common_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.partition_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.concrete_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Avoidance.avoid_all_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Avoidance.island_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Reconstruction.compress_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Reconstruction.draw_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.eight_score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.Draws.toScoreBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.Draws.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.Draws.cost_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.Draws.weighted_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.accepted_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.acceptedProfile_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.accepted_pin_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.initial_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.initial_availCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.sparse_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.sparse_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TwoHop.partition_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TwoHop.all_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.graph_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Compression.global_retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Donor.donorSwap_user' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.ofMeetings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.meetings_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.pathsOfMeetings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.like_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.route_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.opposite_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.MeetingData.meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Route.MeetingData.routeLen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Reconstruction.route_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Reconstruction.route_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Compression.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Compression.route_reverse_island' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Donor.test4_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.Avoidance.prob_agree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.rho_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.weights_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.boundary_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.low_incoming_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.PaletteFloor.all_high_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.fixed_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.unit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Slack.variance_with_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.log_degree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.log_degree_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.dense_island_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.known_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.statement_of_remaining_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.one_step_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.marked_Vnext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.bracket_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.Q_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.projection_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.omitted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.one_step_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.varianceSeq_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.historyError_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.terminal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.double_energy.{u} : Endpoint.DoubleEnergy
+Endpoint.ordinary_tree_bound.{u} : Endpoint.OrdinaryTreeBound
+Endpoint.dense_island_gap.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (L : V → Finset ℕ),
+        (∀ (v : V), L v ⊆ Finset.range q) →
+          (∀ (v : V), G.degree v + 2 ≤ (L v).card) →
+            999 * q ≤ 1000 * Fintype.card V →
+              1000 * Fintype.card V ≤ 1001 * q →
+                (∀ (v : V), 1000 * (Fintype.card V - 1 - G.degree v) ≤ q) →
+                  ColoringFiveQuarters.HasUnitRateGap G L (c / ↑q ^ 80)
+Endpoint.pin_retention.{u, u_1} {V : Type u} {C : Type u_1} [Fintype V] [DecidableEq V] [Fintype C] [DecidableEq C]
+  (G : SimpleGraph V) [DecidableRel G.Adj] {L : V → Finset C} (hL : Endpoint.TruePin.Admissible G L)
+  (hne : (ColoringFiveQuarters.Ω G L).Nonempty) {H : Finset V} {c : ℝ} (hc : 0 < c) (hg : Endpoint.TruePin.Good G L H c)
+  (f : (V → C) → ℝ) {k₀ D : ℕ} (hstart : 2 ≤ c * (↑k₀ + 1)) (hD : 2 ≤ c * ↑D) :
+  ColoringFiveQuarters.finVar (ColoringFiveQuarters.Ω G L) f ≤
+    (↑H.card + 1) ^ D * Endpoint.TruePin.remaining G L H f (min H.card k₀)
+Endpoint.block_comparison.{u} {V : Type u} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {q : ℕ}
+  (P : Endpoint.External.BlockPartition G q) (hdeg : ∀ (v : V), G.degree v + 2 ≤ q) (f : (V → ℕ) → ℝ) :
+  ∑ x,
+      1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card *
+        Endpoint.Routing.departure (fun y => f ↑y) (Endpoint.External.blockMean P f) x ≤
+    Endpoint.External.blockC * ↑q ^ 80 *
+      ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+        (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f)
+Endpoint.endpoint_of_local.{u} (hl : Endpoint.LocalEstimates) : Endpoint.Statement
+Endpoint.endpoint_of_reveal.{u} (h : Endpoint.RevealEstimates) : Endpoint.Statement
+'Endpoint.Multi.induction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.TwoNeighbors.atVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.ParallelNeighbor.atVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.parallel_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.twoLeaf_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.leaf_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.InductionStep.doubleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.double_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.canonical_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ordinary_tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.list_tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.root_tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.pin_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.dense_island_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.block_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.variance_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.split_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.positiveRelease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.dense_broad_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.exact_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.retained_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.retained_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Release.Dense.rare_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Release.Dense.rare_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.exists_block_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.nested_blocks_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.terminal_block_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.terminal_block_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.block_bound_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.terminal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.nested_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.ofConditionalPathsBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.ofConditionalPathsBlocks_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.DoubleEnergy.terminal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.DoubleEnergy.nested_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.DoubleEnergy.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]
+  (L : V → Finset ℕ) (s : Finset V) (σ : V → ℕ) (T : Finset ℕ) (e : V → Option ℕ),
+  T.card = 3 →
+    (Endpoint.Palette.sector G L s σ T e).Nonempty →
+      Endpoint.Palette.SmallerSectors s.card →
+        ∀ (v i j : V),
+          e v = none →
+            i ≠ j →
+              Endpoint.Palette.sectorNeighbors G s e v = {i, j} →
+                Endpoint.Pinning.residual G L s σ v ∩ T = T → Endpoint.Palette.EnergyAt G L s σ T e v
+Endpoint.endpoint_of_double_energy_and_local.{u} (h : Endpoint.DoubleEnergy) (hl : Endpoint.LocalEstimates) :
+  Endpoint.Statement
+'Endpoint.Palette.TwoLeaf.energyAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.DoubleEnergy.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_double_energy_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.RemainingEnergy.listTreeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.RemainingEnergy.island' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.joined_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.External.island_gap.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (L : V → Finset ℕ),
+        (∀ (v : V), L v ⊆ Finset.range q) →
+          (∀ (v : V), G.degree v + 2 ≤ (L v).card) →
+            999 * q ≤ 1000 * Fintype.card V →
+              1000 * Fintype.card V ≤ 1001 * q →
+                (∀ (v : V), 1000 * (Fintype.card V - 1 - G.degree v) ≤ q) →
+                  Endpoint.Pinning.TreeBound G L → ColoringFiveQuarters.HasUnitRateGap G L (c / ↑q ^ 80)
+'Endpoint.External.island_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.variance_le_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.External.large_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.before_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.Palette.RemainingEnergy.{u} : Prop :=
+∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] (F : SimpleGraph W) [inst_2 : DecidableRel F.Adj]
+  (J : W → Finset ℕ) (d : Finset W) (τ : W → ℕ) (Q : Finset ℕ) (a : W → Option ℕ),
+  Q.card = 3 →
+    (Endpoint.Palette.sector F J d τ Q a).Nonempty →
+      Endpoint.Palette.SmallerSectors d.card →
+        ∀ (v : W),
+          a v = none →
+            0 < Endpoint.Palette.localSpare F J d τ Q a v →
+              Endpoint.Palette.RemainingCase F J d τ Q a v → Endpoint.Palette.EnergyAt F J d τ Q a v
+def Endpoint.Palette.RemainingCase.{u} : {V : Type u} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) →
+        [DecidableRel G.Adj] → (V → Finset ℕ) → Finset V → (V → ℕ) → Finset ℕ → (V → Option ℕ) → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L s σ T e v =>
+  (∃ i, Endpoint.Palette.sectorNeighbors G s e v = {i} ∧ (Endpoint.Pinning.residual G L s σ v ∩ T).card = 2) ∨
+    ∃ i j, i ≠ j ∧ Endpoint.Palette.sectorNeighbors G s e v = {i, j} ∧ Endpoint.Pinning.residual G L s σ v ∩ T = T
+Endpoint.endpoint_of_remaining_energy_and_local.{u} (h : Endpoint.Palette.RemainingEnergy)
+  (hl : Endpoint.LocalEstimates) : Endpoint.Statement
+'Endpoint.History.Frame.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.finish_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.order_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.RemainingEnergy.rootTreeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.activeJoinedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_remaining_energy_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_multigraph_step_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.RemainingEnergy.tripleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.LeafEnergy.deletion_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.InductionStep.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.bound_of_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Forest.Energy.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.sector_of_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.marked_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ScoreSlots.full_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.marked_reorderable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Link.original_missing_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Routing.likelihood_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.broad_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalEdges.ofConditionalPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.pattern_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.TripleEnergy.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [inst_3 : DecidableRel G.Adj] (q : ℕ),
+  (∀ (v : V), G.degree v + 2 ≤ q) →
+    ∀ (s : Finset V),
+      ∀ σ ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q),
+        ∀ T ∈ Finset.powersetCard 3 (Finset.range (max q 3)),
+          ∀ (e : V → Option ℕ), Endpoint.Palette.DeletionEnergy G (ColoringFiveQuarters.unifList q) s σ T e
+def Endpoint.Palette.DeletionEnergy.{u_1} : {V : Type u_1} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) →
+        [DecidableRel G.Adj] → (V → Finset ℕ) → Finset V → (V → ℕ) → Finset ℕ → (V → Option ℕ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L s σ T e =>
+  ∀ (v : V),
+    e v = none →
+      0 < Endpoint.Palette.localSpare G L s σ T e v →
+        ∀ (w : V → ℝ),
+          w v = 0 →
+            (∀ (i : V), i ≠ v → 0 < w i) →
+              (∀ (d f : Finset V), v ∉ d → v ∉ f → ∑ i ∈ d, w i = ∑ i ∈ f, w i → d = f) →
+                ∀ (d : ↥(Endpoint.Palette.modes G L s σ T e) → Finset V),
+                  Endpoint.Forest.Wins (fun k => Endpoint.Walsh.trees (Endpoint.Palette.B G L s σ) ↑k)
+                      (fun E => ∑ i ∈ E, w i) d →
+                    ∀ (u : ↥(Endpoint.Palette.deleted G L s σ T e v) → ℝ),
+                      have a := Endpoint.Palette.current G L s σ T e v w d u;
+                      Endpoint.Forest.cost (fun k => ∑ i ∈ d k, Endpoint.Palette.localSpare G L s σ T e i) a ≤
+                        ∑ j,
+                          Endpoint.Forest.fiberEnergy (Endpoint.Forest.fiber (Endpoint.Palette.project G L s σ T e v) j)
+                            (Endpoint.Palette.localSpare G L s σ T e v)
+                            (Endpoint.Forest.total (Endpoint.Palette.psi G L s σ T e) a)
+Endpoint.endpoint_of_energy_and_local.{u} (he : Endpoint.TripleEnergy) (hl : Endpoint.LocalEstimates) :
+  Endpoint.Statement
+'Endpoint.endpoint_of_energy_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.Leaf.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.full_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.moveEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.inversions_ofSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Release.doubleton_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Link.island_missing_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Geometry.Partition.low_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Support.broad_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Explore.tail65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.reverse_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.step_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.Isolated.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.card_project_fiber_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Forest.bracket_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.contractEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Multi.joined_spare_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Identify.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Identify.pin_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.ord_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.joint_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.History.Frame.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Order.Channel.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.JointReport.Draw.H_cost_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Geometry.nested_islands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Release.Dense.doubleton_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Release.all_extras_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Link.weighted_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Routing.EdgeLifts.destinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.TripleDeletion.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [inst_3 : DecidableRel G.Adj] (q : ℕ),
+  (∀ (v : V), G.degree v + 2 ≤ q) →
+    ∀ (s : Finset V),
+      ∀ σ ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q),
+        ∀ T ∈ Finset.powersetCard 3 (Finset.range (max q 3)),
+          ∀ (e : V → Option ℕ), Endpoint.Palette.SectorStep G (ColoringFiveQuarters.unifList q) s σ T e
+def Endpoint.Palette.SectorStep.{u_1} : {V : Type u_1} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) →
+        [DecidableRel G.Adj] → (V → Finset ℕ) → Finset V → (V → ℕ) → Finset ℕ → (V → Option ℕ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L s σ T e =>
+  have r := Endpoint.Palette.localSpare G L s σ T e;
+  have A := Endpoint.Palette.psi G L s σ T e;
+  have D := fun k => Endpoint.Walsh.trees (Endpoint.Palette.B G L s σ) ↑k;
+  ∀ (v : V),
+    e v = none →
+      0 < r v →
+        ∀ (w' : V → ℝ),
+          w' v = 0 →
+            (∀ (i : V), i ≠ v → 0 < w' i) →
+              (∀ (d f : Finset V), v ∉ d → v ∉ f → ∑ i ∈ d, w' i = ∑ i ∈ f, w' i → d = f) →
+                ∀ (d : ↥(Endpoint.Palette.modes G L s σ T e) → Finset V),
+                  Endpoint.Forest.Wins D (fun E => ∑ i ∈ E, w' i) d →
+                    Endpoint.Forest.Bracket A (fun k => ∑ i ∈ d k, w' i) (fun k => ∑ i ∈ d k, r i)
+                      (Endpoint.Palette.project G L s σ T e v) (r v)
+Endpoint.endpoint_of_deletion_and_local.{u} (hd : Endpoint.TripleDeletion) (hl : Endpoint.LocalEstimates) :
+  Endpoint.Statement
+'Endpoint.endpoint_of_deletion_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TripleDeletion.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.curvature_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.sectorBound_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.singletonFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.exists_depletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.dense_generic_depleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.spare_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.disjoint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Palette.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.sum_tripleSpare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.paletteSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Order.ordinary_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Order.observed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.JointReport.Draw.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.JointReport.categorical_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.JointReport.parentEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.JointReport.Draw.parent_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Masks.Parent.exceptional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.CanonicalCurvature.{u} : Prop :=
+∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+  [inst_3 : DecidableRel G.Adj] (q : ℕ),
+  (∀ (v : W), G.degree v + 2 ≤ q) →
+    ∀ (s : Finset W),
+      ∀ σ ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q),
+        let B := Endpoint.Pinning.orientationCubes G (ColoringFiveQuarters.unifList q) s σ;
+        Endpoint.Pinning.SpareCurvature (Endpoint.Walsh.rows B) (Endpoint.Walsh.weight B)
+Endpoint.endpoint_of_curvature_and_local.{u} (hc : Endpoint.CanonicalCurvature) (hl : Endpoint.LocalEstimates) :
+  Endpoint.Statement
+'Endpoint.endpoint_of_curvature_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.orientationCubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Endpoint.guarantee.{u} : {V : Type u} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B =>
+  ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+      (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) ∧
+    ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+        (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) (1 / B) ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ε < 1 →
+            ∀ x ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q),
+              ∀ (t : ℕ), B * (1 + Real.log (1 / ε)) ≤ ↑t → Endpoint.distance G q t x ≤ ε
+def Endpoint.OrdinaryWalshCurvature.{u} : Prop :=
+∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+  [inst_3 : DecidableRel G.Adj] (q : ℕ),
+  (∀ (v : W), G.degree v + 2 ≤ q) → Endpoint.Pinning.WalshCurvature G (ColoringFiveQuarters.unifList q)
+def Endpoint.LocalEstimates.{u} : Prop :=
+∃ C k₀ c,
+  0 < c ∧
+    2 ≤ c * (↑k₀ + 1) ∧
+      ∀ (d : ℕ),
+        ∃ A,
+          ∀ (r : ℕ),
+            ∃ K J,
+              ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (G : SimpleGraph W)
+                [inst_3 : DecidableRel G.Adj] (q : ℕ),
+                (∀ (v : W), G.degree v + 2 ≤ q) →
+                  ↑K * Real.log (↑(Fintype.card W) + 1) ≤ ↑q →
+                    q ≤ 2 * Fintype.card W →
+                      ∀ (f : (W → ℕ) → ℝ),
+                        ColoringFiveQuarters.finE (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f = 0 →
+                          ColoringFiveQuarters.finNormSq (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                                f =
+                              1 →
+                            ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                                  (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ≤
+                                1 / (↑(Fintype.card W) + 1) ^ J →
+                              ∃ E H x p, Endpoint.LocalBounds G q f p C k₀ d A r c E
+Endpoint.endpoint_of_local_estimates.{u} (hw : Endpoint.OrdinaryWalshCurvature) (hl : Endpoint.LocalEstimates) :
+  Endpoint.Statement
+Endpoint.endpoint_of_tree_and_reveal.{u} (htree : Endpoint.OrdinaryTreeBound) (hreveal : Endpoint.RevealEstimates) :
+  Endpoint.Statement
+Endpoint.above_twice_degree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (q : ℕ) (hL : ∀ (v : V), G.degree v + 2 ≤ q) (h : ∀ (v : V), 2 * G.degree v < q) :
+  Endpoint.guarantee G q ((↑(Fintype.card V) + 1) ^ 4)
+'Endpoint.endpoint_of_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.endpoint_of_tree_and_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.statement_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.above_twice_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.largePalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.dobrushin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Forest.curvature_of_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Forest.two_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.treeBound_of_walshCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.pairBound_of_treeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.hereditarySI_of_pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Pinning.gap_of_hereditarySI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Reports.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ReportLaw.chance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ReportLaw.uniform_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ReportLaw.survivor_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.ReportLaw.fixed_weight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Erasure.State.history_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Erasure.Raw.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Insertion.Forest.order_averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Masks.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Masks.Parent.report_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.OneStepData.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Recurrence.reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Routing.comparison64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.TerminalData.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Thinning.full_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Thinning.restricted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.Walsh.walshCurvature_of_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dependency checks passed for 334 declarations.
+Endpoint.polynomial_mixing and Endpoint.theoremA established.
