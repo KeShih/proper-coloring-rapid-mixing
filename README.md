@@ -1,15 +1,14 @@
 # An FPRAS for Colorings at $q \ge \Delta$ and Rapid Mixing at $q \ge \Delta+2$
 
-This repository contains Lean 4 formalizations about proper $q$-colorings of finite simple graphs of maximum degree $\Delta$. Every result holds for **every** such graph. Parts I–III depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Part IV additionally uses a certified numerical computation.
+This repository contains Lean 4 formalizations about proper $q$-colorings of finite simple graphs of maximum degree $\Delta$. Every result holds for **every** such graph and depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 | Colors | Result | Package | Main declaration |
 |---|---|---|---|
 | **$q \ge \Delta$** | **FPRAS** for the number of proper colorings, including the critical case $q=\Delta$ | [`zero-spare/`](zero-spare/) | [`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean) |
 | $q = \Delta+1$ | FPRAS for proper colorings and for list colorings with $\lvert L(v)\rvert \ge \deg(v)+1$ | [`spare-one/`](spare-one/) | [`SpareOne.delta_plus_one_fpras`](spare-one/SpareOne.lean) |
 | $q \ge \Delta+2$ | Polynomial mixing of single-site heat-bath Glauber dynamics (Jerrum’s conjecture) | [`endpoint/`](endpoint/) | [`Endpoint.theoremA`](endpoint/lean/Endpoint/Conclusion.lean) |
-| $q \ge 1.1555\,\Delta$, large $\Delta$ | Spectral gap of order $1/n$, also on triangle-free graphs at $q \ge (1+\varepsilon)\Delta$ | [`lean/`](lean/) | [`theorem_A_unconditional`](lean/ColoringTriangleFree/NumFinal.lean) |
 
-**How the parts fit together.** The first three packages build on one another.
+**How the parts fit together.** The three packages build on one another.
 - [`endpoint/`](endpoint/) proves the *forest curvature inequality*. This is a spectral inequality for dynamics that recolor a whole two-colored tree component at once. It is the analytic input to the mixing theorem of Part III.
 - [`spare-one/`](spare-one/) applies the same inequality when every vertex has one spare color.
 - [`zero-spare/`](zero-spare/) removes the spare color altogether.
@@ -134,24 +133,20 @@ The [reproduction guide](endpoint/README.md) covers the proof map, the export st
 
 ---
 
-## Part IV — $\Omega(1/n)$ spectral gap at $1.1555\,\Delta$ and on triangle-free graphs ([`lean/`](lean/) and [`verification/`](verification/), Version 1)
+## Legacy: Version 1 results ([`lean/`](lean/) and [`verification/`](verification/))
 
-The earlier paper [*Glauber Dynamics for Graph Colorings Near the Maximum Degree*](https://hexagonmath.org/abs/2612.00325v1) proves the following for all sufficiently large $\Delta$.
+The earlier paper [*Glauber Dynamics for Graph Colorings Near the Maximum Degree*](https://hexagonmath.org/abs/2612.00325v1) proves, for all sufficiently large $\Delta$, a spectral gap of order $1/n$ in two settings: at $q \ge 1.1555\,\Delta$ on every graph, and at $q \ge (1+\varepsilon)\Delta$ on triangle-free graphs. Its formalization is kept for reference. Unlike Parts I–III, the unconditional version of the first result rests on a numerical certificate checked by 180 `native_decide` runs.
 
-| | Graphs | Colors | Result |
-|---|---|---|---|
-| **v1 Theorem A** | every graph | $q \ge 1.1555\,\Delta$ (that is, $\tfrac{2311}{2000}\Delta$) | spectral gap of order $1/n$ |
-| **v1 Theorem B** | triangle-free graphs | $q \ge (1 + \varepsilon)\Delta$ for any fixed $\varepsilon > 0$, and lists with $\lvert L(v)\rvert \ge \deg(v) + \varepsilon\Delta$ | spectral gap of order $1/n$ |
+<details>
+<summary>Statements, checks and rebuild commands</summary>
 
 | Statement | Lean declaration (`lean/ColoringTriangleFree/`) | Checked by |
 |---|---|---|
-| v1 Theorem B | `theorem_B`, `theorem_B_q_colorings` | Lean kernel (standard axioms only) |
-| v1 Theorem A, assuming the numerical inequality | `theorem_A` | Lean kernel (standard axioms only) |
+| v1 Theorem B (triangle-free, lists with $\lvert L(v)\rvert \ge \deg(v)+\varepsilon\Delta$) | `theorem_B`, `theorem_B_q_colorings` | Lean kernel (standard axioms only) |
+| v1 Theorem A ($q \ge \tfrac{2311}{2000}\Delta$), assuming the numerical inequality | `theorem_A` | Lean kernel (standard axioms only) |
 | The numerical inequality for the paper's table | `propN_paperWitness` | kernel-verified checker in Lean (180 `native_decide` runs) |
 | v1 Theorem A, unconditionally | `theorem_A_unconditional` | the two rows above combined |
 | The numerical inequality, independently | — | C++ directed-rounding interval arithmetic over 953,655,051 boxes in [`verification/`](verification/) |
-
-### Rebuilding Part IV
 
 ```sh
 cd lean
@@ -166,6 +161,8 @@ python3 reproduce.py                               # all 720 slabs
 ```
 
 See [`lean/STATUS.md`](lean/STATUS.md) and [`verification/README.md`](verification/README.md) for full details.
+
+</details>
 
 ## License
 
