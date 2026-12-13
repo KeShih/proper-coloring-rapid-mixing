@@ -6,5 +6,9 @@ defaultTargets = ["Potts"]
 name = "spare_one"
 path = "../spare-one"
 
+[[require]]
+name = "zero_spare"
+path = "../zero-spare"
+
 [[lean_lib]]
 name = "Potts"

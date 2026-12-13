@@ -1,18 +1,28 @@
-# An FPRAS for Colorings at $q \ge \Delta$ and Rapid Mixing at $q \ge \Delta+2$
+# Jerrum’s Conjecture and Approximate Counting of Graph Colorings
 
-This repository contains Lean 4 formalizations about proper $q$-colorings of finite simple graphs of maximum degree $\Delta$. Every result holds for **every** such graph and depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This repository contains Lean 4 formalizations about proper $q$-colorings and antiferromagnetic Potts models on finite simple graphs of maximum degree $\Delta$. Every result holds for **every** such graph and depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The hardness reductions of Part IV are the only conditional results and are labeled as such.
 
-| Colors | Result | Package | Main declaration |
+**Jerrum's three coloring questions.** [Jerrum (1995), §5](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) asks three distinct questions. Each one is answered here:
+
+| Jerrum's question | Answer | Package | Main declaration |
 |---|---|---|---|
-| **$q \ge \Delta$** | **FPRAS** for the number of proper colorings, including the critical case $q=\Delta$ | [`zero-spare/`](zero-spare/) | [`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean) |
-| $q = \Delta+1$ | FPRAS for proper colorings and for list colorings with $\lvert L(v)\rvert \ge \deg(v)+1$ | [`spare-one/`](spare-one/) | [`SpareOne.delta_plus_one_fpras`](spare-one/SpareOne.lean) |
-| $q \ge \Delta+2$ | Polynomial mixing of single-site heat-bath Glauber dynamics (Jerrum’s conjecture) | [`endpoint/`](endpoint/) | [`Endpoint.theoremA`](endpoint/lean/Endpoint/Conclusion.lean) |
+| $q \ge \Delta+2$: does the single-site chain of §1 (uniform vertex, uniform color, reject if improper) mix rapidly? This is the conjecture in the narrow sense. | **Yes**: polynomial worst-start mixing, both for the original proposal-and-reject chain (a zero-temperature Metropolis chain) and for the single-site heat bath | [`potts/`](potts/), [`endpoint/`](endpoint/) | [`Potts.Jerrum.jerrum_polynomial_mixing`](potts/Potts/Jerrum/HardMixing.lean), [`Endpoint.theoremA`](endpoint/lean/Endpoint/Conclusion.lean) |
+| $q = \Delta+1$: is there an FPRAS? The chain need not be ergodic. | **Yes**: an FPRAS for proper colorings and for list colorings with $\lvert L(v)\rvert \ge \deg(v)+1$ | [`spare-one/`](spare-one/) | [`SpareOne.delta_plus_one_fpras`](spare-one/SpareOne.lean) |
+| $q = \Delta$: is there an FPRAS? | **Yes**: an FPRAS for every $q \ge \Delta$, including $q=\Delta$ | [`zero-spare/`](zero-spare/) | [`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean) |
 
-**How the parts fit together.** The three packages build on one another.
+**Further results.**
+
+| Setting | Result | Package | Main declaration |
+|---|---|---|---|
+| lists, $\lvert L(v)\rvert \ge \deg(v)$ | **FPRAS** for the number of proper list colorings, with exact zero detection | [`potts/`](potts/) | [`Potts.Backfill.degree_list_count`](potts/Potts/Backfill/DegreeList.lean) |
+| $q \ge \Delta+1$ | Wang–Swendsen–Kotecký dynamics: spectral gap $\ge (q-\Delta)/(q(q-1))$ and polynomial worst-start mixing | [`potts/`](potts/) | [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean) |
+| Potts, $\lvert L(v)\rvert \ge \sum_{e\ni v}(1-B_e)$, $B_e\ge b>0$ | Polynomial worst-start mixing of the single-site heat bath, including equality (critical) | [`potts/`](potts/) | [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean) |
+
+**How the parts fit together.** The packages build on one another.
 - [`endpoint/`](endpoint/) proves the *forest curvature inequality*. This is a spectral inequality for dynamics that recolor a whole two-colored tree component at once. It is the analytic input to the mixing theorem of Part III.
 - [`spare-one/`](spare-one/) applies the same inequality when every vertex has one spare color.
 - [`zero-spare/`](zero-spare/) removes the spare color altogether.
-- [`potts/`](potts/), in progress, extends the averaged inequality to antiferromagnetic Potts models by averaging over random hard edges as well as random blanks (Part IV).
+- [`potts/`](potts/) extends the averaged inequality to antiferromagnetic Potts models by averaging over random hard edges as well as random blanks (Part IV).
 
 ---
 
@@ -35,7 +45,7 @@ $$\Pr\!\left[|\widehat Z-Z|\le \varepsilon Z\right]\ge 1-\delta.$$
 3. A bounded version of the constructive Brooks argument shows that blanks are rare when $\lambda$ is small. One blank is filled by at most two Kempe swaps and one recoloring, all recorded in polynomially many ways. So the weighted count approximates $Z$.
 4. Inserting the edges one at a time turns sampling into counting.
 
-**Lists.** For explicit lists with $\lvert L(v)\rvert \ge \deg(v)$, Lean proves the sampler, its gap and the approximation of the weighted count without further assumptions. Turning this into a count of proper list colorings needs one more assumption: the number of partial colorings may grow by at most a fixed factor per additional blank. The Brooks argument proves this for ordinary colorings, and the [package guide](zero-spare/README.md) states it precisely.
+**Lists.** For explicit lists with $\lvert L(v)\rvert \ge \deg(v)$, Lean proves the sampler, its gap and the approximation of the weighted count without further assumptions. Turning this into a count of proper list colorings needs one more assumption: the number of partial colorings may grow by at most a fixed factor per additional blank. The Brooks argument proves this for ordinary colorings, and the [package guide](zero-spare/README.md) states it precisely. Part IV removes this assumption for all lists: the degree-list rotor proves bounded proliferation on every colorable instance and decides colorability exactly ([`Potts.Backfill.degree_list_count`](potts/Potts/Backfill/DegreeList.lean)).
 
 ```sh
 cd zero-spare
@@ -78,6 +88,8 @@ This is the formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing fo
 There exists an absolute integer constant $C \ge 2$ such that for every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices of maximum degree $\Delta$ and every integer $q \ge \Delta + 2$, the random-site heat-bath Glauber dynamics $P$ on proper $q$-colorings $\Omega(G, q)$ is reversible and positive semidefinite, with
 
 $$\mathrm{gap}(P) \ge (n + 1)^{-C}, \qquad t_{\mathrm{mix}}(\varepsilon) \le 2(n + 1)^C(1 + \log(1/\varepsilon)) \quad \forall\,\varepsilon \in (0, 1).$$
+
+Jerrum's original chain of §1 (a uniform vertex and a uniform color among all $q$, rejecting improper proposals) follows by an exact comparison. On each fiber its kernel is $(1-a_v/q)I+(a_v/q)P_{H,v}$ with $a_v\ge q-\Delta$, so its gap is at least $\frac{q-\Delta}{q}\,\mathrm{gap}(P)$ and it mixes in polynomial time from every start without added laziness ([`Potts.Jerrum.jerrum_polynomial_mixing`](potts/Potts/Jerrum/HardMixing.lean), Part IV).
 
 ### Entry points
 
@@ -134,20 +146,27 @@ The [reproduction guide](endpoint/README.md) covers the proof map, the export st
 
 ---
 
-## Part IV — Antiferromagnetic Potts models, in progress ([`potts/`](potts/))
+## Part IV — Antiferromagnetic Potts models and cluster dynamics ([`potts/`](potts/))
 
-A monochromatic edge $e$ has weight $B_e\in[0,1]$. The targets are an FPRAS for the heterogeneous List Potts partition function when $|L(v)|\ge\sum_{e\ni v}(1-B_e)$, polynomial worst-start mixing of the single-site heat bath at positive temperature under the same condition, and hardness below the threshold under explicitly stated premises. Milestones are published as they are completed. The [package guide](potts/README.md) lists the milestones and their state.
+In the antiferromagnetic Potts model a monochromatic edge $e$ has weight $B_e\in[0,1]$ and every other edge has weight $1$. The [package guide](potts/README.md) states each theorem in full.
 
-**Milestone M1 (published): the shared analytic core.** Each edge is hard with probability $1-B_e$, and the forest curvature inequality is averaged over these random hard graphs. The key new step is the *retained-current edge toggle* [`Potts.toggle`](potts/Potts/Toggle/Main.lean), $2\sum_{x\in\Omega^+}(L^-f-L^+f)^2+C^+\le C^-$. It keeps both new endpoint charges, so the variance of each edge flag is paid by the spare it frees. The result is the averaged inequality [`Potts.averaged_curvature`](potts/Potts/Model/Averaged.lean), $\sum_i(\sigma^{\mathrm{eff}}_i+\lambda_i)\,\mathbb E J_i\le2\lVert Lf\rVert^2$, with effective spare $\sigma^{\mathrm{eff}}_i=|L(i)|-\sum_{e\ni i}(1-B_e)$. The gap inequality at arbitrary positive masses [`Potts.averaged_gap`](potts/Potts/Model/Gap.lean), a Poincaré inequality and the edge projection estimate for critical mixing follow.
+- **Critical heat-bath mixing at positive temperature.** [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean): for nonempty lists in $\{0,\dots,q-1\}$, edge factors $b\le B_e\le1$ with $b>0$ and $|L(v)|\ge\sum_{e\ni v}(1-B_e)$ at every vertex (equality allowed), the uniform-site heat bath mixes from every valid start in time polynomial in $n$ of degree $O(q/b)$ (for $n\ge1$ and any $\varepsilon>0$); the constant is $D\le e^K(m+1)^K$ with $K=4(q-1)/b$. [`Potts.critical_potts_mixing`](potts/Potts/Mixing/Critical.lean) is the homogeneous case $q\ge(1-B)\Delta$, including equality.
+- **Wang–Swendsen–Kotecký dynamics.** [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean): for $q\ge\Delta+1$ the WSK chain (a uniform pair of colors, every two-colored component flipped by an independent fair coin) is positive semidefinite with gap at least $(q-\Delta)/(q(q-1))$ and total variation at most $\tfrac12\sqrt{|\Omega|-1}\,e^{-\gamma t}$ from every start.
+- **Jerrum's original rule.** [`Potts.Jerrum.jerrum_polynomial_mixing`](potts/Potts/Jerrum/HardMixing.lean): for $q\ge\Delta+2$ the chain with uniform vertex and uniform color, rejecting improper proposals, is positive semidefinite without laziness and its gap is at least $(q-\Delta)/q$ times the heat-bath gap of Part III. [`Potts.Jerrum.potts_metropolis_critical`](potts/Potts/Jerrum/Critical.lean) gives the Metropolis version at positive temperature.
+- **List colorings with $|L(v)|\ge\deg(v)$.** [`Potts.Backfill.degree_list_count`](potts/Potts/Backfill/DegreeList.lean): a reversible hole rotor decides exactly whether a proper list coloring exists and bounds blank proliferation by $100(n+1)^6$, which turns the list theorem of Part I into an unconditional FPRAS with exact zero detection.
+- **Hardness below the threshold (conditional).** For fixed $q,\Delta\ge3$, $0\le B<1$, [`Potts.Hardness.maxCut_gap_reduction`](potts/Potts/Hardness/Reduction.lean) reduces the bounded-degree MaxCut gap promise to approximating $Z$ within $e^{\eta n}$ on simple triangle-free $\Delta$-regular graphs, and [`Potts.Hardness.Samp.gapMaxCut_to_sampler_strong`](potts/Potts/HardSamp/Decoder.lean) gives the corresponding one-sided test from samplers within total variation $1/4$ on the same (3-colorable) instances. Both are **conditional on the port premise** `Potts.Hardness.PortEstimate`, a hypothesis that is not proved here and whose intended instantiation is the below-threshold regime $q<(1-B)\Delta$; they are conditional reductions, not unconditional threshold theorems; their complexity reading also uses NP-hardness of the bounded-degree MaxCut gap, which is documented and not assumed as an axiom.
+
+**Method.** Each edge is hard with probability $1-B_e$, and the forest curvature inequality of Part III is averaged over the random hard graphs. The key step is the *retained-current edge toggle* [`Potts.toggle`](potts/Potts/Toggle/Main.lean): the variance of each edge flag is paid by the spare it frees, so the averaged inequality [`Potts.averaged_curvature`](potts/Potts/Model/Averaged.lean) has effective spare $|L(i)|-\sum_{e\ni i}(1-B_e)$. Critical mixing then localizes by finitely many rounds of edge inspection; WSK and Jerrum's rule follow from exact operator comparisons.
 
 ```sh
 cd potts
 lake exe cache get
 lake build Potts
 lake env lean -j1 Check.lean
+sh verify.sh
 ```
 
-The [kernel replay](potts/verification/replay.txt) checks 5,625 declarations, including 3,708 theorems, across 228 project modules. The [axiom audit](potts/verification/axioms.txt) finds only the three standard axioms.
+The [kernel replay](potts/verification/replay.txt) checks 20,290 declarations, including 14,582 theorems, across 861 project modules (the closure includes the endpoint, spare-one and zero-spare developments). The [axiom audit](potts/verification/axioms.txt) finds only the three standard axioms.
 
 ---
 

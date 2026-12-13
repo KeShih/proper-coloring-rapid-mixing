@@ -1,18 +1,25 @@
 Replay root Potts.
-Collected 5627 declarations in 228 project modules.
-Checking 59 repeated theorem proofs under fresh names.
+Collected 20314 declarations in 861 project modules.
+Checking 242 repeated theorem proofs under fresh names.
 The base environment contains 10498 non-project modules.
-Kernel replay checked 5625 declarations including 3708 theorems.
-Excluded 2 generated runtime helpers with checked definitions.
-Among these, 43 Potts modules contributed 772 checked declarations including 700 theorems.
+Kernel replay checked 20290 declarations including 14582 theorems.
+Excluded 24 generated runtime helpers with checked definitions.
+Among these, 104 Potts modules contributed 2745 checked declarations including 2310 theorems.
 Replayed Potts.toggle
-Replayed Potts.fc
-Replayed Potts.averaged_curvature
 Replayed Potts.averaged_gap
-Replayed Potts.dirichlet_kernel
-Replayed Potts.poincare_of_gap
-Replayed Potts.efron_stein
 Replayed Potts.edge_projection
-Replayed Potts.weight_eq_potts
-Traversed 43205 declarations including transitive dependencies.
+Replayed Potts.Jerrum.jerrum_polynomial_mixing
+Replayed Potts.Jerrum.potts_metropolis_critical
+Replayed Potts.list_potts_mixing
+Replayed Potts.critical_potts_mixing
+Replayed Potts.Rotor.rotorTest_iff_nonempty
+Replayed Potts.Rotor.rotor_proliferation
+Replayed Potts.Backfill.degree_list_count
+Replayed Potts.WSK.wsk_mixing
+Replayed Potts.WSK.wsk_gap
+Replayed Potts.Hardness.maxCut_gap_reduction
+Replayed Potts.Hardness.gapMaxCut_to_pottsThreshold
+Replayed Potts.Hardness.Samp.gapMaxCut_to_sampler_strong
+Replayed Potts.Hardness.ReductionData.graph_colorable_three
+Traversed 70606 declarations including transitive dependencies.
 Axioms used #[propext, Classical.choice, Quot.sound]
