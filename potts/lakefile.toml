@@ -1,0 +1,10 @@
+name = "potts"
+version = "0.1.0"
+defaultTargets = ["Potts"]
+
+[[require]]
+name = "spare_one"
+path = "../spare-one"
+
+[[lean_lib]]
+name = "Potts"

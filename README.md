@@ -12,6 +12,7 @@ This repository contains Lean 4 formalizations about proper $q$-colorings of fin
 - [`endpoint/`](endpoint/) proves the *forest curvature inequality*. This is a spectral inequality for dynamics that recolor a whole two-colored tree component at once. It is the analytic input to the mixing theorem of Part III.
 - [`spare-one/`](spare-one/) applies the same inequality when every vertex has one spare color.
 - [`zero-spare/`](zero-spare/) removes the spare color altogether.
+- [`potts/`](potts/), in progress, extends the averaged inequality to antiferromagnetic Potts models by averaging over random hard edges as well as random blanks (Part IV).
 
 ---
 
@@ -130,6 +131,23 @@ To build the 4.33.1 development, audit its dependencies and replay the project d
 ```
 
 The [reproduction guide](endpoint/README.md) covers the proof map, the export steps and the Linux Comparator runs. The large exports of both versions are not stored in the repository. In dual-export mode, Comparator checks the serialized declarations and does not compile the sources.
+
+---
+
+## Part IV — Antiferromagnetic Potts models, in progress ([`potts/`](potts/))
+
+A monochromatic edge $e$ has weight $B_e\in[0,1]$. The targets are an FPRAS for the heterogeneous List Potts partition function when $|L(v)|\ge\sum_{e\ni v}(1-B_e)$, polynomial worst-start mixing of the single-site heat bath at positive temperature under the same condition, and hardness below the threshold under explicitly stated premises. Milestones are published as they are completed. The [package guide](potts/README.md) lists the milestones and their state.
+
+**Milestone M1 (published): the shared analytic core.** Each edge is hard with probability $1-B_e$, and the forest curvature inequality is averaged over these random hard graphs. The key new step is the *retained-current edge toggle* [`Potts.toggle`](potts/Potts/Toggle/Main.lean), $2\sum_{x\in\Omega^+}(L^-f-L^+f)^2+C^+\le C^-$. It keeps both new endpoint charges, so the variance of each edge flag is paid by the spare it frees. The result is the averaged inequality [`Potts.averaged_curvature`](potts/Potts/Model/Averaged.lean), $\sum_i(\sigma^{\mathrm{eff}}_i+\lambda_i)\,\mathbb E J_i\le2\lVert Lf\rVert^2$, with effective spare $\sigma^{\mathrm{eff}}_i=|L(i)|-\sum_{e\ni i}(1-B_e)$. The gap inequality at arbitrary positive masses [`Potts.averaged_gap`](potts/Potts/Model/Gap.lean), a Poincaré inequality and the edge projection estimate for critical mixing follow.
+
+```sh
+cd potts
+lake exe cache get
+lake build Potts
+lake env lean -j1 Check.lean
+```
+
+The [kernel replay](potts/verification/replay.txt) checks 5,625 declarations, including 3,708 theorems, across 228 project modules. The [axiom audit](potts/verification/axioms.txt) finds only the three standard axioms.
 
 ---
 
