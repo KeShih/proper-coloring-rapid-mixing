@@ -34,9 +34,12 @@ complete the classical argument:
 * *(P1)* as above.
 
 Together: approximating `Z_H` within `exp(η |V(H)|)` on simple triangle-free `Δ`-regular
-graphs is NP-hard, for each fixed `q, Δ ≥ 3`, rational `0 ≤ B < 1` with `q < (1 - B) Δ`,
-conditional on (P2) (proved in part by layer (ii), root `Potts/Hardness/Ports/Main.lean`,
-which still has open proof obligations).
+graphs is NP-hard, for each fixed `q, Δ ≥ 3` and real `0 ≤ B < 1` with `q < (1 - B) Δ`.
+(P2) on this range is `Potts.Hardness.Ports.portEstimateClaim` (layer (ii), root
+`Potts/Hardness/Ports/Main.lean`); the (P2)-free statement is
+`gapMaxCut_to_pottsThreshold_below` in `Potts/Hardness/Unconditional.lean`. The formal
+reduction map numbers the incidences at each logical vertex by a choice (`incEquiv`); an
+algorithm fixes one numbering, e.g. from the order on `W`.
 -/
 
 open Finset

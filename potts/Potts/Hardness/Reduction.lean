@@ -30,9 +30,10 @@ The threshold `U^N V^m` carries the graph-dependent baseline `N log Z_{G_*}`
   the "precise conclusion" of PORTS.md (01 (5) for `B > 0`, 02 (6) for `B = 0`, with the
   joint conditioning of audit correction 4 and the diagonal selection of PORTS §5). It is
   a hypothesis of the theorem, not an axiom. Layer (ii) (the directory `Potts/Hardness/Ports/`,
-  root `Potts/Hardness/Ports/Main.lean`, theorem `Potts.Hardness.Ports.portEstimateClaim`;
-  separate workstream, with open proof obligations) proves parts of it, so
-  `maxCut_gap_reduction_of_claim` applied to it is not yet an unconditional result. Of its fields the reduction uses: the phase
+  root `Potts/Hardness/Ports/Main.lean`) proves it on the whole range `q, Δ ≥ 3`,
+  `0 ≤ B < 1`, `q < (1 - B) Δ` as `Potts.Hardness.Ports.portEstimateClaim`; the resulting
+  unconditional forms are in `Potts/Hardness/Unconditional.lean`
+  (`maxCut_gap_reduction_below`). Of its fields the reduction uses: the phase
   law (positive, summing to one), the strictly positive cavity probability vectors, the
   injectivity and nonuniformity of the left cavity vectors, the colour-permutation
   action, and for every `M` a gadget family (simple bipartite `Δ`-regular `G_*`, ordered

@@ -10,5 +10,9 @@ lake env lean -j1 --run Replay.lean Potts Potts.toggle Potts.averaged_gap Potts.
   Potts.Rotor.rotor_proliferation Potts.Backfill.degree_list_count Potts.WSK.wsk_mixing Potts.WSK.wsk_gap \
   Potts.Hardness.maxCut_gap_reduction \
   Potts.Hardness.gapMaxCut_to_pottsThreshold Potts.Hardness.Samp.gapMaxCut_to_sampler_strong \
-  Potts.Hardness.ReductionData.graph_colorable_three > verification/replay.txt
+  Potts.Hardness.ReductionData.graph_colorable_three \
+  Potts.Final.list_potts_fpras Potts.Final.list_potts_fpras_names \
+  Potts.Hardness.Ports.portEstimateClaim Potts.Hardness.maxCut_gap_reduction_below \
+  Potts.Hardness.gapMaxCut_to_pottsThreshold_below Potts.Hardness.gapMaxCut_to_sampler_below \
+  > verification/replay.txt
 cat verification/axioms.txt verification/replay.txt

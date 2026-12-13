@@ -1,10 +1,10 @@
 Replay root Potts.
-Collected 20314 declarations in 861 project modules.
-Checking 242 repeated theorem proofs under fresh names.
+Collected 23017 declarations in 961 project modules.
+Checking 301 repeated theorem proofs under fresh names.
 The base environment contains 10498 non-project modules.
-Kernel replay checked 20290 declarations including 14582 theorems.
-Excluded 24 generated runtime helpers with checked definitions.
-Among these, 104 Potts modules contributed 2745 checked declarations including 2310 theorems.
+Kernel replay checked 22991 declarations including 16911 theorems.
+Excluded 26 generated runtime helpers with checked definitions.
+Among these, 201 Potts modules contributed 5419 checked declarations including 4617 theorems.
 Replayed Potts.toggle
 Replayed Potts.averaged_gap
 Replayed Potts.edge_projection
@@ -21,5 +21,11 @@ Replayed Potts.Hardness.maxCut_gap_reduction
 Replayed Potts.Hardness.gapMaxCut_to_pottsThreshold
 Replayed Potts.Hardness.Samp.gapMaxCut_to_sampler_strong
 Replayed Potts.Hardness.ReductionData.graph_colorable_three
-Traversed 70606 declarations including transitive dependencies.
+Replayed Potts.Final.list_potts_fpras
+Replayed Potts.Final.list_potts_fpras_names
+Replayed Potts.Hardness.Ports.portEstimateClaim
+Replayed Potts.Hardness.maxCut_gap_reduction_below
+Replayed Potts.Hardness.gapMaxCut_to_pottsThreshold_below
+Replayed Potts.Hardness.gapMaxCut_to_sampler_below
+Traversed 74134 declarations including transitive dependencies.
 Axioms used #[propext, Classical.choice, Quot.sound]
