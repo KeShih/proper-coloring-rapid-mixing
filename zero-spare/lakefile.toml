@@ -1,0 +1,10 @@
+name = "zero_spare"
+version = "0.1.0"
+defaultTargets = ["NoSpare"]
+
+[[require]]
+name = "spare_one"
+path = "../spare-one"
+
+[[lean_lib]]
+name = "NoSpare"

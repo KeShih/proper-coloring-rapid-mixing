@@ -1,11 +1,28 @@
 # An FPRAS for $(\Delta+1)$-Colorings and Rapid Mixing at $q \ge \Delta+2$
 
-The two main results hold for **every finite simple graph** of maximum degree $\Delta$.
+The main results hold for **every finite simple graph** of maximum degree $\Delta$.
 
 | Number of colors | Result | Lean proof |
 |---|---|---|
+| **$q \ge \Delta$**, including $q=\Delta$ | **FPRAS** for the number of proper colorings, for every palette size $q \ge \Delta$ | [Counting theorem](zero-spare/NoSpare/Ordinary.lean) · [Verification](zero-spare/README.md) |
 | **$q = \Delta+1$** | **Fully polynomial randomized approximation scheme (FPRAS)** for the number of proper colorings | [Counting theorem](spare-one/SpareOne.lean) · [Verification](spare-one/README.md) |
 | $q \ge \Delta+2$ | Polynomial mixing of single-site heat-bath Glauber dynamics (Jerrum’s conjecture) | [Mixing theorem](endpoint/lean/Endpoint/Conclusion.lean) · [Verification](endpoint/README.md) |
+
+## Counting at zero spare, every $q \ge \Delta$ ([`zero-spare/`](zero-spare/))
+
+[`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean) covers every $q$ with `G.maxDegree ≤ q`. For $q \le 2$ it gives the exact count, and it gives zero when $G$ contains $K_{q+1}$. When $2m<\varepsilon q$ it returns $q^n$, so a binary palette needs no sampling. Otherwise the median of $2r+1$ batches satisfies $\Pr[|\widehat Z-Z|\le\varepsilon Z]\ge1-\delta$ for $r\ge4\log(1/\delta)$. The sampler adds a private blank of small weight at every vertex and averages the forest curvature inequality over independent random flags. A bounded Brooks repair controls the blanks. For explicit lists with $|L(v)|\ge\deg(v)$, the sampler and the estimate of the weighted partition function are proved without further assumptions. The unweighted list count additionally assumes bounded blank proliferation; see the [package guide](zero-spare/README.md).
+
+```sh
+cd zero-spare
+lake exe cache get
+lake build NoSpare
+lake env lean -j1 Check.lean
+lake env lean -j1 --run Replay.lean
+```
+
+The [kernel replay](zero-spare/verification/replay.txt) checks 5,616 declarations, including 3,631 theorems, in 246 project modules. The [axiom audit](zero-spare/verification/axioms.txt) finds only `propext`, `Classical.choice` and `Quot.sound`.
+
+---
 
 ## Part I — Counting proper $(\Delta+1)$-colorings
 

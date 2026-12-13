@@ -1,0 +1,25 @@
+Replay root NoSpare.
+Collected 5619 declarations in 246 project modules.
+Checking 41 repeated theorem proofs under fresh names.
+The base environment contains 4764 non-project modules.
+Kernel replay checked 5616 declarations including 3631 theorems.
+Excluded 3 generated runtime helpers with checked definitions.
+Among these, 27 NoSpare modules contributed 485 checked declarations including 405 theorems.
+Replayed NoSpare.blank_poincare
+Replayed NoSpare.Flags.averaged_curvature
+Replayed NoSpare.Flags.weighted_poincare
+Replayed NoSpare.Chain.kernel_offdiag
+Replayed NoSpare.Chain.gap
+Replayed NoSpare.Chain.event_bound
+Replayed NoSpare.Brooks.repair
+Replayed NoSpare.Brooks.ord_proliferation
+Replayed NoSpare.count_of_Z
+Replayed NoSpare.exact_product
+Replayed NoSpare.Estimate.median_success
+Replayed NoSpare.Estimate.list_count
+Replayed NoSpare.Ordinary.ordinary_target
+Replayed NoSpare.Tape.tape_count
+Replayed NoSpare.Tape.fair_bits
+Replayed NoSpare.Cost.graph_tickets_le
+Traversed 42773 declarations including transitive dependencies.
+Axioms used #[propext, Classical.choice, Quot.sound]
