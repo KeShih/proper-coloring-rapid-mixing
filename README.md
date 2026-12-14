@@ -1,14 +1,22 @@
-# Jerrum’s Conjecture and Approximate Counting of Graph Colorings
+# A Proof of Jerrum’s Conjecture and Approximate Counting down to Δ Colors
 
-This repository contains Lean 4 formalizations about proper $q$-colorings and antiferromagnetic Potts models on finite simple graphs of maximum degree $\Delta$. Every mixing and counting result holds for **every** such graph, and all results depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). For the FPRAS results, Lean proves the accuracy guarantee with explicit polynomial bounds on sampler steps or random bits; machine running time is argued, not formalized. The hardness results of Part IV are reductions from the bounded-degree MaxCut gap; reading them as NP-hardness also uses the external NP-hardness of that gap problem and the polynomial-time computability of the reduction, which is argued but not formalized.
+**[Read the v3 research announcement (PDF, 10 pages)](paper/v3.pdf)**
 
-**Jerrum's three coloring questions.** [Jerrum (1995), §5](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) asks three distinct questions. Each one is answered here:
+The v3 announcement answers the three questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) and gives an optimal-order mixing bound with fixed relative surplus. Let $G$ be a finite simple graph with $n\ge 1$ vertices, maximum degree $\Delta$ and a palette of $q$ colors.
 
-| Jerrum's question | Answer | Package | Main declaration |
-|---|---|---|---|
-| $q \ge \Delta+2$: does the single-site chain of §1 (uniform vertex, uniform color, reject if improper) mix rapidly? This is the conjecture in the narrow sense. | **Yes**: polynomial worst-start mixing, both for the original proposal-and-reject chain (a zero-temperature Metropolis chain) and for the single-site heat bath | [`potts/`](potts/), [`endpoint/`](endpoint/) | [`Potts.Jerrum.jerrum_polynomial_mixing`](potts/Potts/Jerrum/HardMixing.lean), [`Endpoint.theoremA`](endpoint/lean/Endpoint/Conclusion.lean) |
-| $q = \Delta+1$: is there an FPRAS? The chain need not be ergodic. | **Yes**: an FPRAS for proper colorings and for list colorings with $\lvert L(v)\rvert \ge \deg(v)+1$ | [`spare-one/`](spare-one/) | [`SpareOne.delta_plus_one_fpras`](spare-one/SpareOne.lean) |
-| $q = \Delta$: is there an FPRAS? | **Yes**: an FPRAS for every $q \ge \Delta$, including $q=\Delta$ | [`zero-spare/`](zero-spare/) | [`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean) |
+| Theorem | Range | Guarantee |
+| --- | --- | --- |
+| A · Jerrum’s conjecture | $q \ge \Delta+2$ | Both the [single-site heat bath](endpoint/lean/Endpoint/Conclusion.lean) and [Jerrum’s original proposal chain](potts/Potts/Jerrum/HardMixing.lean) mix in at most $A n^C \log(1/\delta)$ steps for absolute constants $A,C$. |
+| B · Optimal order | $q \ge \Delta+2$ and $q \ge (1+\varepsilon)\Delta$ | For fixed $\varepsilon>0$, both chains mix in $O_\varepsilon(n\log(n/\delta))$ steps, uniformly in the degree and palette size. |
+| C · Approximate counting | $q \ge \Delta$ | An [FPRAS](zero-spare/NoSpare/Ordinary.lean) counts proper colorings up to relative error, including at equality, and detects zero counts exactly. |
+
+The mixing bounds hold from every proper start at total variation error $0<\delta\le 1/2$. On a clique with $\Delta+1$ colors, every single-site move is frozen. The [one-spare algorithm](spare-one/SpareOne.lean) uses tree flips to sample colorings. At $q=\Delta$, the counting algorithm allows temporary blanks.
+
+**Proof guide.** Section 8 of the PDF maps the statements to Lean declarations. This repository contains the polynomial mixing proofs, the counting algorithms and the Potts results. The common normalization of Theorem A and the proofs of Theorems B and E are in the separate `optimal-coloring` archive described in the PDF. This checkout does not include those additional modules.
+
+## Lean 4 results in this repository
+
+The main declarations in Parts I–IV use only `propext`, `Classical.choice` and `Quot.sound`. For the counting algorithms, Lean verifies the accuracy guarantees and polynomial bounds on proposals or [random bits](zero-spare/NoSpare/Tape.lean). The running-time argument also uses implementation costs outside Lean. The hardness interpretation of Part IV uses the external bounded-degree MaxCut gap theorem and a polynomial-time implementation of the reductions.
 
 **Further results.**
 
@@ -85,7 +93,7 @@ The counting proof has its own [Lean 4.33.1 kernel replay](spare-one/verificatio
 
 ## Part III — Proof of Jerrum’s conjecture for $q \ge \Delta+2$ ([`endpoint/`](endpoint/), Version 2)
 
-This is the formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*](https://hexagonmath.org/abs/2612.00325) (Version 2).
+This is the formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*](https://hexagonmath.org/2612.00325v2) (Version 2).
 
 There exists an absolute integer constant $C \ge 2$ such that for every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices of maximum degree $\Delta$ and every integer $q \ge \Delta + 2$, the random-site heat-bath Glauber dynamics $P$ on proper $q$-colorings $\Omega(G, q)$ is reversible and positive semidefinite, with
 
@@ -175,7 +183,7 @@ The [kernel replay](potts/verification/replay.txt) checks 22,991 declarations, i
 
 ## Legacy: Version 1 results ([`lean/`](lean/) and [`verification/`](verification/))
 
-The earlier paper [*Glauber Dynamics for Graph Colorings Near the Maximum Degree*](https://hexagonmath.org/abs/2612.00325v1) proves, for all sufficiently large $\Delta$, a spectral gap of order $1/n$ in two settings: at $q \ge 1.1555\,\Delta$ on every graph, and at $q \ge (1+\varepsilon)\Delta$ on triangle-free graphs. Its formalization is kept for reference. Unlike Parts I–III, the unconditional version of the first result rests on a numerical certificate checked by 180 `native_decide` runs.
+The earlier paper [*Glauber Dynamics for Graph Colorings Near the Maximum Degree*](https://hexagonmath.org/2612.00325v1) proves, for all sufficiently large $\Delta$, a spectral gap of order $1/n$ in two settings: at $q \ge 1.1555\,\Delta$ on every graph, and at $q \ge (1+\varepsilon)\Delta$ on triangle-free graphs. Its formalization is kept for reference. Unlike Parts I–III, the unconditional version of the first result rests on a numerical certificate checked by 180 `native_decide` runs.
 
 <details>
 <summary>Statements, checks and rebuild commands</summary>

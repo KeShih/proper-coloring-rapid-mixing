@@ -16,7 +16,7 @@ project:
 
 sources:
   - title: "A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings"
-    id: "https://hexagonmath.org/abs/2612.00325"
+    id: "https://hexagonmath.org/2612.00325v2"
     type: "original-proof"
     location: "Theorem 1"
     relationship: "formalizes"
