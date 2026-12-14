@@ -1,18 +1,18 @@
 # A Proof of Jerrum’s Conjecture and Approximate Counting down to Δ Colors
 
-**[Read the v3 research announcement (PDF, 10 pages)](paper/v3.pdf)**
+**[Read the v3 research announcement (PDF, 12 pages)](paper/v3.pdf)**
 
 The v3 announcement answers the three questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) and gives an optimal-order mixing bound with fixed relative surplus. Let $G$ be a finite simple graph with $n\ge 1$ vertices, maximum degree $\Delta$ and a palette of $q$ colors.
 
 | Theorem | Range | Guarantee |
 | --- | --- | --- |
-| A · Jerrum’s conjecture | $q \ge \Delta+2$ | Both the [single-site heat bath](endpoint/lean/Endpoint/Conclusion.lean) and [Jerrum’s original proposal chain](potts/Potts/Jerrum/HardMixing.lean) mix in at most $A n^C \log(1/\delta)$ steps for absolute constants $A,C$. |
-| B · Optimal order | $q \ge \Delta+2$ and $q \ge (1+\varepsilon)\Delta$ | For fixed $\varepsilon>0$, both chains mix in $O_\varepsilon(n\log(n/\delta))$ steps, uniformly in the degree and palette size. |
+| [A · Jerrum’s conjecture](optimal-coloring/Announcement.lean) | $q \ge \Delta+2$ | Both the [single-site heat bath](endpoint/lean/Endpoint/Conclusion.lean) and [Jerrum’s original proposal chain](potts/Potts/Jerrum/HardMixing.lean) mix in at most $A n^C \log(1/\delta)$ steps for absolute constants $A,C$. |
+| [B · Optimal order](optimal-coloring/Optimal.lean) | $q \ge \Delta+2$ and $q \ge (1+\varepsilon)\Delta$ | For fixed $\varepsilon>0$, both chains mix in at most $C_\varepsilon n\log(n/\delta)$ steps, uniformly in the degree and palette size. |
 | C · Approximate counting | $q \ge \Delta$ | An [FPRAS](zero-spare/NoSpare/Ordinary.lean) counts proper colorings up to relative error, including at equality, and detects zero counts exactly. |
 
 The mixing bounds hold from every proper start at total variation error $0<\delta\le 1/2$. On a clique with $\Delta+1$ colors, every single-site move is frozen. The [one-spare algorithm](spare-one/SpareOne.lean) uses tree flips to sample colorings. At $q=\Delta$, the counting algorithm allows temporary blanks.
 
-**Proof guide.** Section 8 of the PDF maps the statements to Lean declarations. This repository contains the polynomial mixing proofs, the counting algorithms and the Potts results. The common normalization of Theorem A and the proofs of Theorems B and E are in the separate `optimal-coloring` archive described in the PDF. This checkout does not include those additional modules.
+**Proof guide.** Section 8 of the PDF links each theorem to its Lean declaration. The [mixing proofs](optimal-coloring/) give the common polynomial bound in Theorem A, the fixed-surplus bound in Theorem B and the entropy inequality in Theorem E. See the [statements and axioms](optimal-coloring/verification/axioms.txt) and the [combined kernel replay](optimal-coloring/verification/announcement-replay.txt).
 
 ## Lean 4 results in this repository
 

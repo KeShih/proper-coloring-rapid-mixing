@@ -1,0 +1,13 @@
+name = "optimal_coloring"
+version = "0.1.0"
+defaultTargets = ["Announcement"]
+
+[[require]]
+name = "potts"
+path = "../potts"
+
+[[lean_lib]]
+name = "Optimal"
+
+[[lean_lib]]
+name = "Announcement"

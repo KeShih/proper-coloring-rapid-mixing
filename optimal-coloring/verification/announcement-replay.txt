@@ -1,0 +1,15 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Replay root Announcement.
+Collected 18658 declarations in 827 project modules.
+Checking 257 repeated theorem proofs under fresh names.
+The base environment contains 10498 non-project modules.
+Kernel replay checked 18636 declarations including 13264 theorems.
+Excluded 22 generated runtime helpers with checked definitions.
+Among these, 53 Optimal modules contributed 460 checked declarations including 404 theorems.
+Replayed Optimal.polynomial_mixing_time
+Replayed Optimal.polynomial_mixing
+Replayed Optimal.optimal_mixing_time
+Replayed Optimal.optimal_mixing
+Replayed Optimal.uniform_tensorization
+Traversed 73661 declarations including transitive dependencies.
+Axioms used #[propext, Classical.choice, Quot.sound]

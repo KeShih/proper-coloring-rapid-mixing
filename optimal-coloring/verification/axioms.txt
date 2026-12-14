@@ -1,0 +1,37 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Optimal.uniform_tensorization (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]
+        (q : ℕ), G.maxDegree + 2 ≤ q → (1 + ε) * ↑G.maxDegree ≤ ↑q → Optimal.AT G q B
+Optimal.optimal_mixing (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q),
+        (1 + ε) * ↑G.maxDegree ≤ ↑q →
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∀ (t : ℕ),
+                  C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ≤ ↑t →
+                    Endpoint.worstDistance G q hq t ≤ δ ∧ Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ
+Optimal.optimal_mixing_time (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q),
+        (1 + ε) * ↑G.maxDegree ≤ ↑q →
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∃ (hH : ∃ t, Endpoint.worstDistance G q hq t ≤ δ) (hJ :
+                  ∃ t, Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ),
+                  ↑(Endpoint.mixingTime G q hq δ hH) ≤ C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ∧
+                    ↑(Potts.Jerrum.jerrumMixingTime G q hq δ hJ) ≤
+                      C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ)
+'Optimal.tiltSI_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.local_ei' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.uniform_tensorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.optimal_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optimal.optimal_mixing_time' depends on axioms: [propext, Classical.choice, Quot.sound]
