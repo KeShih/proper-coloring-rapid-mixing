@@ -1,6 +1,6 @@
 # A Proof of Jerrum’s Conjecture and Approximate Counting down to Δ Colors
 
-**[Read the v3 research announcement (PDF, 12 pages)](paper/v3.pdf)**
+**[Read the v3 research announcement (PDF, 13 pages)](paper/v3.pdf)**
 
 The v3 announcement answers the three questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) and gives an optimal-order mixing bound with fixed relative surplus. Let $G$ be a finite simple graph with $n\ge 1$ vertices, maximum degree $\Delta$ and a palette of $q$ colors.
 
