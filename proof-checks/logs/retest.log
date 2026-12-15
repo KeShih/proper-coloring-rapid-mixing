@@ -1,0 +1,23 @@
+2026-12-14 22:15:44 optimal-coloring-Plain started
+2026-12-14 22:24:25 optimal-coloring-Plain status 0
+2026-12-14 22:24:25 optimal-coloring-Check started
+2026-12-14 22:35:21 optimal-coloring-Check status 0
+2026-12-14 22:35:21 optimal-coloring-Announcement started
+2026-12-14 22:43:39 optimal-coloring-Announcement status 0
+2026-12-14 22:43:39 endpoint-lean-Check started
+2026-12-14 22:47:17 endpoint-lean-Check status 0
+2026-12-14 22:47:17 endpoint-lean-Audit started
+2026-12-14 22:52:29 endpoint-lean-Audit status 0
+2026-12-14 22:52:29 spare-one-Check started
+2026-12-14 22:52:45 spare-one-Check status 0
+2026-12-14 22:52:45 zero-spare-Check started
+2026-12-14 22:52:50 zero-spare-Check status 0
+2026-12-14 22:52:50 potts-Check started
+2026-12-14 22:56:00 potts-Check status 0
+2026-12-14 22:56:00 Announcement-replay started
+2026-12-14 22:59:31 Announcement-replay status 0
+2026-12-14 22:59:31 All-replay started
+2026-12-14 23:02:54 All-replay status 0
+2026-12-14 23:02:54 Module-check started
+2026-12-14 23:07:07 Module-check status 0
+PASS: build, import coverage, claims, exports, manuscript entry points and kernel replay.

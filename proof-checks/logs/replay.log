@@ -1,0 +1,51 @@
+Replay root AllSources.
+Collected 24743 declarations in 1107 project modules.
+Checking 327 repeated theorem proofs under fresh names.
+The base environment contains 10498 non-project modules.
+Kernel replay checked 24712 declarations including 18180 theorems.
+Excluded 31 generated runtime helpers with checked definitions.
+Among these, 53 Optimal modules contributed 460 checked declarations including 404 theorems.
+Replayed Optimal.polynomial_mixing_time
+Replayed Optimal.polynomial_mixing
+Replayed Optimal.optimal_mixing_time
+Replayed Optimal.optimal_mixing
+Replayed Optimal.uniform_tensorization
+Replayed Endpoint.polynomial_mixing
+Replayed Endpoint.theoremA
+Replayed Potts.Jerrum.jerrum_polynomial_mixing
+Replayed NoSpare.Ordinary.ordinary_target
+Replayed NoSpare.Ordinary.large_palette
+Replayed NoSpare.Tape.tape_count
+Replayed NoSpare.Tape.fair_bits
+Replayed NoSpare.Cost.graph_tickets_le
+Replayed NoSpare.Cost.ordTickets_eq
+Replayed SpareOne.kernel_eq_vertexColor
+Replayed SpareOne.kernel_isRevPSD
+Replayed SpareOne.reachable_on_colorings
+Replayed SpareOne.sampler_gap
+Replayed SpareOne.sampler_mixing
+Replayed SpareOne.delta_plus_one_fpras
+Replayed Potts.Final.list_potts_fpras_names
+Replayed Potts.Final.list_potts_fpras
+Replayed Potts.list_potts_mixing
+Replayed Potts.Loc.critD_le
+Replayed Potts.Hardness.gapMaxCut_to_pottsThreshold_below
+Replayed Potts.Hardness.gapMaxCut_to_sampler_below
+Replayed Endpoint.External.island_gap
+Replayed ColoringFiveQuarters.Ω_nonempty
+Replayed NoSpare.Ordinary.count_empty
+Replayed Endpoint.External.exists_block_move
+Replayed Endpoint.External.nested_blocks_scales
+Replayed Potts.Final.rotorTest_namesList_iff
+Replayed PaperClaims.A
+Replayed PaperClaims.B
+Replayed TreeClaims.D
+Replayed PaperClaims.E
+Replayed PottsClaims.F_mix
+Replayed CountClaims.C
+Replayed CountClaims.F_count
+Traversed 81787 declarations including transitive dependencies.
+Axioms used #[propext, Classical.choice, Quot.sound]
+real 202.52
+user 69.72
+sys 24.65

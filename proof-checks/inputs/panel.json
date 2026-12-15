@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Unified",
+  "solution_module": "Claims",
+  "theorem_names": [
+    "PaperClaims.A",
+    "PaperClaims.B",
+    "TreeClaims.D",
+    "PaperClaims.E",
+    "PottsClaims.F_mix",
+    "CountClaims.C",
+    "CountClaims.F_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "Lean paranoid": [
+      "/mnt/input/lean36/bin/leanchecker-paranoid",
+      "--silent",
+      "--from-export"
+    ],
+    "Lean4Lean Arena 4.33": [
+      "/mnt/run/arena33/arena/.lake/build/bin/lean4lean",
+      "--import"
+    ],
+    "nanoda": [
+      "/mnt/input/lean36/bin/nanoda_bin"
+    ],
+    "con-leche": [
+      "/mnt/input/lean36/bin/con-leche"
+    ],
+    "con-ron": [
+      "/mnt/input/lean36/bin/con-ron"
+    ]
+  }
+}

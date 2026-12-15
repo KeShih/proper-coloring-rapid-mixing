@@ -1,0 +1,1744 @@
+✔ [8708/9458] Built Endpoint.External.IslandChoice (7.5s)
+✔ [8709/9471] Built Endpoint.ScheduleParamsCore (7.3s)
+✔ [8710/9527] Built Endpoint.VisitPrices (7.5s)
+✔ [8711/9529] Built ColoringFiveQuarters.Defs (16s)
+✔ [8712/9531] Built Endpoint.ExploreTreeUnionCount (2.8s)
+✔ [8713/9531] Built Endpoint.Explore (5.7s)
+✔ [8714/9531] Built Endpoint.SweepUnion (7.3s)
+✔ [8715/9531] Built Endpoint.SweepContractTime (4.1s)
+✔ [8716/9531] Built Endpoint.SweepCloseNumerics (3.6s)
+⚠ [8717/9531] Built Endpoint.External.JointSupportKernel (3.7s)
+warning: Endpoint/External/JointSupportKernel.lean:69:0: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.SubMarkov.kcomp'`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/JointSupportKernel.lean:92:0: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.tvNorm_push_le`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/JointSupportKernel.lean:104:0: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.push_nonneg_mass`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/JointSupportKernel.lean:169:0: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.symm_comparison`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8718/9531] Built Endpoint.OrderCount (3.1s)
+✔ [8719/9531] Built Endpoint.Reports (9.4s)
+✔ [8720/9531] Built Endpoint.Erasure (26s)
+✔ [8721/9531] Built Endpoint.PaletteFloorAbsorbConstants (30s)
+✔ [8722/9531] Built Potts.Prob.EfronStein (119s)
+✔ [8723/9531] Built Potts.Freeze.Algebra (112s)
+⚠ [8724/9531] Built Endpoint.External.RouteProbabilityChain (116s)
+warning: Endpoint/External/RouteProbabilityChain.lean:117:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.stateAt_zero`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/RouteProbabilityChain.lean:119:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_nonneg`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/RouteProbabilityChain.lean:127:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_eq_prod`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/RouteProbabilityChain.lean:198:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_append`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/RouteProbabilityChain.lean:285:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.stateAt_take`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8725/9531] Built Endpoint.External.AvoidanceProduct (112s)
+✔ [8726/9531] Built Potts.Prob.Poincare (120s)
+✔ [8727/9531] Built Endpoint.PaletteFloorBoundary (8.1s)
+✔ [8728/9531] Built Endpoint.PaletteWeightsCore (9.2s)
+✔ [8729/9531] Built Endpoint.Release (9.8s)
+✔ [8730/9531] Built Endpoint.LinkDefects (10s)
+✔ [8731/9531] Built Endpoint.Support (10s)
+✔ [8732/9531] Built Endpoint.ExploreWeights (9.8s)
+✔ [8733/9531] Built Endpoint.ExploreTreeUnionScale (9.6s)
+✔ [8734/9531] Built Endpoint.Masks (10s)
+✔ [8735/9531] Built Endpoint.Geometry (12s)
+✔ [8736/9531] Built Endpoint.Routing (12s)
+✔ [8737/9531] Built Endpoint.Recurrence (8.1s)
+✔ [8738/9535] Built Endpoint.Insertion (9.6s)
+✔ [8739/9535] Built Endpoint.UniformLine (7.9s)
+✔ [8740/9535] Built Endpoint.Potential (7.7s)
+✔ [8741/9535] Built Endpoint.Forest (10s)
+✔ [8742/9535] Built ColoringFiveQuarters.StarOperators (44s)
+✔ [8743/9535] Built Endpoint.SweepCloseRounds (6.9s)
+✔ [8744/9535] Built Endpoint.ErrScoreCutoffMakeCounts (9.0s)
+✔ [8745/9535] Built Endpoint.ReportLaw (12s)
+✔ [8746/9535] Built Endpoint.PaletteFloorAbsorb (10s)
+✔ [8747/9535] Built Endpoint.PaletteFloorAttachCountCore (9.9s)
+✔ [8748/9535] Built Endpoint.PaletteWeightsGraphDefs (6.8s)
+✔ [8749/9535] Built Endpoint.PaletteWeightsFixed (7.2s)
+✔ [8750/9535] Built ColoringFiveQuarters.Consequences (25s)
+✔ [8751/9535] Built Endpoint.ReleaseChoices (5.8s)
+✔ [8752/9535] Built Endpoint.LinkSwaps (5.3s)
+✔ [8753/9535] Built Endpoint.SupportMean (5.9s)
+✔ [8754/9535] Built Endpoint.ExploreTreeUnion (6.3s)
+✔ [8755/9535] Built Endpoint.ExploreTests (6.8s)
+✔ [8756/9535] Built Endpoint.ErrScoreScalarDisp (6.6s)
+✔ [8757/9535] Built Endpoint.ScoreExceptional (6.6s)
+✔ [8758/9535] Built Endpoint.HistoryCovParent (4.0s)
+✔ [8759/9535] Built Endpoint.ScoreCost (5.7s)
+✔ [8760/9535] Built Endpoint.GeometryLow (5.6s)
+✔ [8761/9535] Built Endpoint.RouteLift (5.3s)
+✔ [8762/9535] Built Endpoint.OrderCountPair (5.8s)
+✔ [8763/9535] Built Endpoint.OneStep (6.6s)
+✔ [8764/9535] Built Endpoint.Transport (5.4s)
+✔ [8765/9535] Built Endpoint.FiberEnergy (5.4s)
+✔ [8766/9535] Built Endpoint.ActualLikelihoodAgree (9.0s)
+✔ [8767/9535] Built Endpoint.RouteLikelihood (7.0s)
+✔ [8768/9535] Built Endpoint.Thinning (8.2s)
+✔ [8769/9535] Built Endpoint.HistoryState (7.6s)
+✔ [8770/9535] Built Endpoint.PaletteWeightsGraphRow (5.1s)
+✔ [8771/9535] Built Endpoint.PaletteWeightsSum (5.3s)
+✔ [8772/9535] Built Endpoint.PaletteWeightsGraphScalar (5.1s)
+✔ [8773/9535] Built Endpoint.PaletteWeightsSensitivity (5.2s)
+✔ [8774/9535] Built Endpoint.PaletteFloorRedrawTarget (6.1s)
+✔ [8775/9535] Built Endpoint.Hamming (6.3s)
+⚠ [8776/9535] Built Potts.Sampling.Lazy (9.4s)
+warning: Potts/Sampling/Lazy.lean:145:55: Variable name `hγ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hγ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8777/9535] Built Endpoint.Statement (6.3s)
+✔ [8778/9535] Built ColoringTriangleFree.PlusTwoSpectral (7.6s)
+✔ [8779/9535] Built Endpoint.Pinning (6.6s)
+✔ [8780/9535] Built Endpoint.ReleaseSwitch (6.1s)
+✔ [8781/9535] Built Endpoint.ReleaseMultiplicity (5.9s)
+✔ [8782/9535] Built Endpoint.LinkDonors (5.2s)
+✔ [8783/9535] Built Endpoint.SupportBroad (6.2s)
+✔ [8784/9535] Built Endpoint.ExploreTreeCode (5.7s)
+✔ [8785/9535] Built Endpoint.ErrScoreScalar (10s)
+✔ [8786/9535] Built Endpoint.ErrScoreAverage (8.9s)
+✔ [8787/9535] Built Endpoint.ScoreDiff (8.5s)
+✔ [8788/9535] Built Endpoint.External.AvoidanceLLL (97s)
+✔ [8789/9535] Built Endpoint.External.RouteRecordsChain (96s)
+✔ [8790/9535] Built Endpoint.DoubleTransportCore (8.6s)
+✔ [8791/9535] Built Endpoint.PaletteFloorAux (20s)
+✔ [8792/9535] Built Endpoint.RoutePreimage (20s)
+✔ [8793/9535] Built Endpoint.OrderMarkedTail (8.7s)
+✔ [8794/9535] Built Endpoint.TreeBudgetEstScalar (21s)
+✔ [8795/9535] Built Endpoint.ThinningMomentPairDefs (15s)
+✔ [8796/9535] Built Endpoint.TwoLeafFiber (17s)
+✔ [8797/9535] Built Endpoint.ThinningExpectCard (17s)
+✔ [8798/9535] Built Endpoint.ThinningMomentStep (17s)
+✔ [8799/9535] Built Endpoint.ErrScorePairTreeEstWeight (17s)
+✔ [8800/9535] Built Potts.Jerrum.Reversible (80s)
+✔ [8801/9535] Built Endpoint.PaletteWeightsPhi (12s)
+✔ [8802/9535] Built Endpoint.PaletteWeightsGraph (21s)
+✔ [8803/9535] Built Endpoint.HistoryBranch (21s)
+✔ [8804/9535] Built Endpoint.JointReport (21s)
+✔ [8805/9535] Built Endpoint.SpareTailSlotRaw (21s)
+✔ [8806/9535] Built Endpoint.DrawEstimateRawPair (23s)
+✔ [8807/9535] Built Endpoint.PaletteTwoHopDefs (13s)
+✔ [8808/9535] Built Optimal.Base (14s)
+✔ [8809/9535] Built Endpoint.Oscillation (15s)
+✔ [8810/9535] Built Endpoint.Diagonal (14s)
+✔ [8811/9535] Built Endpoint.PaletteTwoHopFlow (14s)
+✔ [8812/9535] Built Endpoint.MixingTime (15s)
+✔ [8813/9537] Built Endpoint.LinkMissing (11s)
+✔ [8814/9537] Built Endpoint.ReleaseRareCount (12s)
+✔ [8815/9537] Built Endpoint.SupportReleaseChoices (11s)
+✔ [8816/9537] Built Endpoint.PaletteSwap (13s)
+✔ [8817/9537] Built Endpoint.ErrScoreScalarEdge (11s)
+✔ [8818/9537] Built Endpoint.ErrScoreScalarLost (11s)
+✔ [8819/9537] Built Endpoint.ThinningExpectIntegral (23s)
+✔ [8820/9537] Built Endpoint.ThinningMomentPair (23s)
+✔ [8821/9537] Built Endpoint.ThinningExpectSurvival (23s)
+✔ [8822/9537] Built Endpoint.ThinningMomentBound (23s)
+✔ [8823/9537] Built Endpoint.ThinningMomentLipIntegral (23s)
+✔ [8824/9537] Built Endpoint.PaletteWeightsGraphTotal (22s)
+✔ [8825/9537] Built Endpoint.PaletteWeightsApplication (22s)
+✔ [8826/9537] Built Endpoint.JointReportDraw (22s)
+✔ [8827/9537] Built Endpoint.HistoryInsertStep (22s)
+✔ [8828/9537] Built Endpoint.SpareTailSlot (22s)
+✔ [8829/9537] Built Endpoint.PaletteTwoHopCount (13s)
+✔ [8830/9537] Built Endpoint.PaletteTwoHopSymmetry (13s)
+✔ [8831/9537] Built Endpoint.PaletteTwoHopIndirectSum (13s)
+✔ [8832/9537] Built Endpoint.Dobrushin (13s)
+✔ [8833/9537] Built Endpoint.HistoryLaw (13s)
+✔ [8834/9537] Built Optimal.StepJensen (15s)
+✔ [8835/9537] Built Optimal.SplitPair (15s)
+✔ [8836/9537] Built Optimal.SmallScalar (15s)
+✔ [8837/9537] Built Optimal.SmallPath (15s)
+✔ [8838/9537] Built Optimal.Time (15s)
+✔ [8839/9537] Built Optimal.Field.Defs2 (5.4s)
+✔ [8840/9537] Built Optimal.DomStationary (5.5s)
+✔ [8841/9537] Built Optimal.RestrictedScale (5.7s)
+✔ [8842/9537] Built Optimal.RestrictedDeriv (5.9s)
+✔ [8843/9537] Built Optimal.Field.Kernel (5.9s)
+✔ [8844/9537] Built Optimal.Structure (5.1s)
+✔ [8845/9537] Built Endpoint.PaletteFloorIncomingCollisionDefinitions (5.2s)
+✔ [8846/9537] Built Optimal.ClipScalar (5.9s)
+✔ [8847/9537] Built Optimal.Dual (6.1s)
+✔ [8848/9537] Built Optimal.Params (7.9s)
+✔ [8849/9537] Built Endpoint.ErrScoreScalarSum (6.9s)
+✔ [8850/9537] Built Endpoint.LinkTransfer (7.4s)
+✔ [8851/9537] Built Endpoint.PaletteTwoHopDirect (7.9s)
+✔ [8852/9537] Built Endpoint.Tree (8.3s)
+✔ [8853/9537] Built Endpoint.SupportReleaseImages (6.8s)
+✔ [8854/9537] Built Endpoint.PaletteFloorIncomingLightCount (6.2s)
+✔ [8855/9537] Built Endpoint.ReleaseRareInverse (5.0s)
+✔ [8856/9537] Built Potts.Jerrum.Hard (99s)
+✔ [8857/9537] Built Endpoint.ThinningMomentTruncate (6.3s)
+✔ [8858/9537] Built Endpoint.ThinningMomentLipBound (7.6s)
+✔ [8859/9537] Built Endpoint.ThinningExpect (6.2s)
+✔ [8860/9537] Built Endpoint.PaletteWeightsMain (4.9s)
+✔ [8861/9537] Built Endpoint.PaletteWeightsGraphBudget (5.2s)
+✔ [8862/9537] Built Endpoint.ErrScoreScalarDispCat (5.2s)
+✔ [8863/9537] Built Endpoint.ErrScorePairSymmetry (5.0s)
+✔ [8864/9537] Built Endpoint.JointReportParent (6.8s)
+✔ [8865/9537] Built Endpoint.PaletteTwoHopIndirectLocal (7.4s)
+✔ [8866/9537] Built Endpoint.PaletteTwoHopBounds (7.1s)
+✔ [8867/9537] Built Endpoint.PaletteTwoHopDegree (7.8s)
+✔ [8868/9537] Built Endpoint.OrderProjection (8.4s)
+✔ [8869/9537] Built Endpoint.LargePalette (8.3s)
+✔ [8870/9537] Built Endpoint.HistoryMean (6.1s)
+✔ [8871/9537] Built Optimal.LargeTV (6.3s)
+✔ [8872/9537] Built Optimal.Field.Pinned (5.0s)
+✔ [8873/9537] Built Endpoint.HistoryInsertSuffix (17s)
+✔ [8874/9537] Built Optimal.SmallSupport (5.3s)
+✔ [8875/9537] Built Optimal.DomAvoid (5.4s)
+✔ [8876/9537] Built Optimal.Cut (5.0s)
+✔ [8877/9537] Built Optimal.Step (5.5s)
+✔ [8878/9542] Built Optimal.Restricted (5.7s)
+✔ [8879/9542] Built Endpoint.PaletteFloorIncomingCollisionRepeat (6.3s)
+✔ [8880/9542] Built Endpoint.PaletteFloorIncomingCollisionCount (7.4s)
+✔ [8881/9542] Built Endpoint.PaletteFloorIncomingCollisionFlow (7.7s)
+✔ [8882/9542] Built Optimal.SplitEntropy (7.2s)
+✔ [8883/9542] Built Optimal.Clip (7.5s)
+✔ [8884/9542] Built Endpoint.ErrScoreScalarVar (8.1s)
+✔ [8885/9542] Built Endpoint.LinkExterior (7.4s)
+✔ [8886/9542] Built Endpoint.ErrScoreScalarForestDefs (8.3s)
+✔ [8887/9542] Built Endpoint.TerminalForestCount (4.0s)
+✔ [8888/9542] Built Endpoint.RootListsConnectivity (5.5s)
+✔ [8889/9542] Built Endpoint.ScoreSlots (7.6s)
+✔ [8890/9542] Built Endpoint.TreeColors (5.5s)
+✔ [8891/9542] Built SpareOne.ConnAvail (5.1s)
+✔ [8892/9542] Built Endpoint.DisjointMix (5.6s)
+✔ [8893/9542] Built Endpoint.External.IslandRoute (6.8s)
+✔ [8894/9542] Built Endpoint.SupportReleaseInverse (5.6s)
+✔ [8895/9542] Built Endpoint.PaletteHeavyChoices (6.1s)
+✔ [8896/9542] Built Endpoint.ReleaseRare (7.4s)
+✔ [8897/9542] Built Endpoint.ThinningMomentLip (6.6s)
+✔ [8898/9542] Built Endpoint.PaletteWeights (5.7s)
+✔ [8899/9542] Built Endpoint.ThinningExpectCapped (7.3s)
+✔ [8900/9542] Built Endpoint.PaletteFloorEdge (5.7s)
+✔ [8901/9542] Built Endpoint.ErrScoreScalarDispThin (6.3s)
+✔ [8902/9542] Built Endpoint.ScoreDiffMask (5.5s)
+✔ [8903/9542] Built Endpoint.DrawEstimateBase (4.8s)
+✔ [8904/9542] Built Endpoint.ErrScorePairKernel (4.0s)
+✔ [8905/9542] Built Endpoint.ScoreParent (5.5s)
+✔ [8906/9542] Built Endpoint.HistoryCovMaskLocalSupport (4.8s)
+✔ [8907/9542] Built Endpoint.Cubes (21s)
+✔ [8908/9542] Built Endpoint.PaletteTwoHopIndirect (4.2s)
+✔ [8909/9542] Built Endpoint.PaletteTwoHopOutside (4.4s)
+✔ [8910/9542] Built Endpoint.PaletteTwoHopCancel (5.1s)
+✔ [8911/9542] Built Endpoint.OrderCountChannel (4.5s)
+✔ [8912/9542] Built Endpoint.External.BlockTree (3.0s)
+✔ [8913/9542] Built Endpoint.External.BlockDefs (3.0s)
+✔ [8914/9542] Built Endpoint.External.BlockSum (4.3s)
+✔ [8915/9542] Built Endpoint.Close (5.3s)
+✔ [8916/9542] Built Endpoint.HistoryLossAppend (5.3s)
+✔ [8917/9542] Built Optimal.Small (6.2s)
+✔ [8918/9542] Built Optimal.Dom (6.2s)
+✔ [8919/9542] Built Optimal.Ball (5.7s)
+✔ [8920/9542] Built Optimal.SqrtDrop (6.9s)
+✔ [8921/9542] Built Optimal.Local (6.1s)
+✔ [8922/9542] Built Endpoint.PaletteFloorIncomingCollisionPair (7.0s)
+✔ [8923/9542] Built Optimal.Split (6.7s)
+✔ [8924/9542] Built Endpoint.ErrScoreScalarForestCount (7.7s)
+✔ [8925/9542] Built Endpoint.DrawEstimateRawNonpair (7.1s)
+✔ [8926/9542] Built Endpoint.FrameNat (6.7s)
+✔ [8927/9542] Built Endpoint.ScoreSlotsPair (9.4s)
+✔ [8928/9542] Built SpareOne.ConnConflict (6.0s)
+✔ [8929/9542] Built Endpoint.TruePin (6.0s)
+✔ [8930/9542] Built Endpoint.External.IslandShape (5.4s)
+✔ [8931/9542] Built Endpoint.External.IslandCount (5.1s)
+✔ [8932/9542] Built Endpoint.External.IslandBrute (4.7s)
+✔ [8933/9542] Built Endpoint.PaletteFloorIncomingHeavyMaps (4.7s)
+✔ [8934/9542] Built Endpoint.SupportRelease (4.4s)
+✔ [8935/9542] Built Endpoint.PaletteFloorRare (4.5s)
+✔ [8936/9542] Built Endpoint.TreeBudgetEstRestricted (4.8s)
+✔ [8937/9542] Built Endpoint.ThinningMoment (5.4s)
+✔ [8938/9542] Built Endpoint.PaletteTiltAverage (6.6s)
+✔ [8939/9542] Built Endpoint.ThinningExpectCommon (5.1s)
+✔ [8940/9542] Built Endpoint.PaletteFloorLow (5.4s)
+✔ [8941/9542] Built Endpoint.TreeBudgetRaw (5.3s)
+✔ [8942/9542] Built Endpoint.DrawEstimateProduct (5.0s)
+✔ [8943/9542] Built Endpoint.TreeBudgetDelta (5.9s)
+✔ [8944/9542] Built Endpoint.ErrScoreCutoffMakeRamp (5.0s)
+✔ [8945/9542] Built Endpoint.TripleSpare (5.8s)
+✔ [8946/9542] Built Endpoint.MultiTree (5.8s)
+✔ [8947/9542] Built Endpoint.Walsh (6.9s)
+✔ [8948/9542] Built Endpoint.External.BlockResidual (5.9s)
+✔ [8949/9543] Built Endpoint.OrderCountHistory (6.8s)
+✔ [8950/9543] Built Endpoint.External.BlockGeometry (6.9s)
+✔ [8951/9546] Built Endpoint.PaletteTwoHop (7.1s)
+✔ [8952/9546] Built Endpoint.External.FineGeometry (6.6s)
+✔ [8953/9546] Built Endpoint.Assembly (6.1s)
+✔ [8954/9546] Built Endpoint.PinLawProject (4.6s)
+✔ [8955/9546] Built Endpoint.SpareTailStep (5.2s)
+✔ [8956/9546] Built Optimal.BallDrop (4.9s)
+✔ [8957/9546] Built Endpoint.HistoryLossStep (5.0s)
+✔ [8958/9546] Built Optimal.Induction (4.9s)
+✔ [8959/9546] Built Endpoint.PaletteFloorIncomingCollisionSum (5.3s)
+✔ [8960/9546] Built Endpoint.ErrScoreScalarForestFrequency (4.9s)
+✔ [8961/9546] Built Endpoint.FrameEquiv (4.2s)
+✔ [8962/9546] Built Endpoint.PinLawWeight (4.3s)
+✔ [8963/9546] Built Endpoint.DrawEstimateRaw (4.9s)
+✔ [8964/9546] Built Endpoint.PinLawDefs (3.8s)
+✔ [8965/9546] Built Endpoint.External.IslandPlan (4.2s)
+✔ [8966/9546] Built Endpoint.External.IslandSmall (4.9s)
+✔ [8967/9546] Built Endpoint.PaletteFloorIncomingHeavyDefs (4.5s)
+✔ [8968/9546] Built Endpoint.SupportReleaseExact (4.9s)
+✔ [8969/9546] Built Endpoint.PaletteFloorIncomingBadDefs (4.5s)
+✔ [8970/9546] Built Endpoint.PaletteFloorHigh (5.2s)
+✔ [8971/9546] Built Endpoint.PaletteFloorIncomingSmallCount (4.7s)
+✔ [8972/9546] Built Endpoint.PaletteFloorIncomingBadClassMean (5.4s)
+✔ [8973/9546] Built Endpoint.PaletteFloorAttachTransfer (6.0s)
+✔ [8974/9546] Built Endpoint.TreeBudgetRawBridge (5.3s)
+✔ [8975/9546] Built Endpoint.PaletteFloorIncomingBadClassRelease (5.8s)
+✔ [8976/9546] Built Endpoint.PaletteSum (5.3s)
+✔ [8977/9546] Built Endpoint.ErrScoreCutoffMakeSlots (5.8s)
+✔ [8978/9546] Built Endpoint.Pair (5.1s)
+✔ [8979/9546] Built Endpoint.BitProjection (5.6s)
+✔ [8980/9546] Built Endpoint.Identify (6.4s)
+✔ [8981/9546] Built Endpoint.HistoryInsert (6.5s)
+✔ [8982/9546] Built Endpoint.MultiTreeCube (10s)
+✔ [8983/9546] Built Endpoint.External.JointSupportDefs (6.3s)
+✔ [8984/9546] Built Endpoint.Reduction (4.9s)
+✔ [8985/9546] Built Endpoint.External.DiscoveryBlocks (6.3s)
+✔ [8986/9546] Built Endpoint.TreeBudgetLift (5.2s)
+✔ [8987/9546] Built Endpoint.HistoryLoss (5.8s)
+✔ [8988/9546] Built Endpoint.PinLawKernel (5.4s)
+✔ [8989/9546] Built Endpoint.DrawEstimateMean (6.1s)
+✔ [8990/9546] Built Endpoint.External.IslandOptions (6.5s)
+✔ [8991/9546] Built Endpoint.External.IslandPath (7.2s)
+✔ [8992/9546] Built Endpoint.PaletteFloorIncomingHeavyBound (7.1s)
+✔ [8993/9546] Built Endpoint.External.IslandAdvice (7.9s)
+✔ [8994/9546] Built Endpoint.PaletteFloorIncomingBadBoard (6.1s)
+✔ [8995/9546] Built Endpoint.PaletteFloorWeighted (7.3s)
+✔ [8996/9546] Built Endpoint.PaletteFloorIncomingBadClassPrice (7.4s)
+✔ [8997/9546] Built Endpoint.TreeBudgetPoint (8.9s)
+✔ [8998/9546] Built Endpoint.ErrScoreCutoffMake (10s)
+✔ [8999/9546] Built Endpoint.Perturb (7.4s)
+✔ [9000/9546] Built Endpoint.PairBasis (11s)
+✔ [9001/9546] Built Endpoint.HistorySpare (9.4s)
+✔ [9002/9546] Built Endpoint.OrderForestTrees (9.2s)
+✔ [9003/9546] Built Endpoint.HistoryCovSupport (8.7s)
+✔ [9004/9546] Built Endpoint.OrderMarked (7.9s)
+✔ [9005/9546] Built Endpoint.MultiWalsh (10s)
+✔ [9006/9546] Built Endpoint.Terminal (8.3s)
+✔ [9007/9546] Built Endpoint.External.JointSupportSweep (10s)
+⚠ [9008/9546] Built Endpoint.External.DiscoveryMoment (11s)
+warning: Endpoint/External/DiscoveryMoment.lean:59:0: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.nonnb_symm`:
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9009/9546] Built Endpoint.External.DiscoveryProcess (9.6s)
+✔ [9010/9546] Built Endpoint.HistoryLossMoment (12s)
+✔ [9011/9546] Built Endpoint.DrawEstimateScalar (11s)
+✔ [9012/9546] Built Endpoint.External.IslandProper (9.9s)
+✔ [9013/9546] Built Endpoint.External.IslandPlanRun (12s)
+✔ [9014/9546] Built Endpoint.PaletteFloorIncomingBadClass (36s)
+✔ [9015/9546] Built Endpoint.TreeBudgetCost (35s)
+✔ [9016/9546] Built Endpoint.PaletteFloorAll (40s)
+✔ [9017/9546] Built Endpoint.External.IslandFacts (40s)
+✔ [9018/9546] Built Endpoint.SpareLimit (13s)
+✔ [9019/9546] Built Endpoint.Contract (13s)
+✔ [9020/9546] Built Endpoint.SpareTailPool (13s)
+✔ [9021/9546] Built Endpoint.SpareTailSuccess (13s)
+✔ [9022/9546] Built Potts.Jerrum.Average (134s)
+✔ [9023/9546] Built Potts.Jerrum.Gram (129s)
+✔ [9024/9546] Built Endpoint.HistoryCovMean (16s)
+✔ [9025/9546] Built Endpoint.OrderForest (16s)
+✔ [9026/9546] Built Endpoint.Sector (17s)
+✔ [9027/9546] Built Endpoint.SimpleModes (8.2s)
+✔ [9028/9546] Built Endpoint.Upgrade (4.7s)
+✔ [9029/9546] Built Endpoint.RouteTerminal (5.3s)
+✔ [9030/9546] Built Endpoint.TerminalIndex (4.7s)
+✔ [9031/9546] Built Endpoint.MultiWalshFrame (15s)
+✔ [9032/9546] Built Endpoint.External.DiscoveryIncidence (9.6s)
+⚠ [9033/9546] Built Endpoint.External.DiscoveryReplay (10s)
+warning: Endpoint/External/DiscoveryReplay.lean:610:39: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9034/9546] Built Endpoint.External.DiscoveryTested (11s)
+✔ [9035/9546] Built Endpoint.Disjoint (34s)
+⚠ [9036/9546] Built Endpoint.External.DiscoveryShadow (8.1s)
+warning: Endpoint/External/DiscoveryShadow.lean:40:0: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.coef_le`:
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/DiscoveryShadow.lean:64:0: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.shadow_union`:
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/DiscoveryShadow.lean:70:0: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.shadow_mono`:
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9037/9546] Built Endpoint.External.JointSupportClean (16s)
+✔ [9038/9550] Built Endpoint.External.DiscoveryLeaves (10s)
+✔ [9039/9550] Built Endpoint.HistoryLossOmitted (7.4s)
+✔ [9040/9550] Built Endpoint.SpareTailJensen (8.1s)
+✔ [9041/9550] Built Endpoint.DrawEstimateBounds (9.8s)
+✔ [9042/9550] Built Endpoint.External.DiscoveryConstants (11s)
+✔ [9043/9550] Built Endpoint.HistoryLossProjection (7.0s)
+✔ [9044/9550] Built Endpoint.DoubleDelete (9.0s)
+✔ [9045/9550] Built Endpoint.SpareTailAvail (10s)
+✔ [9046/9550] Built Endpoint.External.IslandDecode (11s)
+✔ [9047/9550] Built Endpoint.SpareTailSuccessStep (10s)
+✔ [9048/9550] Built Endpoint.HistoryCovNext (10s)
+✔ [9049/9550] Built Endpoint.SectorLimit (8.4s)
+✔ [9050/9550] Built Endpoint.HistoryCovOrder (9.8s)
+✔ [9051/9550] Built Endpoint.OrderCurvature (9.7s)
+✔ [9052/9550] Built Endpoint.TreeBudgetMovesCount (9.5s)
+✔ [9053/9550] Built Endpoint.PairSum (9.9s)
+✔ [9054/9550] Built Endpoint.Concrete (7.2s)
+✔ [9055/9551] Built Endpoint.Deplete (7.8s)
+✔ [9056/9551] Built Endpoint.TerminalOutcome (7.4s)
+✔ [9057/9551] Built Endpoint.TerminalSupport (7.7s)
+✔ [9058/9551] Built Endpoint.SweepDiscoveryBudgetCut (8.0s)
+✔ [9059/9551] Built Endpoint.External.DiscoveryPattern (8.4s)
+✔ [9060/9551] Built Endpoint.SingleFrame (18s)
+✔ [9061/9551] Built Endpoint.ActualExploreChoice (9.5s)
+✔ [9062/9551] Built Endpoint.ActualExploreDefs (11s)
+✔ [9063/9551] Built Endpoint.HistoryLossBounds (11s)
+✔ [9064/9551] Built Endpoint.DoubleConnected (9.5s)
+✔ [9065/9554] Built Endpoint.External.DiscoveryHit (20s)
+✔ [9066/9554] Built Endpoint.SpareTailDrop (12s)
+✔ [9067/9554] Built Endpoint.External.IslandLarge (11s)
+✔ [9068/9554] Built Endpoint.HistoryCovLocal (10s)
+✔ [9069/9554] Built Endpoint.SpareTailCap (10s)
+✔ [9070/9554] Built Endpoint.ActualLikelihoodLog (9.9s)
+✔ [9071/9554] Built Endpoint.SectorSum (10s)
+✔ [9072/9554] Built Endpoint.Extensions (62s)
+✔ [9073/9554] Built Endpoint.SectorStep (62s)
+✔ [9074/9554] Built Endpoint.ActualExploreBase (62s)
+✔ [9075/9554] Built Endpoint.HistoryLossTerminal (58s)
+✔ [9076/9554] Built Endpoint.MultiInduct (66s)
+✔ [9077/9554] Built Endpoint.MultiSignsGraphSplit (63s)
+✔ [9078/9558] Built Endpoint.DoubleMap (63s)
+✔ [9079/9558] Built Endpoint.SpareTailAverage (60s)
+⚠ [9080/9558] Built Endpoint.External.DiscoveryOffered (63s)
+warning: Endpoint/External/DiscoveryOffered.lean:97:59: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9081/9559] Built Potts.Jerrum.Metropolis (200s)
+✔ [9082/9559] Built Endpoint.SpareTailCombine (43s)
+✔ [9083/9559] Built Endpoint.HistoryCovSites (43s)
+✔ [9084/9559] Built Endpoint.ActualLikelihoodFactor (43s)
+✔ [9085/9559] Built Endpoint.External.Island (45s)
+✔ [9086/9559] Built Endpoint.HistoryCovDraw (33s)
+✔ [9087/9559] Built Endpoint.ExtensionCases (11s)
+✔ [9088/9559] Built Endpoint.TripleReduction (13s)
+✔ [9089/9559] Built Endpoint.SectorGraph (13s)
+✔ [9090/9559] Built Endpoint.Isolate (25s)
+✔ [9091/9559] Built Endpoint.DoubleTree (15s)
+✔ [9092/9559] Built Endpoint.MultiSignsGraph (22s)
+✔ [9093/9559] Built Endpoint.SpareTailBound (16s)
+⚠ [9094/9559] Built Endpoint.External.DiscoveryGrowth (25s)
+warning: Endpoint/External/DiscoveryGrowth.lean:426:28: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/DiscoveryGrowth.lean:537:21: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/DiscoveryGrowth.lean:537:47: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9095/9559] Built Endpoint.MultiReduction (8.1s)
+✔ [9096/9559] Built Endpoint.External.BlockFiber (18s)
+✔ [9097/9559] Built Endpoint.HistoryCovMaskLocalDefs (17s)
+✔ [9098/9559] Built Endpoint.HistoryCovSum (22s)
+✔ [9099/9559] Built Endpoint.ActualLikelihoodLive (18s)
+✔ [9100/9559] Built Endpoint.DoubleActive (20s)
+✔ [9101/9559] Built Endpoint.DeletionEnergy (21s)
+✔ [9102/9559] Built Endpoint.Leaf (21s)
+⚠ [9103/9559] Built Endpoint.External.DiscoveryJoint (28s)
+warning: Endpoint/External/DiscoveryJoint.lean:315:69: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9104/9559] Built Endpoint.SectorModes (41s)
+✔ [9105/9559] Built Potts.Mixing.Schedule (220s)
+✔ [9106/9559] Built Endpoint.External.Block (45s)
+✔ [9107/9559] Built Endpoint.HistoryCovTree (25s)
+✔ [9108/9559] Built Endpoint.HistoryCovMark (38s)
+✔ [9109/9559] Built Endpoint.HistoryCovFamily (45s)
+✔ [9110/9559] Built Endpoint.HistoryCovMaskLocal (46s)
+✔ [9111/9559] Built SpareOne.ConnLeaf (32s)
+✔ [9112/9559] Built Endpoint.DoubleSpare (34s)
+✔ [9113/9559] Built Endpoint.EnergyReduction (32s)
+✔ [9114/9559] Built Endpoint.LeafEnergyCharge (32s)
+✔ [9115/9559] Built Endpoint.LeafEnergyGraph (32s)
+✔ [9116/9559] Built Endpoint.LeafEnergyProject (32s)
+✔ [9117/9559] Built Endpoint.InductionReduction (58s)
+✔ [9118/9559] Built Endpoint.ErrScoreCutoffTreeCount (58s)
+✔ [9119/9559] Built Endpoint.ErrScoreCutoffTreeSum (58s)
+✔ [9120/9559] Built Endpoint.TreeBudgetMovesLaw (62s)
+⚠ [9121/9559] Built Endpoint.External.DiscoveryTail (63s)
+warning: Endpoint/External/DiscoveryTail.lean:95:30: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9122/9559] Built Endpoint.LeafEnergySpectrum (64s)
+✔ [9123/9559] Built SpareOne.ConnAttach (91s)
+✔ [9124/9559] Built Endpoint.SectorInductCore (90s)
+✔ [9125/9559] Built Endpoint.TerminalPrices (96s)
+✔ [9126/9569] Built Endpoint.ErrScorePairLocal (91s)
+✔ [9127/9569] Built Endpoint.HistoryCovBudget (96s)
+✔ [9128/9569] Built Endpoint.ErrScoreLift (96s)
+✔ [9129/9569] Built Endpoint.DoubleCases (103s)
+✔ [9130/9569] Built Endpoint.ErrScoreCutoffTree (104s)
+✔ [9131/9569] Built Endpoint.TreeBudgetMoves (104s)
+✔ [9132/9569] Built Endpoint.LeafEnergyOperator (106s)
+✔ [9133/9569] Built Endpoint.TwoLeafGraph (106s)
+✔ [9134/9569] Built Endpoint.LeafEnergyCancel (106s)
+✔ [9135/9572] Built Potts.Rotor.Basic (14s)
+✔ [9136/9572] Built Endpoint.TwoLeafChargeDef (44s)
+✔ [9137/9572] Built SpareOne.Connectivity (48s)
+✔ [9138/9572] Built Endpoint.ErrScorePairDraw (53s)
+✔ [9139/9572] Built Endpoint.LeafEnergyCost (55s)
+✔ [9140/9572] Built Endpoint.MultiProject (71s)
+✔ [9141/9572] Built Endpoint.ErrScoreLiftSlots (66s)
+✔ [9142/9572] Built Endpoint.MultiCases (35s)
+✔ [9143/9572] Built Endpoint.DoubleBefore (41s)
+✔ [9144/9574] Built Endpoint.TwoLeafActions (16s)
+✔ [9145/9574] Built Endpoint.TreeBudgetEstCore (31s)
+✔ [9146/9574] Built Endpoint.TwoLeafPinAction (32s)
+✔ [9147/9574] Built Potts.Rotor.Walk (6.1s)
+✔ [9148/9574] Built Endpoint.MultiTwoLeafPinMap (30s)
+✔ [9149/9574] Built Endpoint.ErrScorePairTreeSum (28s)
+✔ [9150/9574] Built Endpoint.ErrScoreScalarDispActual (29s)
+✔ [9151/9574] Built Endpoint.TwoLeafActive (33s)
+✔ [9152/9574] Built Endpoint.ErrScorePairParent (24s)
+✔ [9153/9574] Built Endpoint.TwoLeafPinRows (30s)
+✔ [9154/9575] Built Endpoint.MultiSignsDef (22s)
+✔ [9155/9575] Built Endpoint.MultiSignsSumCubes (22s)
+✔ [9156/9575] Built Endpoint.DoubleProject (21s)
+✔ [9157/9575] Built Endpoint.ErrScoreLiftSupport (22s)
+✔ [9158/9575] Built Endpoint.LeafEnergyTransfer (24s)
+✔ [9159/9575] Built Endpoint.MultiTwoLeafPinRows (25s)
+✔ [9160/9575] Built Potts.Rotor.Cycle (7.0s)
+✔ [9162/9575] Built Endpoint.ErrScorePairTreeCost (12s)
+✔ [9163/9575] Built Endpoint.TwoLeafSum (11s)
+✔ [9164/9575] Built Endpoint.TreeBudgetEst (13s)
+✔ [9165/9575] Built Endpoint.TwoLeafProject (9.8s)
+✔ [9166/9575] Built Endpoint.TwoLeafChargeLocal (6.1s)
+✔ [9167/9575] Built Endpoint.ErrScorePairTreeEstCore (13s)
+✔ [9168/9575] Built Endpoint.MultiSignsRates (6.0s)
+✔ [9169/9575] Built Endpoint.DoubleJoined (6.3s)
+✔ [9170/9575] Built Endpoint.ErrScoreClipFlip (6.5s)
+✔ [9171/9575] Built Endpoint.LeafEnergy (8.2s)
+✔ [9172/9575] Built Endpoint.TwoLeafChargeSum (8.5s)
+✔ [9173/9575] Built Potts.Rotor.Witness (4.3s)
+✔ [9174/9575] Built Endpoint.TwoLeafPin (10s)
+✔ [9175/9575] Built Endpoint.TreeBudgetEstSlope (12s)
+✔ [9176/9575] Built Endpoint.DoublePassive (10s)
+✔ [9177/9583] Built Endpoint.ErrScorePairTreeEst (12s)
+✔ [9178/9585] Built Endpoint.SectorInduct (11s)
+✔ [9179/9585] Built Endpoint.TwoLeafCharge (17s)
+✔ [9180/9588] Built Endpoint.TwoLeafOperator (22s)
+✔ [9181/9588] Built SpareOne.Nonempty (8.2s)
+✔ [9182/9588] Built Endpoint.DoublePassiveMix (10s)
+✔ [9183/9588] Built Endpoint.RootLists (8.7s)
+✔ [9184/9590] Built Potts.Rotor.Structure (12s)
+✔ [9185/9593] Built Endpoint.IslandApplication (7.7s)
+✔ [9186/9593] Built NoSpare.SpectralMarkov (7.4s)
+⚠ [9187/9594] Built NoSpare.Basic (7.6s)
+warning: NoSpare/Basic.lean:58:0: automatically included section variable(s) unused in theorem `NoSpare.blank_notMem`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Basic.lean:70:0: automatically included section variable(s) unused in theorem `NoSpare.fullList_subset`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Basic.lean:77:8: automatically included section variable(s) unused in theorem `NoSpare.mem_ordFull`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Basic.lean:80:8: automatically included section variable(s) unused in theorem `NoSpare.mem_blanks`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Basic.lean:144:0: automatically included section variable(s) unused in theorem `NoSpare.wt_pos`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9188/9594] Built Endpoint.DoubleLeaf (7.7s)
+✔ [9189/9594] Built Endpoint.OrderApplication (7.8s)
+✔ [9190/9594] Built Endpoint.TwoLeaf (10s)
+✔ [9191/9596] Built Potts.Rotor.Split (4.2s)
+✔ [9192/9599] Built SpareOne.KernelDegree (6.1s)
+✔ [9193/9599] Built NoSpare.SpectralExp (6.7s)
+⚠ [9194/9599] Built NoSpare.FlagsProb (7.4s)
+warning: NoSpare/FlagsProb.lean:111:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9195/9599] Built NoSpare.Partition (7.0s)
+✔ [9196/9599] Built Endpoint.DoubleLeafMix (7.7s)
+✔ [9197/9601] Built Endpoint.DoubleReduction (6.7s)
+✔ [9198/9601] Built Potts.Rotor.Gallai (5.1s)
+✔ [9199/9601] Built SpareOne.Edge (6.6s)
+✔ [9200/9601] Built SpareOne.KernelKempe (6.5s)
+✔ [9201/9601] Built SpareOne.Kernel (7.4s)
+✔ [9202/9606] Built SpareOne.Product (7.4s)
+✔ [9203/9606] Built Endpoint.DoubleClassify (7.4s)
+⚠ [9204/9606] Built NoSpare.Mixing (9.1s)
+warning: NoSpare/Mixing.lean:73:55: Variable name `hγ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hγ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9205/9606] Built SpareOne.ConcentrationMedian (5.9s)
+✔ [9206/9606] Built Endpoint.DoubleTransport (5.6s)
+✔ [9207/9606] Built Potts.Rotor.Family (3.1s)
+✔ [9208/9606] Built SpareOne.EdgeSequence (5.2s)
+✔ [9209/9606] Built Endpoint.External.BlockTerminal (5.9s)
+✔ [9210/9606] Built SpareOne.ConcentrationMoment (5.2s)
+✔ [9211/9606] Built SpareOne.KernelProposal (5.6s)
+✔ [9212/9606] Built Endpoint.DoubleFactors (5.1s)
+✔ [9213/9611] Built Potts.Rotor.Repair (3.2s)
+✔ [9214/9611] Built Endpoint.MultiLeafCount (6.4s)
+✔ [9215/9611] Built SpareOne.ConcentrationBoost (5.6s)
+ℹ [9216/9611] Built SpareOne.EdgeProduct (4.9s)
+info: SpareOne/EdgeProduct.lean:128:0: 'SpareOne.edgeless_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:129:0: 'SpareOne.empty_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:130:0: 'SpareOne.EdgeStep.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:131:0: 'SpareOne.EdgeStep.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:132:0: 'SpareOne.EdgeStep.half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:133:0: 'SpareOne.EdgeOrder.exists_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:134:0: 'SpareOne.EdgeOrder.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:135:0: 'SpareOne.EdgeOrder.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:136:0: 'SpareOne.EdgeOrder.ordinary_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpareOne/EdgeProduct.lean:137:0: 'SpareOne.EdgeOrder.ordinary_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9217/9613] Built Endpoint.BlockApplication (4.8s)
+✔ [9218/9613] Built Endpoint.External.BlockScales (5.1s)
+✔ [9219/9613] Built Potts.Rotor.Greedy (3.0s)
+✔ [9220/9613] Built SpareOne.Concentration (5.7s)
+✔ [9221/9613] Built Potts.Rotor.Count (3.4s)
+✔ [9222/9616] Built Endpoint.DoubleAction (6.3s)
+✔ [9223/9616] Built Potts.Rotor.Test (3.3s)
+⚠ [9224/9616] Built NoSpare.EdgeBlank (6.1s)
+warning: NoSpare/EdgeBlank.lean:59:28: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9225/9616] Built Endpoint.FineRoutePartition (6.3s)
+✔ [9226/9616] Built Potts.Rotor.Uncolorable (4.4s)
+✔ [9227/9616] Built Endpoint.External.RouteDefs (6.9s)
+✔ [9228/9616] Built Endpoint.MultiTwoLeafDef (6.2s)
+✔ [9229/9618] Built Endpoint.MultiTwoLeafPinAction (7.3s)
+✔ [9230/9618] Built Endpoint.MultiSignsModel (7.9s)
+✔ [9231/9618] Built Endpoint.DoubleState (6.0s)
+✔ [9232/9618] Built Endpoint.DoublePull (7.0s)
+✔ [9233/9618] Built Endpoint.MultiChargesDef (5.9s)
+✔ [9234/9618] Built Endpoint.MultiChargesLocal (7.1s)
+✔ [9235/9618] Built Potts.Rotor.Sharp (4.9s)
+✔ [9236/9618] Built Endpoint.ActualLikelihoodProjection (5.8s)
+✔ [9237/9618] Built Endpoint.External.DonorDefs (5.7s)
+✔ [9238/9618] Built Endpoint.External.MeetingWalk (6.7s)
+✔ [9239/9618] Built Endpoint.External.CompressionDefs (7.6s)
+✔ [9240/9618] Built Endpoint.MultiTwoLeafMix (9.1s)
+✔ [9241/9618] Built Endpoint.MultiTwoLeafSum (9.8s)
+✔ [9242/9618] Built Endpoint.MultiSignsSlices (7.4s)
+✔ [9243/9618] Built Endpoint.MultiTwoLeafPin (12s)
+✔ [9244/9618] Built Endpoint.MultiLeafCost (29s)
+✔ [9245/9618] Built Endpoint.DoubleCount (14s)
+✔ [9246/9618] Built Endpoint.MultiAssembly (14s)
+✔ [9247/9618] Built Endpoint.ActualLikelihoodTest (10s)
+✔ [9248/9618] Built Endpoint.MultiParallelSigns (24s)
+✔ [9249/9618] Built Endpoint.MultiChargesWinner (20s)
+✔ [9250/9618] Built Endpoint.External.DonorTests (13s)
+✔ [9251/9618] Built Endpoint.External.OppositeLegal (10s)
+✔ [9252/9618] Built Endpoint.External.MeetingFlip (11s)
+✔ [9253/9618] Built Endpoint.External.ReconstructionHidden (11s)
+✔ [9254/9618] Built Endpoint.External.CompressionRetain (10s)
+✔ [9255/9618] Built Endpoint.External.MeetingDonate (23s)
+✔ [9256/9618] Built Endpoint.External.CompressionAnchor (9.3s)
+✔ [9257/9619] Built Endpoint.MultiTwoLeafFiber (9.4s)
+✔ [9258/9619] Built Endpoint.MultiSignsRestriction (10s)
+✔ [9259/9619] Built Endpoint.MultiTwoLeafCharge (13s)
+✔ [9260/9619] Built Endpoint.MultiLeafMap (12s)
+✔ [9261/9619] Built Endpoint.DoubleSum (11s)
+✔ [9262/9623] Built Endpoint.MultiChargesMix (10s)
+✔ [9263/9623] Built Endpoint.MultiChargesOutside (14s)
+✔ [9264/9623] Built Endpoint.External.OppositeHistory (12s)
+✔ [9265/9626] Built Endpoint.External.MeetingRoute (12s)
+✔ [9266/9626] Built Endpoint.External.CompressionRare (14s)
+✔ [9267/9626] Built Endpoint.MultiSignsCoordinates (6.6s)
+✔ [9268/9626] Built Endpoint.External.DonorJoint (25s)
+✔ [9269/9626] Built Endpoint.MultiTwoLeafAction (12s)
+✔ [9270/9626] Built Endpoint.DoubleAlgebra (7.3s)
+✔ [9271/9626] Built Potts.Hardness.Defs (98s)
+✔ [9272/9626] Built Endpoint.DegreeBoundary (7.8s)
+✔ [9273/9626] Built Endpoint.DoubleOutside (8.2s)
+⚠ [9274/9626] Built Endpoint.External.RouteJointTransport (9.5s)
+warning: Endpoint/External/RouteJointTransport.lean:56:0: automatically included section variable(s) unused in theorem `Endpoint.External.Route.finColor_opposite`:
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9275/9626] Built Endpoint.External.ReconstructionInverse (7.8s)
+✔ [9276/9626] Built Endpoint.MultiChargesMap (14s)
+✔ [9277/9628] Built Endpoint.External.CompressionRelease (5.9s)
+✔ [9278/9629] Built Endpoint.MultiSignsDiagonal (7.5s)
+✔ [9279/9629] Built Endpoint.MultiSignsFrozen (7.0s)
+✔ [9280/9629] Built Endpoint.DoubleAggregate (12s)
+✔ [9281/9629] Built Endpoint.MultiLeaf (49s)
+✔ [9282/9629] Built Endpoint.MultiTwoLeafEnergy (20s)
+⚠ [9283/9629] Built Potts.Hardness.Dirichlet (63s)
+warning: Potts/Hardness/Dirichlet.lean:51:14: Variable name `hz₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9284/9629] Built Potts.Hardness.Decoder (34s)
+✔ [9285/9629] Built Endpoint.External.AvoidanceVector (30s)
+✔ [9286/9629] Built Endpoint.External.MeetingTests (6.8s)
+✔ [9287/9629] Built Endpoint.MultiSignsSum (10s)
+✔ [9288/9629] Built Endpoint.MultiChargesParallel (7.3s)
+✔ [9289/9629] Built Endpoint.External.CompressionTransfer (17s)
+✔ [9290/9629] Built Potts.Hardness.HistAux (63s)
+⚠ [9291/9629] Built Potts.Hardness.NegDef (56s)
+warning: Potts/Hardness/NegDef.lean:223:21: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9292/9629] Built Potts.Hardness.Assembly (56s)
+✔ [9293/9629] Built Endpoint.MultiChargesState (47s)
+✔ [9294/9629] Built Endpoint.External.RouteApplication (13s)
+✔ [9295/9629] Built Endpoint.DoubleGenerator (37s)
+✔ [9296/9629] Built Endpoint.MultiTwoLeaf (14s)
+✔ [9297/9629] Built Endpoint.MultiSigns (14s)
+✔ [9298/9629] Built Endpoint.MultiChargesPin (16s)
+✔ [9299/9629] Built Potts.Freeze.Sampling (128s)
+✔ [9300/9629] Built Endpoint.External.CompressionReverse (93s)
+✔ [9301/9629] Built Endpoint.External.JointSupportWeight (93s)
+✔ [9302/9629] Built Endpoint.DegreeStep (12s)
+✔ [9303/9629] Built Endpoint.MultiChargesJoin (36s)
+✔ [9304/9629] Built Endpoint.External.RouteJoint (12s)
+✔ [9305/9630] Built Endpoint.SweepDiscoveryWeight (26s)
+✔ [9306/9641] Built Endpoint.External.ReconstructionChain (26s)
+✔ [9307/9641] Built Endpoint.External.JointSupportRetain (27s)
+✔ [9308/9644] Built Potts.Hardness.Edges (137s)
+✔ [9309/9644] Built Potts.Hardness.Histogram (141s)
+✔ [9310/9645] Built Endpoint.External.RouteProbabilitySetup (142s)
+✔ [9311/9645] Built SpareOne.Tickets (13s)
+✔ [9312/9649] Built Endpoint.MultiChargesSum (13s)
+✔ [9313/9649] Built Endpoint.External.JointSupportUpdate (12s)
+✔ [9314/9649] Built Potts.Sampling.EstimateProduct (5.2s)
+✔ [9315/9649] Built Endpoint.External.RouteExploreDefs (28s)
+✔ [9316/9649] Built Endpoint.External.RouteScale (28s)
+⚠ [9317/9649] Built Potts.Hardness.Contraction (33s)
+warning: Potts/Hardness/Contraction.lean:38:0: automatically included section variable(s) unused in theorem `Potts.Hardness.conn_nonneg`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Potts/Hardness/Contraction.lean:114:0: automatically included section variable(s) unused in theorem `Potts.Hardness.Contr.prod_termW`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9318/9649] Built Endpoint.External.RouteProbabilityDonor (29s)
+⚠ [9319/9651] Built Endpoint.External.RouteProbabilityStates (28s)
+warning: Endpoint/External/RouteProbabilityStates.lean:354:19: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteProbabilityStates.lean:368:20: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteProbabilityStates.lean:562:19: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteProbabilityStates.lean:562:34: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9320/9651] Built Potts.Hardness.Levels (34s)
+✔ [9321/9651] Built Endpoint.MultiCharges (8.5s)
+✔ [9322/9651] Built SpareOne.TapeBatchSplit (9.5s)
+✔ [9323/9653] Built Potts.Sampling.Run (9.5s)
+✔ [9324/9653] Built Endpoint.External.JointSupportBiased (10s)
+✔ [9325/9653] Built Endpoint.ActualExploreGood (20s)
+✔ [9326/9653] Built Endpoint.RouteLocal (22s)
+⚠ [9327/9653] Built Endpoint.External.RouteProbabilitySupport (12s)
+warning: Endpoint/External/RouteProbabilitySupport.lean:175:77: Variable name `b₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9328/9653] Built Endpoint.External.RouteExploreValid (14s)
+⚠ [9329/9655] Built Endpoint.External.RouteProbabilityLive (19s)
+warning: Endpoint/External/RouteProbabilityLive.lean:30:23: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9330/9659] Built SpareOne.TapeBatchLaw (5.8s)
+✔ [9331/9659] Built Endpoint.DegreeCosts (7.5s)
+✔ [9332/9659] Built Potts.Hardness.Logical (16s)
+✔ [9333/9662] Built Endpoint.External.RouteDraw (11s)
+✔ [9334/9662] Built Endpoint.External.JointSupportRecurrence (16s)
+✔ [9335/9662] Built Endpoint.External.RouteExploreNumeric (12s)
+✔ [9336/9662] Built Endpoint.External.RouteRecordsKernel (12s)
+✔ [9337/9662] Built Potts.Sampling.EstimateTape (6.6s)
+⚠ [9338/9662] Built Endpoint.External.RouteVisitsNode (35s)
+warning: Endpoint/External/RouteVisitsNode.lean:210:42: Variable name `haf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _haf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9339/9662] Built Endpoint.DegreeDistinct (5.2s)
+✔ [9340/9662] Built Potts.Sampling.EstimateBatch (6.0s)
+✔ [9341/9662] Built Endpoint.External.JointSupportContract (11s)
+✔ [9342/9662] Built Endpoint.External.RouteConcrete (18s)
+✔ [9343/9662] Built Endpoint.ForestTheorem (8.4s)
+✔ [9344/9662] Built Endpoint.External.JointSupportCompare (9.0s)
+✔ [9345/9662] Built Potts.Hardness.Reduction (30s)
+⚠ [9346/9662] Built Endpoint.External.RouteExploreDonor (27s)
+warning: Endpoint/External/RouteExploreDonor.lean:405:43: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9347/9662] Built Endpoint.External.RouteVisitsReplay (26s)
+warning: Endpoint/External/RouteVisitsReplay.lean:391:0: automatically included section variable(s) unused in theorem `Endpoint.External.RouteVisits.cut_cut'`:
+  [Fintype W]
+  [LinearOrder W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] [LinearOrder W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Endpoint/External/RouteVisitsReplay.lean:410:53: Variable name `hsrc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsrc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsReplay.lean:464:53: Variable name `hsrc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsrc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsReplay.lean:464:79: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsReplay.lean:518:26: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9348/9662] Built Endpoint.ForestApplications (13s)
+✔ [9349/9662] Built SpareOne.Coercivity (13s)
+✔ [9350/9662] Built Endpoint.HistoryStep (13s)
+⚠ [9351/9662] Built Potts.Forest.Defs (10s)
+warning: Potts/Forest/Defs.lean:105:0: automatically included section variable(s) unused in theorem `Potts.hard_adj`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9352/9662] Built Potts.Probe (10s)
+⚠ [9353/9662] Built Endpoint.External.JointSupportFinal (15s)
+warning: Endpoint/External/JointSupportFinal.lean:387:46: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9354/9667] Built Endpoint.RouteSizes (93s)
+✔ [9355/9667] Built Endpoint.RouteAssembler (95s)
+⚠ [9356/9667] Built Endpoint.External.RouteCongestionReduce (93s)
+warning: Endpoint/External/RouteCongestionReduce.lean:516:21: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteCongestionReduce.lean:517:5: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9357/9667] Built Endpoint.PinLawLists (13s)
+✔ [9358/9667] Built Endpoint.PaletteFloorAbsorbGraph (12s)
+✔ [9359/9667] Built Endpoint.SpareTailAccepted (14s)
+✔ [9360/9667] Built Potts.Hardness.Complexity (85s)
+✔ [9361/9667] Built Potts.HardSamp.Color (91s)
+✔ [9362/9667] Built Potts.HardSamp.Decoder (91s)
+✔ [9363/9667] Built Endpoint.SweepCloseBound (25s)
+✔ [9364/9667] Built Potts.Forest.BlankAux (7.1s)
+✔ [9365/9667] Built Endpoint.HistoryCovBounds (7.6s)
+✔ [9366/9667] Built Endpoint.TerminalForestCore (26s)
+✔ [9367/9667] Built Endpoint.ErrScoreScalarForestBound (26s)
+✔ [9368/9667] Built NoSpare.FlagCubes (10s)
+✔ [9369/9667] Built Potts.Forest.Cube (5.1s)
+✔ [9370/9667] Built Potts.Toggle.Walsh (5.2s)
+✔ [9371/9671] Built Potts.Toggle.Graph (5.4s)
+✔ [9372/9671] Built Potts.Model.Defs (5.1s)
+✔ [9373/9671] Built Endpoint.SweepDiscovery (5.9s)
+✔ [9374/9671] Built Endpoint.External.RouteIntegrateBridge (5.9s)
+✔ [9375/9671] Built Endpoint.PinLaw (5.2s)
+⚠ [9376/9671] Built Endpoint.External.JointSupportBad (7.3s)
+warning: Endpoint/External/JointSupportBad.lean:339:21: Variable name `hSb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9377/9671] Built Endpoint.PaletteFloorNormalization (6.6s)
+✔ [9378/9671] Built Endpoint.PaletteFloorIncomingEnergy (7.6s)
+✔ [9379/9671] Built Endpoint.PaletteTwoHopNormalized (8.6s)
+✔ [9380/9671] Built Endpoint.HistoryCov (28s)
+✔ [9381/9671] Built Endpoint.SpareTailAcceptedRetention (33s)
+✔ [9382/9671] Built Endpoint.ErrScoreCutoff (29s)
+✔ [9383/9671] Built Endpoint.ErrScoreScalarForest (11s)
+✔ [9384/9671] Built Endpoint.TerminalForestEdges (11s)
+✔ [9385/9671] Built Endpoint.ErrScoreScalarGraph (11s)
+⚠ [9386/9671] Built Potts.Forest.Basic (3.5s)
+warning: Potts/Forest/Basic.lean:31:20: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Forest/Basic.lean:106:5: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Forest/Basic.lean:136:0: automatically included section variable(s) unused in theorem `Potts.CubeCalc.sum_chi_flip`:
+  [DecidableRel H.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableRel H.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Potts/Forest/Basic.lean:144:0: automatically included section variable(s) unused in theorem `Potts.flip_inversion`:
+  [DecidableRel H.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableRel H.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Potts/Forest/Basic.lean:177:18: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9387/9671] Built Potts.Toggle.Scalar (5.5s)
+✔ [9388/9671] Built Potts.Toggle.Trees (3.3s)
+✔ [9389/9671] Built NoSpare.FlagEmbed (7.3s)
+✔ [9390/9671] Built Potts.Sampling.EstimatePotts (4.3s)
+✔ [9391/9671] Built Potts.Rotor.Bridge (4.5s)
+✔ [9392/9671] Built Potts.Mixing.Defs (4.2s)
+✔ [9393/9671] Built Potts.Sampling.Defs (8.0s)
+⚠ [9394/9671] Built Potts.Hardness.Ports.Finite (75s)
+warning: Potts/Hardness/Ports/Finite.lean:128:18: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e', hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9395/9671] Built Endpoint.PinLawProfile (8.5s)
+✔ [9396/9671] Built Potts.Hardness.Ports.Extremal (75s)
+✔ [9397/9671] Built Endpoint.ActualExploreSweep (9.4s)
+⚠ [9398/9671] Built Endpoint.External.RouteVisitsPotential (79s)
+warning: Endpoint/External/RouteVisitsPotential.lean:287:23: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:287:51: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:287:66: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:325:21: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:326:28: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:326:54: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/External/RouteVisitsPotential.lean:418:22: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9399/9671] Built Endpoint.PaletteFloorIncomingBadTilt (4.6s)
+✔ [9400/9671] Built Endpoint.PaletteFloorIncomingCollision (4.8s)
+✔ [9401/9671] Built Endpoint.PaletteFloorCover (4.9s)
+✔ [9402/9671] Built Endpoint.PaletteFloorIncomingLightTransfer (4.0s)
+✔ [9403/9671] Built Endpoint.PaletteFloorMean (4.8s)
+✔ [9404/9671] Built Endpoint.PaletteFloorIncomingCheap (5.2s)
+✔ [9405/9671] Built Endpoint.PaletteTwoHopPartition (4.9s)
+✔ [9406/9671] Built Endpoint.ErrScorePair (5.2s)
+✔ [9407/9671] Built Endpoint.ErrScoreScalarDispFrame (4.0s)
+✔ [9408/9671] Built Endpoint.DrawEstimateSlots (6.1s)
+✔ [9409/9671] Built Endpoint.TreeBudgetEvent (6.3s)
+✔ [9410/9671] Built Endpoint.SpareTail (6.3s)
+✔ [9411/9671] Built Endpoint.ErrScoreCutoffSlots (6.1s)
+✔ [9412/9671] Built Endpoint.ErrScoreOrder (9.3s)
+✔ [9413/9671] Built Endpoint.ErrScoreScalarForestWeights (3.8s)
+✔ [9414/9671] Built Endpoint.TerminalForest (3.7s)
+✔ [9415/9671] Built Endpoint.ErrScoreCutoffMoments (4.0s)
+✔ [9416/9671] Built Potts.Model.Weight (3.9s)
+✔ [9417/9671] Built Endpoint.External.RouteIntegrateBad (23s)
+✔ [9418/9671] Built Potts.WSK.Defs (3.0s)
+✔ [9419/9671] Built Potts.Forest.CubeEnergy (4.2s)
+✔ [9420/9671] Built Potts.Counting.FinalFiber (4.1s)
+✔ [9421/9671] Built Potts.Toggle.CubeCases (4.6s)
+✔ [9422/9671] Built NoSpare.Averaged (6.0s)
+✔ [9423/9671] Built Potts.Mixing.CondVar (4.0s)
+✔ [9424/9671] Built Potts.Counting.Basic (5.1s)
+✔ [9425/9671] Built Potts.Sampling.Bernoulli (4.8s)
+✔ [9426/9671] Built Potts.Sampling.Walsh (4.9s)
+✔ [9427/9671] Built Potts.Jerrum.PottsMetropolis (8.1s)
+✔ [9428/9671] Built Endpoint.TerminalJoint (5.6s)
+✔ [9429/9671] Built Endpoint.PaletteFloorIncomingHeavy (3.0s)
+✔ [9430/9671] Built Endpoint.PaletteFloorIncomingBadTransfer (4.4s)
+✔ [9431/9671] Built Endpoint.PaletteFloorIncomingLightDefect (3.7s)
+✔ [9432/9671] Built Endpoint.PaletteFloorAttachDefs (3.6s)
+✔ [9433/9671] Built Potts.Hardness.Ports.Entropy (8.3s)
+✔ [9434/9671] Built Endpoint.KeyData (7.5s)
+✔ [9435/9671] Built Endpoint.PaletteFloorTotals (3.8s)
+✔ [9436/9671] Built Endpoint.DrawEstimate (3.8s)
+✔ [9437/9671] Built Endpoint.ErrScoreScalarDispRegular (4.9s)
+✔ [9438/9671] Built Endpoint.ErrScorePairTreePush (4.1s)
+✔ [9439/9671] Built Endpoint.ScheduleParamsEmpty (3.3s)
+✔ [9440/9671] Built Endpoint.TreeBudgetParent (4.3s)
+✔ [9441/9671] Built Endpoint.ErrScoreScalarLip (3.6s)
+✔ [9442/9671] Built Endpoint.ErrScoreScalarCommon (3.5s)
+✔ [9443/9671] Built Endpoint.ErrScoreTransfer (5.3s)
+✔ [9444/9671] Built Endpoint.TerminalDecodePair (3.6s)
+✔ [9445/9672] Built Endpoint.ErrScoreCutoffCost (3.0s)
+✔ [9446/9672] Built Endpoint.TerminalForestPins (3.5s)
+✔ [9447/9672] Built Potts.Sampling.EstimatePin (4.0s)
+✔ [9448/9672] Built Potts.WSK.Cube (4.2s)
+⚠ [9449/9672] Built Potts.Forest.Energy (4.2s)
+warning: Potts/Forest/Energy.lean:55:32: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9450/9672] Built NoSpare.Compare (4.1s)
+✔ [9451/9672] Built Potts.Toggle.CubeMerge (5.7s)
+✔ [9452/9672] Built Potts.Model.AvgLaw (7.9s)
+✔ [9453/9672] Built Potts.Mixing.Spectral (4.6s)
+✔ [9454/9672] Built Potts.Counting.FinalZero (4.2s)
+✔ [9455/9672] Built NoSpare.Poincare (5.3s)
+✔ [9456/9672] Built Potts.Counting.Arith (4.3s)
+✔ [9457/9672] Built Potts.Counting.Decompose (4.3s)
+✔ [9458/9672] Built Endpoint.PaletteFloorIncomingBad (4.2s)
+✔ [9459/9672] Built Endpoint.PaletteFloorIncomingLight (4.2s)
+✔ [9460/9672] Built Endpoint.TerminalConditional (4.8s)
+✔ [9461/9672] Built Potts.Counting.RepairStep (7.6s)
+⚠ [9462/9672] Built Potts.Sampling.Kernel (6.6s)
+warning: Potts/Sampling/Kernel.lean:326:48: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Sampling/Kernel.lean:327:5: Variable name `hlam` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlam
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9463/9672] Built Endpoint.PaletteFloorAttachCount (4.1s)
+✔ [9464/9672] Built Endpoint.PaletteFloorAttachChange (3.8s)
+✔ [9465/9672] Built Potts.Hardness.Ports.PottsTable (9.9s)
+✔ [9466/9672] Built Endpoint.KeyFactorStep (10s)
+✔ [9467/9672] Built Endpoint.KeyFactorIsland (10s)
+✔ [9468/9672] Built Endpoint.KeyFactor (11s)
+✔ [9469/9672] Built Endpoint.PaletteFloorIncomingSmallVacancies (4.9s)
+✔ [9470/9672] Built Endpoint.PaletteFloorIncomingLargeDefs (4.4s)
+✔ [9471/9672] Built Endpoint.PaletteFloorRedrawPair (4.6s)
+✔ [9472/9672] Built Endpoint.KeyMemberDonor (13s)
+✔ [9473/9672] Built Endpoint.PaletteFloorRepeatCount (4.7s)
+✔ [9474/9672] Built Endpoint.PaletteFloorPaths (5.6s)
+✔ [9475/9672] Built Endpoint.PaletteFloorGeometry (6.4s)
+✔ [9476/9672] Built Endpoint.TreeBudgetResidual (7.1s)
+✔ [9477/9672] Built Endpoint.ErrScorePairTreeBase (8.2s)
+✔ [9478/9673] Built Endpoint.ConcreteLocal (9.7s)
+✔ [9479/9673] Built Endpoint.ErrScoreCenter (6.6s)
+✔ [9480/9673] Built Endpoint.ErrScoreScalarComparison (7.5s)
+✔ [9481/9673] Built Endpoint.TerminalDecodeEdge (6.1s)
+✔ [9482/9673] Built Endpoint.ErrScoreCutoffFits (5.0s)
+✔ [9483/9673] Built Potts.WSK.Fiber (5.8s)
+✔ [9484/9673] Built Potts.Model.GapAux (6.3s)
+✔ [9485/9673] Built Potts.WSK.Kernel (7.0s)
+✔ [9486/9673] Built Potts.Mixing.EdgeLocal (6.5s)
+✔ [9487/9673] Built Potts.Sampling.Estimate (8.4s)
+✔ [9488/9673] Built Endpoint.KeyRecovery (33s)
+✔ [9489/9673] Built Optimal.Field.EnergyHat (4.5s)
+✔ [9490/9673] Built Potts.Forest.Blank (4.5s)
+✔ [9491/9673] Built Potts.Toggle.State (4.8s)
+✔ [9492/9673] Built Potts.Forest.BridgeModes (6.7s)
+✔ [9493/9673] Built Potts.Mixing.Chain (7.1s)
+✔ [9494/9673] Built Potts.Counting.FinalLog (5.1s)
+✔ [9495/9673] Built Potts.Counting.FinalTape (4.2s)
+✔ [9496/9673] Built NoSpare.BlankGap (7.1s)
+✔ [9497/9673] Built Endpoint.TerminalActual (5.6s)
+✔ [9498/9673] Built Potts.Counting.Repair (7.3s)
+✔ [9499/9673] Built Endpoint.PaletteFloorAttachFlow (6.6s)
+✔ [9500/9673] Built Potts.Sampling.Tape (8.0s)
+✔ [9501/9673] Built Endpoint.PaletteFloorIncomingSmall (6.2s)
+✔ [9502/9673] Built Potts.Model.AvgSpare (26s)
+✔ [9503/9673] Built Potts.Hardness.Ports.Tensor (15s)
+✔ [9504/9673] Built Endpoint.KeyFactorProd (11s)
+✔ [9505/9673] Built Endpoint.PaletteFloorIncomingAlgebra (7.7s)
+✔ [9506/9673] Built Endpoint.PaletteFloorIncomingLargeCount (5.2s)
+✔ [9507/9678] Built Endpoint.External.RouteVisitsFactor (16s)
+✔ [9508/9678] Built Endpoint.PaletteFloorIncomingSum (5.7s)
+✔ [9509/9678] Built Endpoint.PaletteFloorRepeat (4.0s)
+✔ [9510/9678] Built Endpoint.PaletteFloorParameters (4.6s)
+✔ [9511/9678] Built Endpoint.PaletteFloorAttachSum (5.1s)
+✔ [9512/9678] Built Endpoint.TreeBudgetConstants (6.7s)
+✔ [9513/9683] Built Endpoint.ScheduleParams (9.0s)
+✔ [9514/9683] Built Endpoint.ErrScoreJoint (7.9s)
+✔ [9515/9683] Built Endpoint.ErrScoreScalarActual (5.5s)
+✔ [9516/9683] Built Potts.Hardness.Ports.Nonuniform (36s)
+✔ [9517/9683] Built Potts.WSK.Compare (5.9s)
+✔ [9518/9683] Built Endpoint.ErrScoreCutoffVariation (6.2s)
+✔ [9519/9683] Built Potts.Mixing.EdgeEnergy (6.0s)
+✔ [9520/9683] Built Potts.Mixing.EdgeCond (6.1s)
+✔ [9521/9683] Built Potts.Hardness.Ports.AsymTerminalAuxCount (19s)
+✔ [9522/9683] Built Endpoint.KeyMember (31s)
+✔ [9523/9683] Built Endpoint.TerminalMeeting (10s)
+✔ [9524/9683] Built Potts.Toggle.CubeState (11s)
+⚠ [9525/9683] Built NoSpare.Chain (12s)
+warning: NoSpare/Chain.lean:57:0: automatically included section variable(s) unused in theorem `NoSpare.Chain.label_lt`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Chain.lean:66:0: automatically included section variable(s) unused in theorem `NoSpare.Chain.label_injective`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Chain.lean:76:0: automatically included section variable(s) unused in theorem `NoSpare.Chain.exists_label`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: NoSpare/Chain.lean:249:0: automatically included section variable(s) unused in theorem `NoSpare.Chain.card_ticket_pos`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9526/9683] Built Potts.Forest.BridgeSum (13s)
+✔ [9527/9683] Built Potts.Counting.Average (7.1s)
+✔ [9528/9683] Built Endpoint.TerminalReplace (8.7s)
+✔ [9529/9683] Built Endpoint.PaletteFloorIncomingPairCases (6.2s)
+✔ [9530/9683] Built Endpoint.PaletteFloorIncomingLarge (5.5s)
+✔ [9531/9683] Built Endpoint.PaletteFloorIncomingRate (5.1s)
+✔ [9532/9683] Built Endpoint.PaletteFloorBudget (6.3s)
+✔ [9533/9683] Built Endpoint.PaletteFloorGraph (5.0s)
+✔ [9534/9683] Built Endpoint.PaletteFloorStrongSum (5.1s)
+✔ [9535/9683] Built Endpoint.TreeBudgetEight (6.3s)
+✔ [9536/9683] Built Endpoint.RevealBudget (8.1s)
+✔ [9537/9683] Built Endpoint.ErrScore (7.8s)
+✔ [9538/9683] Built Endpoint.ErrScorePairTree (8.7s)
+✔ [9539/9683] Built Potts.Model.AvgSite (20s)
+✔ [9540/9683] Built Potts.Hardness.Ports.AsymTerminalAuxStirling (19s)
+✔ [9541/9683] Built Endpoint.ErrScoreCutoffThreshold (7.1s)
+✔ [9542/9683] Built Potts.Mixing.EdgeBridge (8.0s)
+✔ [9543/9683] Built Potts.Toggle.CubeLe (7.5s)
+✔ [9544/9687] Built Potts.Forest.BridgeFC (7.8s)
+✔ [9545/9687] Built NoSpare.Estimate (10s)
+✔ [9546/9687] Built Potts.Counting.Remainder (7.6s)
+✔ [9547/9687] Built Potts.Counting.FinalSoft (7.1s)
+✔ [9548/9687] Built Endpoint.ActualLikelihoodLift (9.4s)
+✔ [9549/9687] Built Endpoint.PaletteFloorIncomingPair (8.7s)
+✔ [9550/9687] Built Endpoint.PaletteFloorIncomingLargeSumCore (6.8s)
+✔ [9551/9687] Built Endpoint.RoutePrices (39s)
+✔ [9552/9687] Built Endpoint.KeyBridge (39s)
+⚠ [9553/9687] Built Potts.Hardness.Ports.Phases (45s)
+warning: Potts/Hardness/Ports/Phases.lean:212:0: Definition `Potts.Hardness.Ports.phaseFintype` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+✔ [9554/9687] Built Endpoint.PaletteFloorAttach (12s)
+✔ [9555/9687] Built Endpoint.PaletteFloorStrong (11s)
+✔ [9556/9689] Built Endpoint.UniformReveal (6.7s)
+✔ [9557/9689] Built Endpoint.TreeBudget (6.9s)
+✔ [9558/9689] Built Endpoint.ErrScoreClip (6.0s)
+✔ [9559/9689] Built Endpoint.TerminalDecode (33s)
+✔ [9560/9689] Built Potts.Forest.FC (5.1s)
+✔ [9561/9689] Built Potts.Toggle.Local (5.5s)
+✔ [9562/9689] Built NoSpare.CountList (4.7s)
+✔ [9563/9689] Built Potts.Counting.FinalPeel (4.4s)
+✔ [9564/9689] Built Potts.Counting.Factor (4.8s)
+✔ [9565/9689] Built Endpoint.PaletteFloorIncomingLargeSum (3.9s)
+✔ [9566/9689] Built Endpoint.PaletteFloorIncomingGroup (3.9s)
+✔ [9567/9689] Built Endpoint.ActualLikelihood (5.7s)
+✔ [9568/9689] Built Endpoint.PaletteFloorReturn (4.2s)
+✔ [9569/9689] Built Endpoint.ErrScoreClipBoundary (4.1s)
+✔ [9570/9689] Built Potts.Toggle.Main (2.8s)
+✔ [9571/9689] Built Potts.Backfill.DegreeList (2.6s)
+✔ [9572/9689] Built Endpoint.PaletteFloorIncomingAggregate (3.9s)
+✔ [9573/9689] Built Endpoint.ActualProhibition (5.3s)
+✔ [9574/9689] Built Endpoint.OrientedRoute (12s)
+✔ [9575/9689] Built Potts.Hardness.Ports.Diagonal (14s)
+✔ [9576/9689] Built Potts.WSK.Gap (11s)
+✔ [9577/9691] Built Endpoint.ActualLikelihoodEdge (5.9s)
+✔ [9578/9691] Built Endpoint.ErrScoreReady (4.2s)
+✔ [9579/9691] Built Endpoint.ErrScoreScalarClip (3.0s)
+✔ [9580/9691] Built Endpoint.PaletteFloorIncoming (3.4s)
+✔ [9581/9691] Built Potts.Model.AvgEdge (6.6s)
+⚠ [9582/9691] Built Endpoint.KeySum (22s)
+warning: Endpoint/KeySum.lean:581:17: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9583/9695] Built Endpoint.ActualProhibitionRun (7.5s)
+✔ [9584/9695] Built Potts.Hardness.Ports.AsymDefs (6.9s)
+✔ [9585/9695] Built Endpoint.OrientedPrices (7.4s)
+✔ [9586/9695] Built Endpoint.ErrScoreFinal (4.7s)
+✔ [9587/9695] Built Endpoint.ActualLikelihoodBoundary (5.0s)
+✔ [9588/9695] Built Potts.WSK.Main (8.6s)
+✔ [9589/9695] Built Endpoint.PaletteFloorCoarse (3.8s)
+⚠ [9590/9695] Built Potts.Model.Averaged (7.6s)
+warning: Potts/Model/Averaged.lean:87:22: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Model/Averaged.lean:111:29: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9591/9695] Built Endpoint.KeyVisits (9.0s)
+✔ [9592/9695] Built Potts.Hardness.Ports.AsymMomentsAuxCount (8.3s)
+✔ [9593/9695] Built Potts.Hardness.Ports.AsymMomentsAuxStirling (9.2s)
+✔ [9594/9695] Built Potts.Hardness.Ports.AsymFarAux (9.6s)
+✔ [9595/9695] Built Potts.Hardness.Ports.AsymRegularAux (8.6s)
+⚠ [9596/9700] Built Potts.Hardness.Ports.AsymTerminalAuxTypeSum (7.5s)
+warning: Potts/Hardness/Ports/AsymTerminalAuxTypeSum.lean:35:0: automatically included section variable(s) unused in theorem `Potts.Hardness.Ports.AsymTerminal.typ_apply`:
+  [Fintype χ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype χ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxTypeSum.lean:79:0: automatically included section variable(s) unused in theorem `Potts.Hardness.Ports.AsymTerminal.card_stub_fiber`:
+  [Fintype χ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype χ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxTypeSum.lean:117:11: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9597/9700] Built Endpoint.ErrScoreSchedule (6.4s)
+✔ [9598/9700] Built Endpoint.ActualLikelihoodRecorded (6.2s)
+✔ [9599/9700] Built Endpoint.ActualLikelihoodOpposite (6.0s)
+✔ [9600/9700] Built Potts.Hardness.Ports.AsymTerminalAuxLabel (8.2s)
+✔ [9601/9700] Built Endpoint.ActualTree (6.0s)
+✔ [9602/9700] Built Endpoint.PaletteFloorSplit (3.6s)
+✔ [9603/9700] Built Endpoint.FineApplicationScale (5.1s)
+⚠ [9604/9700] Built Potts.Model.Gap (8.7s)
+warning: Potts/Model/Gap.lean:25:24: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Model/Gap.lean:32:26: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Model/Gap.lean:78:26: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9605/9700] Built Potts.Hardness.Ports.AsymFar (9.6s)
+✔ [9606/9700] Built Potts.Hardness.Ports.AsymMomentsAuxUpper (10s)
+✔ [9607/9700] Built Potts.Hardness.Ports.AsymConcAux1 (10s)
+✔ [9608/9700] Built Endpoint.PaletteFloorSplitAux (4.0s)
+✔ [9609/9700] Built Potts.Hardness.Ports.AsymRegularAux2 (17s)
+✔ [9610/9700] Built Endpoint.ActualLikelihoodRun (12s)
+✔ [9611/9700] Built Potts.Hardness.Ports.AsymMomentsAuxSwitch (20s)
+⚠ [9612/9700] Built Potts.Hardness.Ports.AsymTerminalAuxSetup (11s)
+warning: Potts/Hardness/Ports/AsymTerminalAuxSetup.lean:245:17: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxSetup.lean:245:39: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxSetup.lean:245:62: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9613/9700] Built Endpoint.PaletteFloorTwoScales (16s)
+✔ [9614/9700] Built Potts.Hardness.Ports.AsymConcAux2 (19s)
+✔ [9615/9700] Built Potts.Mixing.EdgePoincare (26s)
+⚠ [9616/9700] Built Potts.Sampling.Gap (24s)
+warning: Potts/Sampling/Gap.lean:152:50: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9617/9700] Built Potts.Hardness.Ports.AsymMomentsAuxLower (20s)
+✔ [9618/9700] Built Potts.Hardness.Ports.AsymRegularAux3 (23s)
+✔ [9619/9702] Built Endpoint.PaletteFloor (8.7s)
+✔ [9620/9702] Built Endpoint.SweepClose (10s)
+⚠ [9621/9702] Built Potts.Mixing.EdgeProjection (9.8s)
+warning: Potts/Mixing/EdgeProjection.lean:42:27: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9622/9702] Built Potts.Sampling.Mixing (9.9s)
+warning: Potts/Sampling/Mixing.lean:35:24: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9623/9710] Built Potts.Hardness.Ports.AsymTerminalAuxConc1 (20s)
+✔ [9624/9710] Built Endpoint.ActualRouteLocal (24s)
+⚠ [9625/9710] Built Potts.Hardness.Ports.AsymTerminalAuxSwitch (21s)
+warning: Potts/Hardness/Ports/AsymTerminalAuxSwitch.lean:258:16: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9626/9710] Built Potts.Hardness.Ports.AsymConcAux3 (18s)
+✔ [9627/9710] Built Endpoint.RevealGeometry (5.3s)
+✔ [9628/9710] Built Endpoint.SweepFine (5.4s)
+✔ [9629/9710] Built Optimal.Field.Defs (7.7s)
+✔ [9630/9710] Built Potts.Hardness.Ports.AsymMoments (7.6s)
+✔ [9631/9710] Built Optimal.Field.Gap (8.2s)
+✔ [9632/9710] Built Potts.Hardness.Ports.AsymSimpleAux1 (9.8s)
+✔ [9633/9710] Built Potts.M1 (8.0s)
+✔ [9634/9710] Built Potts.Mixing.Family (9.8s)
+✔ [9635/9714] Built Potts.Sampling.Main (15s)
+✔ [9636/9714] Built Potts.Hardness.Ports.AsymSimpleAux3 (15s)
+✔ [9637/9714] Built Endpoint.ActualOriented (13s)
+✔ [9638/9714] Built Endpoint.LastInputs (10s)
+✔ [9639/9714] Built Endpoint.FineApplication (5.6s)
+✔ [9640/9714] Built Potts.Hardness.Ports.AsymTerminalAuxConc2 (22s)
+✔ [9641/9714] Built Optimal.Field.Cost (10s)
+✔ [9642/9715] Built Optimal.Field.Energy (13s)
+✔ [9643/9715] Built Optimal.Field.Active (11s)
+✔ [9644/9715] Built Endpoint.ActualTreeSource (23s)
+✔ [9645/9715] Built Optimal.Field.LeafDefs (27s)
+✔ [9646/9715] Built Potts.Sampling.EstimateChain (18s)
+⚠ [9647/9715] Built Potts.Mixing.ProductES (19s)
+warning: Potts/Mixing/ProductES.lean:102:60: Variable name `hLne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Mixing/ProductES.lean:219:43: This simp argument is unused:
+  hπ x hx h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9648/9715] Built Potts.Mixing.Round (19s)
+✔ [9649/9715] Built Potts.Hardness.Ports.AsymConcAux4 (26s)
+✔ [9650/9715] Built Potts.Hardness.Ports.AsymSimpleAux2 (20s)
+✔ [9651/9719] Built Endpoint.LastReduction (8.1s)
+✔ [9652/9719] Built Endpoint.FineApplicationData (8.1s)
+✔ [9653/9719] Built Optimal.Field.EnergyAvg (9.0s)
+✔ [9654/9719] Built Potts.Hardness.Ports.AsymQuenchedAux1 (11s)
+✔ [9655/9722] Built Potts.Hardness.Ports.AsymStageAuxGraph (11s)
+ℹ [9656/9724] Built Potts.Hardness.Ports.AsymTerminalAuxMove1 (12s)
+info: Potts/Hardness/Ports/AsymTerminalAuxMove1.lean:199:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+info: Potts/Hardness/Ports/AsymTerminalAuxMove1.lean:317:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+✔ [9657/9724] Built Optimal.Field.Support (7.3s)
+✔ [9658/9724] Built Potts.Hardness.Ports.AsymConc (8.9s)
+✔ [9659/9724] Built Optimal.Field.Leaf (9.9s)
+⚠ [9660/9724] Built Potts.Counting.FinalEstimator (12s)
+warning: Potts/Counting/FinalEstimator.lean:386:0: automatically included section variable(s) unused in theorem `Potts.Final.estLen_le`:
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9661/9724] Built Endpoint.SeparateInputs (6.7s)
+✔ [9662/9724] Built Potts.Mixing.RoundLoss (11s)
+✔ [9663/9724] Built Potts.Hardness.Ports.AsymSimpleAux4 (10s)
+✔ [9664/9724] Built Endpoint.FineApplicationBound (4.6s)
+✔ [9665/9724] Built Optimal.Field.Projected (10s)
+✔ [9666/9724] Built Potts.Hardness.Ports.AsymStageAuxPhase (11s)
+✔ [9667/9724] Built Potts.Counting.FinalAlgo (13s)
+✔ [9668/9726] Built Endpoint.SweepBadBudget (5.9s)
+✔ [9669/9726] Built Potts.Mixing.Localization (13s)
+⚠ [9670/9726] Built Potts.Hardness.Ports.AsymTerminalAuxMove2 (16s)
+warning: Potts/Hardness/Ports/AsymTerminalAuxMove2.lean:44:15: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxMove2.lean:159:43: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxMove2.lean:414:22: This simp argument is unused:
+  Function.update_of_ne hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixL, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Potts/Hardness/Ports/AsymTerminalAuxMove2.lean:418:22: This simp argument is unused:
+  Function.update_of_ne hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixR, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9671/9726] Built Potts.Hardness.Ports.AsymQuenchedAux2 (17s)
+✔ [9672/9727] Built Potts.Hardness.Ports.AsymSimpleAux5 (11s)
+✔ [9673/9727] Built NoSpare.BrooksDefs (3.0s)
+✔ [9674/9732] Built Optimal.Field (7.7s)
+✔ [9675/9732] Built Endpoint.SweepBadCore (5.5s)
+✔ [9676/9732] Built NoSpare.BrooksDegree (5.0s)
+✔ [9677/9732] Built Potts.Counting.FinalParts (11s)
+✔ [9678/9732] Built Potts.Mixing.SiteVariance (11s)
+✔ [9679/9732] Built NoSpare.BrooksOps (5.3s)
+✔ [9680/9732] Built Potts.Hardness.Ports.AsymTerminalAuxFinal (11s)
+✔ [9681/9732] Built Potts.Hardness.Ports.AsymQuenchedAux3 (11s)
+✔ [9682/9732] Built Potts.Counting.FinalBound (19s)
+⚠ [9683/9732] Built NoSpare.BrooksPath (4.4s)
+warning: NoSpare/BrooksPath.lean:72:0: automatically included section variable(s) unused in theorem `NoSpare.Brooks.rigid_component`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9684/9732] Built Endpoint.SweepFinalCore (5.7s)
+✔ [9685/9734] Built Potts.Hardness.Ports.AsymSimpleAux6 (13s)
+✔ [9686/9734] Built Endpoint.SweepBad (6.8s)
+✔ [9687/9734] Built Optimal.Projection (10s)
+⚠ [9688/9734] Built NoSpare.BrooksRigid (3.7s)
+warning: NoSpare/BrooksRigid.lean:165:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9689/9734] Built Endpoint.ActualScales (4.6s)
+✔ [9690/9734] Built Potts.Hardness.Ports.AsymTerminal (8.5s)
+✔ [9691/9734] Built Endpoint.SweepFinalTail (4.8s)
+✔ [9692/9734] Built Potts.Mixing.HeatBath (13s)
+✔ [9693/9734] Built Potts.Counting.Final (9.3s)
+✔ [9694/9734] Built Endpoint.SweepFinal (3.9s)
+✔ [9695/9734] Built SpareOne.WalkStep (4.8s)
+✔ [9696/9734] Built NoSpare.BrooksSwap (3.2s)
+✔ [9697/9734] Built Endpoint.ActualGeom (3.5s)
+✔ [9698/9734] Built Potts.Hardness.Ports.AsymSimpleAux7 (10s)
+✔ [9699/9734] Built Optimal.Tensor (6.0s)
+✔ [9700/9734] Built Endpoint.SweepDiscoveryBudget (4.7s)
+✔ [9701/9737] Built Potts.Hardness.Ports.AsymRegular (6.9s)
+✔ [9702/9737] Built Potts.Counting.FinalRelabel (7.0s)
+✔ [9703/9737] Built SpareOne.WalkTape (3.5s)
+✔ [9704/9738] Built Potts.Jerrum.Critical (7.3s)
+✔ [9705/9743] Built NoSpare.BrooksRecord (3.4s)
+✔ [9706/9743] Built Potts.Mixing.Critical (6.4s)
+⚠ [9707/9747] Built Endpoint.RouteCriterion (3.0s)
+warning: Endpoint/RouteCriterion.lean:64:2: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9708/9747] Built SpareOne.GapComparison (3.8s)
+✔ [9709/9751] Built SpareOne.ConnReach (3.4s)
+✔ [9710/9753] Built Endpoint.ActualGeomRegime (6.8s)
+✔ [9711/9753] Built NoSpare.Ordinary (5.3s)
+✔ [9712/9755] Built SpareOne.Gap (3.6s)
+✔ [9713/9755] Built SpareOne.Bias (3.7s)
+✔ [9714/9755] Built Endpoint.RecordCriterionSum (3.3s)
+✔ [9715/9755] Built Endpoint.RecordApplicationSum (3.1s)
+✔ [9716/9755] Built SpareOne.Mixing (4.6s)
+✔ [9717/9755] Built Endpoint.RecordCriterionSource (11s)
+⚠ [9718/9755] Built Potts.Hardness.Ports.AsymSimpleAux8 (18s)
+warning: Potts/Hardness/Ports/AsymSimpleAux8.lean:75:4: Unused tactic linter: `push_cast at hrem ⊢` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9719/9763] Built SpareOne.Counting (10s)
+⚠ [9720/9763] Built Endpoint.KeyBudget (14s)
+warning: Endpoint/KeyBudget.lean:91:26: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Endpoint/KeyBudget.lean:175:63: Variable name `hJ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hJ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9721/9763] Built Endpoint.ActualCanonical (16s)
+✔ [9722/9763] Built SpareOne.Schedule (4.9s)
+✔ [9723/9765] Built Endpoint.ActualExplore (17s)
+✔ [9724/9767] Built Endpoint.ExploreTreeAtomExp (5.8s)
+✔ [9725/9767] Built Endpoint.RecordCriterion (15s)
+✔ [9726/9767] Built Potts.Hardness.Ports.AsymSimpleAux9 (14s)
+✔ [9727/9772] Built Endpoint.ExploreTreeGeometryDyadic (3.5s)
+✔ [9728/9775] Built Endpoint.ExploreTreeGeometryBins (4.3s)
+✔ [9729/9775] Built SpareOne.Cost (5.2s)
+✔ [9730/9779] Built Endpoint.ExploreTreeAtom (4.9s)
+✔ [9731/9779] Built Endpoint.ExploreTreeGeometryLeaves (5.3s)
+✔ [9732/9779] Built Endpoint.ExploreTreeBin (5.2s)
+✔ [9733/9779] Built Endpoint.ActualComparison (14s)
+✔ [9734/9779] Built Endpoint.ExploreTreeAtomSites (4.1s)
+✔ [9735/9779] Built Potts.Hardness.Ports.AsymSimple (8.7s)
+✔ [9736/9779] Built SpareOne.TapeProduct (4.8s)
+✔ [9737/9779] Built Endpoint.RecordApplication (9.3s)
+✔ [9738/9783] Built Endpoint.ExploreTreeAtomGroup (4.4s)
+✔ [9739/9783] Built Endpoint.ExploreTreeGeometry (4.3s)
+✔ [9740/9784] Built Endpoint.ExploreTreeSearch (3.9s)
+✔ [9741/9784] Built SpareOne.TapeMedian (4.1s)
+✔ [9742/9788] Built Endpoint.ExploreTreeAtomPositions (4.1s)
+✔ [9743/9791] Built Endpoint.ExploreTreeAtomSum (4.1s)
+✔ [9744/9791] Built Endpoint.Conclusion (7.7s)
+✔ [9745/9791] Built Potts.Hardness.Ports.AsymQuenched (7.6s)
+✔ [9746/9792] Built Endpoint.ExploreTreeGeometrySatellite (4.1s)
+✔ [9747/9793] Built Endpoint.ExploreTreeGeometrySearch (4.0s)
+✔ [9748/9793] Built Endpoint.ExploreTreeSchedule (3.3s)
+⚠ [9749/9796] Built NoSpare.Tape (3.9s)
+warning: NoSpare/Tape.lean:62:36: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: NoSpare/Tape.lean:62:62: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9750/9798] Built Endpoint.ExploreTreeBudget (3.3s)
+✔ [9751/9798] Built SpareOne (3.4s)
+✔ [9752/9798] Built Endpoint.ExploreTreeAtomForce (3.3s)
+✔ [9753/9798] Built Endpoint.ExploreTreeGeometryGraph (3.6s)
+✔ [9754/9798] Built Endpoint.ExploreTreeQueue (3.7s)
+✔ [9755/9798] Built Endpoint.ExploreTreeCascade (3.6s)
+✔ [9756/9798] Built Endpoint.ExploreTreeScheduleUnique (3.7s)
+✔ [9757/9798] Built NoSpare.Cost (5.6s)
+✔ [9758/9798] Built Potts.Jerrum.HardMixing (9.5s)
+✔ [9759/9799] Built Endpoint.ExploreTreeAtomMoments (3.6s)
+✔ [9760/9799] Built Endpoint.ExploreTreeAtomTilt (3.7s)
+✔ [9761/9799] Built Endpoint.ExploreTreeBudgetGraph (3.4s)
+✔ [9762/9799] Built Endpoint.ExploreTreeGeometryShadow (3.6s)
+✔ [9763/9799] Built Endpoint.ExploreTreeGeometrySuccess (3.6s)
+✔ [9764/9799] Built Potts.Hardness.Ports.AsymStageAuxSel (13s)
+✔ [9765/9799] Built Endpoint.ExploreTreeTranscript (3.6s)
+✔ [9766/9799] Built Endpoint.ExploreTreeTail (3.8s)
+✔ [9767/9799] Built NoSpare (3.1s)
+✔ [9768/9800] Built Endpoint.SlackOffset (3.5s)
+✔ [9769/9800] Built Endpoint.ExploreTreeAtomActive (3.5s)
+✔ [9770/9800] Built Optimal.Large (7.3s)
+✔ [9771/9803] Built Optimal.MixingAux (7.1s)
+✔ [9772/9803] Built Optimal.ContractCompare (6.6s)
+✔ [9773/9803] Built Optimal.TV (6.9s)
+✔ [9774/9808] Built Endpoint.ExploreTreeGeometryDirect (3.9s)
+✔ [9775/9809] Built Endpoint.ExploreTreeGeometryFinal (3.6s)
+✔ [9776/9809] Built Endpoint.SlackRun (3.6s)
+✔ [9777/9809] Built Endpoint.SlackBase (3.7s)
+✔ [9778/9810] Built Endpoint.SlackChebyshev (3.5s)
+✔ [9779/9810] Built Endpoint.ExploreTreeAtomGraph (3.5s)
+✔ [9780/9811] Built Potts.Hardness.Ports.AsymStage (6.8s)
+✔ [9781/9811] Built Endpoint.ExploreTreeGeometryCost (3.6s)
+✔ [9783/9814] Built Optimal.Contract (6.9s)
+✔ [9784/9814] Built Endpoint.SlackObs (3.7s)
+✔ [9785/9814] Built Endpoint.Slack (4.5s)
+✔ [9786/9814] Built Endpoint.SlackSparsePot (4.1s)
+✔ [9787/9814] Built Endpoint.ExploreTreeAtomSatellites (4.1s)
+✔ [9788/9814] Built Endpoint.SmallRangeDegree (4.3s)
+✔ [9789/9814] Built Endpoint.External.ReconstructionStages (7.9s)
+✔ [9790/9814] Built Endpoint.SmallRangeDense (5.2s)
+✔ [9791/9814] Built Endpoint.ExploreTreeMarked (5.6s)
+✔ [9792/9814] Built Endpoint.ExploreTreeGeometryParameters (4.7s)
+✔ [9793/9814] Built Potts.Hardness.Ports.Asymptotic (8.1s)
+✔ [9794/9814] Built Endpoint.TwiceDegree (4.9s)
+✔ [9795/9814] Built Endpoint.SlackSparseStep (4.1s)
+✔ [9796/9814] Built Endpoint.ExploreTreeAtomPrices (3.8s)
+✔ [9797/9814] Built Endpoint.SmallRange (4.1s)
+✔ [9798/9814] Built Optimal.Mixing (9.5s)
+✔ [9799/9814] Built Endpoint.SlackSparseInduction (3.9s)
+✔ [9800/9814] Built Endpoint.ExploreTreeColoring (3.5s)
+✔ [9801/9814] Built Potts.Hardness.Ports.Combinatorics (7.0s)
+✔ [9802/9814] Built Endpoint.ExploreTreeColorPair (3.4s)
+✔ [9803/9814] Built Endpoint.ExploreTreeTransfer (3.4s)
+✔ [9804/9814] Built Endpoint.SlackSparse (4.1s)
+✔ [9805/9814] Built Optimal (6.4s)
+✔ [9806/9814] Built Potts.Hardness.Ports.Main (5.5s)
+✔ [9807/9814] Built Endpoint.ExploreTreePlan (2.8s)
+✔ [9808/9814] Built Endpoint.ExploreTreePlanTail (3.2s)
+ℹ [9809/9814] Built Announcement (5.7s)
+info: Announcement.lean:136:0: 'Optimal.polynomial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Announcement.lean:137:0: 'Optimal.polynomial_mixing_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9810/9814] Built Endpoint.ExploreTree (2.3s)
+✔ [9811/9814] Built Potts.Hardness.Unconditional (5.9s)
+✔ [9812/9814] Built Endpoint (4.1s)
+✔ [9813/9814] Built Potts.Release (4.3s)
+✔ [9814/9814] Built Potts (3.7s)
+Build completed successfully (9814 jobs).

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Unified",
+  "solution_module": "Claims",
+  "theorem_names": [
+    "PaperClaims.A",
+    "PaperClaims.B",
+    "TreeClaims.D",
+    "PaperClaims.E",
+    "PottsClaims.F_mix",
+    "CountClaims.C",
+    "CountClaims.F_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

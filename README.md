@@ -1,34 +1,49 @@
 # A Proof of Jerrum’s Conjecture and Approximate Counting down to Δ Colors
 
-**[Read the v3 research announcement (PDF, 13 pages)](paper/v3.pdf)**
+**[Read the paper · 13 pages](paper/v3.pdf)** &nbsp; · &nbsp; [Theorems A–F in Lean](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Verification results](proof-checks/) &nbsp; · &nbsp; [Reproduce the checks](proof-checks/REPRODUCE.md)
 
-The v3 announcement answers the three questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8) and gives an optimal-order mixing bound with fixed relative surplus. Let $G$ be a finite simple graph with $n\ge 1$ vertices, maximum degree $\Delta$ and a palette of $q$ colors.
+How many colors does it take to sample a proper coloring by updating one vertex at a time? How many does it take to count colorings approximately? For a graph of maximum degree $\Delta$, **$\Delta+2$ colors suffice for rapid mixing, and $\Delta$ suffice for approximate counting**.
 
-| Theorem | Range | Guarantee |
+The [v3 announcement](paper/v3.pdf) addresses the three questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8). Let $G$ be a finite simple graph with $n\ge 1$ vertices and a palette of $q$ colors.
+
+| Theorem | Colors | Guarantee |
 | --- | --- | --- |
-| [A · Jerrum’s conjecture](optimal-coloring/Announcement.lean) | $q \ge \Delta+2$ | Both the [single-site heat bath](endpoint/lean/Endpoint/Conclusion.lean) and [Jerrum’s original proposal chain](potts/Potts/Jerrum/HardMixing.lean) mix in at most $A n^C \log(1/\delta)$ steps for absolute constants $A,C$. |
-| [B · Optimal order](optimal-coloring/Optimal.lean) | $q \ge \Delta+2$ and $q \ge (1+\varepsilon)\Delta$ | For fixed $\varepsilon>0$, both chains mix in at most $C_\varepsilon n\log(n/\delta)$ steps, uniformly in the degree and palette size. |
-| C · Approximate counting | $q \ge \Delta$ | An [FPRAS](zero-spare/NoSpare/Ordinary.lean) counts proper colorings up to relative error, including at equality, and detects zero counts exactly. |
+| [A · Jerrum’s conjecture](optimal-coloring/Announcement.lean#L107) | $q\ge\Delta+2$ | Both single-site chains mix in at most $A n^C\log(1/\delta)$ steps for absolute constants $A,C$. |
+| [B · Optimal order](optimal-coloring/Optimal.lean#L65) | $q\ge\Delta+2$ and $q\ge(1+\varepsilon)\Delta$ | For every fixed $\varepsilon>0$, both chains mix in at most $C_\varepsilon n\log(n/\delta)$ steps. |
+| [C · Approximate counting](zero-spare/NoSpare/Ordinary.lean#L305) | $q\ge\Delta$ | An FPRAS counts proper colorings and detects zero counts exactly. Equality is included. |
 
-The mixing bounds hold from every proper start at total variation error $0<\delta\le 1/2$. On a clique with $\Delta+1$ colors, every single-site move is frozen. The [one-spare algorithm](spare-one/SpareOne.lean) uses tree flips to sample colorings. At $q=\Delta$, the counting algorithm allows temporary blanks.
+In A and B, the [heat bath](proof-checks/Claims.lean#L31) chooses a feasible color uniformly. [Jerrum’s chain](proof-checks/Claims.lean#L35) proposes a uniform color and rejects an improper proposal. Both choose a uniform vertex and start from any proper coloring. The error is total variation distance $0<\delta\le 1/2$.
 
-**Proof guide.** Section 8 of the PDF links each theorem to its Lean declaration. The [mixing proofs](optimal-coloring/) give the common polynomial bound in Theorem A, the fixed-surplus bound in Theorem B and the entropy inequality in Theorem E. See the [statements and axioms](optimal-coloring/verification/axioms.txt) and the [combined kernel replay](optimal-coloring/verification/announcement-replay.txt).
+### Why flip a tree?
 
-## Lean 4 results in this repository
+With $\Delta+1$ colors, every vertex of a properly colored $(\Delta+1)$-clique is frozen under single-site updates. A [tree flip](spare-one/SpareOne/KernelProposal.lean) can still exchange two colors on an entire component.
 
-The main declarations in Parts I–IV use only `propext`, `Classical.choice` and `Quot.sound`. For the counting algorithms, Lean verifies the accuracy guarantees and polynomial bounds on proposals or [random bits](zero-spare/NoSpare/Tape.lean). The running-time argument also uses implementation costs outside Lean. The hardness interpretation of Part IV uses the external bounded-degree MaxCut gap theorem and a polynomial-time implementation of the reductions.
+![A two-colored path on four vertices changes orange, teal, orange, teal to teal, orange, teal, orange. Adding the top edge forms a four-cycle whose colors stay fixed.](paper/tree-flip.png)
 
-**Further results.**
+*Suppose the coin allows a proposal, the chosen vertex has the smallest rank in its two-color component, and every list permits the swap. The path flips. Adding one edge closes a cycle, so the chain stays put.*
+
+[Theorem D](proof-checks/Claims.lean#L200) bounds the spectral gap of this walk. At $q=\Delta$, the counting algorithm introduces temporary [blanks](zero-spare/NoSpare/Chain.lean). [Theorem E](proof-checks/Claims.lean#L129) gives the entropy inequality behind the optimal mixing bound. [Theorem F](proof-checks/README.md#theorems-a-f) extends counting and mixing to list Potts models.
+
+## Verifying the proofs
+
+The five Lean 4.33.1 packages contain **1,105 library modules**. A [kernel replay](proof-checks/logs/replay.log) checked 18,180 theorems across those modules and two audit modules. The [seven formal statements](proof-checks/Claims.lean) for A–F use only `propext`, `Classical.choice` and `Quot.sound`.
+
+The seven statements passed [Lean 4.36.0 Comparator on source](proof-checks/logs/source.log) with all six checks enabled on the [compatibility port](proof-checks/inputs/compat.diff). The original 4.33.1 export passed a [version-matched panel](proof-checks/logs/pinned-matched.log). The [verification report](proof-checks/#checker-results) records the scope of each check, including a cross-version failure.
+
+For counting, Lean proves the probability guarantees and polynomial bounds on proposals or random bits. The paper supplies the remaining implementation costs. The hardness interpretation in Part IV also uses the external bounded-degree MaxCut gap theorem and a polynomial-time implementation of the reductions. See [what the checks establish](proof-checks/SCOPE.md).
+
+## Further results
 
 | Setting | Result | Package | Main declaration |
 |---|---|---|---|
 | lists, $\lvert L(v)\rvert \ge \deg(v)$ | **FPRAS** for the number of proper list colorings, with exact zero detection | [`potts/`](potts/) | [`Potts.Backfill.degree_list_count`](potts/Potts/Backfill/DegreeList.lean) |
-| $q \ge \Delta+1$ | Wang–Swendsen–Kotecký dynamics: spectral gap $\ge (q-\Delta)/(q(q-1))$ and polynomial worst-start mixing | [`potts/`](potts/) | [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean) |
-| Potts, $\lvert L(v)\rvert \ge \sum_{e\ni v}(1-B_e)$, $B_e\ge b>0$ | Polynomial worst-start mixing of the single-site heat bath, including equality (critical) | [`potts/`](potts/) | [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean) |
+| $q\ge2$ and $q\ge\Delta+1$ | Wang–Swendsen–Kotecký dynamics with spectral gap $\ge (q-\Delta)/(q(q-1))$ and polynomial worst-start mixing | [`potts/`](potts/) | [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean) |
+| Potts, $\varnothing\ne L(v)\subseteq [q]$, $\lvert L(v)\rvert \ge \sum_{e\ni v}(1-B_e)$, $0<b\le B_e\le1$ | Polynomial worst-start mixing of the single-site heat bath for fixed $q,b$, including equality | [`potts/`](potts/) | [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean) |
 | Potts, $\lvert L(v)\rvert \ge \sum_{e\ni v}(1-B_e)$, rational $B_e\in[0,1]$ | **FPRAS** with exact zero detection; hard edges allowed | [`potts/`](potts/) | [`Potts.Final.list_potts_fpras_names`](potts/Potts/Counting/FinalRelabel.lean) |
 | Potts, $q<(1-B)\Delta$, $q,\Delta\ge3$, $0\le B<1$ | Approximate counting and TV-$1/4$ sampling on simple triangle-free $\Delta$-regular graphs decide the bounded-degree MaxCut gap | [`potts/`](potts/) | [`Potts.Hardness.gapMaxCut_to_pottsThreshold_below`](potts/Potts/Hardness/Unconditional.lean), [`gapMaxCut_to_sampler_below`](potts/Potts/Hardness/Unconditional.lean) |
 
-**How the parts fit together.** The packages build on one another.
+### How the proofs fit together
+
 - [`endpoint/`](endpoint/) proves the *forest curvature inequality*. This is a spectral inequality for dynamics that recolor a whole two-colored tree component at once. It is the analytic input to the mixing theorem of Part III.
 - [`spare-one/`](spare-one/) applies the same inequality when every vertex has one spare color.
 - [`zero-spare/`](zero-spare/) removes the spare color altogether.
@@ -51,7 +66,7 @@ $$\Pr\!\left[|\widehat Z-Z|\le \varepsilon Z\right]\ge 1-\delta.$$
 
 **The idea.** At $q=\Delta$ a vertex can have no spare color, so the spectral estimate of Part II does not apply.
 1. Give every vertex a private *blank* label of small weight $\lambda$.
-2. Apply the forest curvature inequality to random sub-instances in which each blank is available independently with probability $\lambda$. Averaging over these sub-instances gives a sampler on partial colorings with spectral gap $\lambda/(2n(q+1))$.
+2. Apply the forest curvature inequality to random sub-instances in which each blank is available independently with probability $\lambda$. Averaging over these sub-instances gives a sampler on partial colorings with spectral gap at least $\lambda/(2n(q+1))$.
 3. A bounded version of the constructive Brooks argument shows that blanks are rare when $\lambda$ is small. One blank is filled by at most two Kempe swaps and one recoloring, all recorded in polynomially many ways. So the weighted count approximates $Z$.
 4. Inserting the edges one at a time turns sampling into counting.
 
@@ -87,13 +102,13 @@ lake env lean -j1 Check.lean
 lake env lean -j1 --run Replay.lean
 ```
 
-The counting proof has its own [Lean 4.33.1 kernel replay](spare-one/verification/replay.txt) and [axiom audit](spare-one/verification/axioms.txt). The multi-checker results of Part III apply to the mixing proof only.
+The counting proof has its own [Lean 4.33.1 kernel replay](spare-one/verification/replay.txt) and [axiom audit](spare-one/verification/axioms.txt). The [v3 checks](proof-checks/) also include the sampler and counting statements.
 
 ---
 
 ## Part III — Proof of Jerrum’s conjecture for $q \ge \Delta+2$ ([`endpoint/`](endpoint/), Version 2)
 
-This is the formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*](https://hexagonmath.org/2612.00325v2) (Version 2).
+For the current paper, see the [v3 checks](proof-checks/). This section records the earlier formalization of [*A Proof of Jerrum's Conjecture on Rapid Mixing for Graph Colorings*](https://hexagonmath.org/2612.00325v2) (Version 2).
 
 There exists an absolute integer constant $C \ge 2$ such that for every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices of maximum degree $\Delta$ and every integer $q \ge \Delta + 2$, the random-site heat-bath Glauber dynamics $P$ on proper $q$-colorings $\Omega(G, q)$ is reversible and positive semidefinite, with
 
@@ -137,7 +152,7 @@ The table summarizes the recorded Linux sandbox runs on precompiled exports. Six
 | `Comparator` statement & axiom check | PASS (`Your solution is okay!`, exit 0) | PASS (`Your solution is okay!`, exit 0) |
 | Negative control (`TheoremA -> True`) | REJECTED ([`control.log`](endpoint/verification/stock/control.log)) | REJECTED ([`negative36.log`](endpoint/lean436/logs/negative36.log)) |
 
-### Reproducing Part III
+### Reproducing the earlier Version 2 checks
 
 The following offline checks run from the repository root. They verify the files in the checkout and the recorded 4.33.1 verdicts without invoking Lean.
 
@@ -161,7 +176,7 @@ The [reproduction guide](endpoint/README.md) covers the proof map, the export st
 In the antiferromagnetic Potts model a monochromatic edge $e$ has weight $B_e\in[0,1]$ and every other edge has weight $1$. The [package guide](potts/README.md) states each theorem in full.
 
 - **Critical heat-bath mixing at positive temperature.** [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean): for nonempty lists in $\{0,\dots,q-1\}$, edge factors $b\le B_e\le1$ with $b>0$ and $|L(v)|\ge\sum_{e\ni v}(1-B_e)$ at every vertex (equality allowed), the uniform-site heat bath mixes from every valid start in time polynomial in $n$ of degree $O(q/b)$ (for $n\ge1$ and any $\varepsilon>0$); the constant is $D\le e^K(m+1)^K$ with $K=4(q-1)/b$. [`Potts.critical_potts_mixing`](potts/Potts/Mixing/Critical.lean) is the homogeneous case $q\ge(1-B)\Delta$, including equality.
-- **Wang–Swendsen–Kotecký dynamics.** [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean): for $q\ge\Delta+1$ the WSK chain (a uniform pair of colors, every two-colored component flipped by an independent fair coin) is positive semidefinite with gap at least $(q-\Delta)/(q(q-1))$ and total variation at most $\tfrac12\sqrt{|\Omega|-1}\,e^{-\gamma t}$ from every start.
+- **Wang–Swendsen–Kotecký dynamics.** [`Potts.WSK.wsk_mixing`](potts/Potts/WSK/Main.lean): for $q\ge2$ and $q\ge\Delta+1$ the WSK chain (a uniform pair of colors, every two-colored component flipped by an independent fair coin) is positive semidefinite with gap at least $(q-\Delta)/(q(q-1))$ and total variation at most $\tfrac12\sqrt{|\Omega|-1}\,e^{-\gamma t}$ from every start.
 - **Jerrum's original rule.** [`Potts.Jerrum.jerrum_polynomial_mixing`](potts/Potts/Jerrum/HardMixing.lean): for $q\ge\Delta+2$ the chain with uniform vertex and uniform color, rejecting improper proposals, is positive semidefinite without laziness and its gap is at least $(q-\Delta)/q$ times the heat-bath gap of Part III. [`Potts.Jerrum.potts_metropolis_critical`](potts/Potts/Jerrum/Critical.lean) gives the Metropolis version at positive temperature.
 - **List colorings with $|L(v)|\ge\deg(v)$.** [`Potts.Backfill.degree_list_count`](potts/Potts/Backfill/DegreeList.lean): a reversible hole rotor decides exactly whether a proper list coloring exists and bounds blank proliferation by $100(n+1)^6$, which turns the list theorem of Part I into an unconditional FPRAS with exact zero detection.
 - **FPRAS for heterogeneous List Potts models.** [`Potts.Final.list_potts_fpras_names`](potts/Potts/Counting/FinalRelabel.lean): for explicit lists $L(v)$, rational $B_e\in[0,1]$ (hard edges allowed) with $|L(v)|\ge\sum_{e\ni v}(1-B_e)$ at every vertex (equality allowed), and rationals $0<\varepsilon,\delta<1$, let $Z=\sum_x\prod_{e\text{ monochromatic in }x}B_e$ over all $x$ with $x(v)\in L(v)$. An explicit randomized algorithm decides $Z>0$ exactly, outputs $0$ on every tape when $Z=0$ and a positive value when $Z>0$, is within relative error $\varepsilon$ with probability at least $1-\delta$, and uses at most $2^{256}N^{80}\varepsilon^{-32}(\log(1/\delta)+1)$ random bits, $N=n+m+|\bigcup_vL(v)|+2$, independently of the bit size of the rationals. Its polynomial running time is argued from the definitions and not formalized.

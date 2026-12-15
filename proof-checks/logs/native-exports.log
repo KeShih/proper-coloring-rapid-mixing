@@ -1,0 +1,16 @@
+solution {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'} 753441147 27ab333bfdd0ff6090974e411e3559ae36b4cf63c06692bb4faaa94eecc2e2d3
+Theorems in export 54034 targets 7 axioms ['Classical.choice', 'Quot.sound', 'propext']
+Found CountClaims.C, CountClaims.F_count, PaperClaims.A, PaperClaims.B, PaperClaims.E, PottsClaims.F_mix, TreeClaims.D
+PASS
+extended {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'} 825673407 1c5674a27df6b170d43fe753501b37c1cc9299be695f09590c153910c1bf4cdb
+Theorems in export 56332 targets 39 axioms ['Classical.choice', 'Quot.sound', 'propext']
+Found ColoringFiveQuarters.Ω_nonempty, CountClaims.C, CountClaims.F_count, Endpoint.External.exists_block_move, Endpoint.External.island_gap, Endpoint.External.nested_blocks_scales, Endpoint.polynomial_mixing, Endpoint.theoremA, NoSpare.Cost.graph_tickets_le, NoSpare.Cost.ordTickets_eq, NoSpare.Ordinary.count_empty, NoSpare.Ordinary.large_palette, NoSpare.Ordinary.ordinary_target, NoSpare.Tape.fair_bits, NoSpare.Tape.tape_count, Optimal.optimal_mixing, Optimal.optimal_mixing_time, Optimal.polynomial_mixing, Optimal.polynomial_mixing_time, Optimal.uniform_tensorization, PaperClaims.A, PaperClaims.B, PaperClaims.E, Potts.Final.list_potts_fpras, Potts.Final.list_potts_fpras_names, Potts.Final.rotorTest_namesList_iff, Potts.Hardness.gapMaxCut_to_pottsThreshold_below, Potts.Hardness.gapMaxCut_to_sampler_below, Potts.Jerrum.jerrum_polynomial_mixing, Potts.Loc.critD_le, Potts.list_potts_mixing, PottsClaims.F_mix, SpareOne.delta_plus_one_fpras, SpareOne.kernel_eq_vertexColor, SpareOne.kernel_isRevPSD, SpareOne.reachable_on_colorings, SpareOne.sampler_gap, SpareOne.sampler_mixing, TreeClaims.D
+PASS
+unified {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'} 89253175 6486033f90ff1149fb981e9a5f6bff6e483c63a582b125743f41240ab69bd6b6
+Theorems in export 13253 targets 7 axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']
+Found CountClaims.C, CountClaims.F_count, PaperClaims.A, PaperClaims.B, PaperClaims.E, PottsClaims.F_mix, TreeClaims.D
+PASS
+unifiedWrong {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'} 89253343 9efd9df11ac292c8ce962342d60b594d48de9ef17366c8750405400ba3ce3817
+Theorems in export 13253 targets 7 axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']
+Found CountClaims.C, CountClaims.F_count, PaperClaims.A, PaperClaims.B, PaperClaims.E, PottsClaims.F_mix, TreeClaims.D
+PASS

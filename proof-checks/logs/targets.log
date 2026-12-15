@@ -1,0 +1,435 @@
+Optimal.polynomial_mixing_time :
+  ∃ A,
+    0 < A ∧
+      ∃ C,
+        2 ≤ C ∧
+          ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q) (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∃ (hH : ∃ t, Endpoint.worstDistance G q hq t ≤ δ) (hJ :
+                  ∃ t, Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ),
+                  ↑(Endpoint.mixingTime G q hq δ hH) ≤ A * ↑(Fintype.card V) ^ C * Real.log (1 / δ) ∧
+                    ↑(Potts.Jerrum.jerrumMixingTime G q hq δ hJ) ≤ A * ↑(Fintype.card V) ^ C * Real.log (1 / δ)
+'Optimal.polynomial_mixing_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimal.polynomial_mixing :
+  ∃ A,
+    0 < A ∧
+      ∃ C,
+        2 ≤ C ∧
+          ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q) (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∀ (t : ℕ),
+                  A * ↑(Fintype.card V) ^ C * Real.log (1 / δ) ≤ ↑t →
+                    Endpoint.worstDistance G q hq t ≤ δ ∧ Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ
+'Optimal.polynomial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimal.optimal_mixing_time (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q),
+        (1 + ε) * ↑G.maxDegree ≤ ↑q →
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∃ (hH : ∃ t, Endpoint.worstDistance G q hq t ≤ δ) (hJ :
+                  ∃ t, Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ),
+                  ↑(Endpoint.mixingTime G q hq δ hH) ≤ C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ∧
+                    ↑(Potts.Jerrum.jerrumMixingTime G q hq δ hJ) ≤
+                      C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ)
+'Optimal.optimal_mixing_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimal.optimal_mixing (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q),
+        (1 + ε) * ↑G.maxDegree ≤ ↑q →
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∀ (t : ℕ),
+                  C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ≤ ↑t →
+                    Endpoint.worstDistance G q hq t ≤ δ ∧ Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ
+'Optimal.optimal_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimal.uniform_tensorization (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]
+        (q : ℕ), G.maxDegree + 2 ≤ q → (1 + ε) * ↑G.maxDegree ≤ ↑q → Optimal.AT G q B
+'Optimal.uniform_tensorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.polynomial_mixing.{u} : Endpoint.Statement
+'Endpoint.polynomial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.theoremA.{u} : Endpoint.TheoremA
+'Endpoint.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Jerrum.jerrum_polynomial_mixing.{u} :
+  ∃ C,
+    2 ≤ C ∧
+      ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+        [inst_3 : DecidableRel F.Adj] (k : ℕ) (hk : F.maxDegree + 2 ≤ k),
+        have n := ↑(Fintype.card W);
+        have B := (n + 1) ^ C;
+        have γ := (↑k - ↑F.maxDegree) / ↑k * (1 / B);
+        ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+            (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) (1 / B) ∧
+          ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+              (Potts.Jerrum.jerrumKernel F k) ∧
+            ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+                (Potts.Jerrum.jerrumKernel F k) γ ∧
+              1 / ((1 + ↑F.maxDegree / 2) * B) ≤ γ ∧
+                (∀ σ ∈ ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k),
+                    ∀ (t : ℕ),
+                      (ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k)) fun y =>
+                          ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+                            (Potts.Jerrum.jerrumKernel F k) t σ y) ≤
+                        1 / 2 * √(↑k ^ Fintype.card W - 1) * Real.exp (-γ * ↑t)) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ε < 1 →
+                        ∃ (hex : ∃ t, Potts.Jerrum.jerrumWorstDistance F k hk t ≤ ε),
+                          IsLeast {t | Potts.Jerrum.jerrumWorstDistance F k hk t ≤ ε}
+                              (Potts.Jerrum.jerrumMixingTime F k hk ε hex) ∧
+                            Potts.Jerrum.jerrumMixingTime F k hk ε hex ≤
+                                ⌈(1 + ↑F.maxDegree / 2) * B * (n * Real.log ↑k / 2 + Real.log (1 / (2 * ε)))⌉₊ ∧
+                              ↑(Potts.Jerrum.jerrumMixingTime F k hk ε hex) ≤
+                                (n + 1) ^ (C + 1) * (n * Real.log ↑k + Real.log (1 / ε)) + 1
+'Potts.Jerrum.jerrum_polynomial_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Ordinary.ordinary_target.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] [Nonempty V] (O : SpareOne.EdgeOrder G) {rank : V → ℕ} (hr : Function.Injective rank) {q : ℕ}
+  (hΔ : G.maxDegree ≤ q) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) {r : ℕ} (hrδ : 4 * Real.log (1 / δ) ≤ ↑r) :
+  (q = 0 → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = 0) ∧
+    (q = 1 → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = if G.edgeFinset = ∅ then 1 else 0) ∧
+      (q = 2 →
+          (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card =
+            if G.Colorable 2 then 2 ^ Fintype.card G.ConnectedComponent else 0) ∧
+        (¬G.CliqueFree (q + 1) → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = 0) ∧
+          (2 * ↑G.edgeFinset.card < ε * ↑q →
+              |↑q ^ Fintype.card V - ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card| ≤
+                ε * ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card) ∧
+            (3 ≤ q → G.CliqueFree (q + 1) → 1 - δ ≤ NoSpare.Ordinary.ordSuccess O rank q ε r)
+'NoSpare.Ordinary.ordinary_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Ordinary.large_palette.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {q : ℕ} {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hq : 2 * ↑G.edgeFinset.card < ε * ↑q) :
+  |↑q ^ Fintype.card V - ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card| ≤
+    ε * ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card
+'NoSpare.Ordinary.large_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Tape.tape_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {O : SpareOne.EdgeOrder G} {A : V → Finset ℕ} {p : ℕ} {rank : V → ℕ} [Nonempty V]
+  (hA : ∀ (v : V), A v ⊆ Finset.range p) (hd : ∀ (v : V), G.degree v ≤ (A v).card) (hr : Function.Injective rank)
+  {K : ℝ} (hK : NoSpare.Proliferation G A p K) (hK1 : 1 ≤ K) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) {r : ℕ}
+  (hrδ : 4 * Real.log (1 / δ) ≤ ↑r) :
+  1 - δ ≤
+    SpareOne.ticketProb fun w =>
+      |NoSpare.Tape.tapeMedian O A p rank (NoSpare.Estimate.activity K ε) (ε / 2) r w -
+            ↑(ColoringFiveQuarters.Ω G A).card| ≤
+        ε * ↑(ColoringFiveQuarters.Ω G A).card
+'NoSpare.Tape.tape_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Tape.fair_bits.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {O : SpareOne.EdgeOrder G} {A : V → Finset ℕ} {p : ℕ} {rank : V → ℕ} [Nonempty V]
+  (hA : ∀ (v : V), A v ⊆ Finset.range p) (hd : ∀ (v : V), G.degree v ≤ (A v).card) (hr : Function.Injective rank)
+  {K : ℝ} (hK : NoSpare.Proliferation G A p K) (hK1 : 1 ≤ K) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) {r : ℕ}
+  (hrδ : 4 * Real.log (1 / δ) ≤ ↑r) (B : ℕ) :
+  have Ma := NoSpare.Estimate.activity K ε;
+  let T := (2 * r + 1) * NoSpare.Tape.batchLength p Ma (ε / 2);
+  ∃ (hD : 0 < NoSpare.Tape.D V p Ma),
+    1 - δ - ↑T * ↑(NoSpare.Tape.D V p Ma) / ↑(2 ^ B) ≤
+      SpareOne.ticketProb
+        (SpareOne.ticketSuccess hD fun w =>
+          |NoSpare.Tape.tapeMedian O A p rank Ma (ε / 2) r w - ↑(ColoringFiveQuarters.Ω G A).card| ≤
+            ε * ↑(ColoringFiveQuarters.Ω G A).card)
+'NoSpare.Tape.fair_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Cost.graph_tickets_le.{u_1} {q : ℕ} {ε : ℝ} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V]
+  (G : SimpleGraph V) [DecidableRel G.Adj] (hq : 3 ≤ q) (hεq : ε * ↑q ≤ 2 * ↑G.edgeFinset.card) (hε : 0 < ε)
+  (hε1 : ε < 1) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+  ↑(NoSpare.Cost.ordTickets (Fintype.card V) q G.edgeFinset.card ⌈4 * Real.log (1 / δ)⌉₊ ε) ≤
+    10 ^ 17 * (8 * Real.log (1 / δ) + 3) * ↑(Fintype.card V) ^ 54 * (1 / ε) ^ 20
+'NoSpare.Cost.graph_tickets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Cost.ordTickets_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (q r : ℕ) (ε : ℝ) :
+  NoSpare.Cost.ordTickets (Fintype.card V) q G.edgeFinset.card r ε =
+    (2 * r + 1) * NoSpare.Tape.batchLength q (NoSpare.Cost.ordM (Fintype.card V) q ε) (ε / 2)
+'NoSpare.Cost.ordTickets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.kernel_eq_vertexColor.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (L : V → Finset ℕ) (q : ℕ) (rank : V → ℕ) [Nonempty V] (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q)
+  (hr : Function.Injective rank) {x y : V → ℕ} (hx : x ∈ ColoringFiveQuarters.Ω G L)
+  (hy : y ∈ ColoringFiveQuarters.Ω G L) :
+  SpareOne.kernel G L q x y =
+    1 / 2 *
+      ((if x = y then 1 else 0) +
+        ↑{p ∈ Finset.univ ×ˢ Finset.range q | SpareOne.vertexColorStep G L rank x p = y}.card /
+          (↑(Fintype.card V) * ↑q))
+'SpareOne.kernel_eq_vertexColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.kernel_isRevPSD.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (L : V → Finset ℕ) (q : ℕ) [Nonempty V] (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q) :
+  ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q)
+'SpareOne.kernel_isRevPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.reachable_on_colorings.{u_1, u_2} {V : Type u_1} {C : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq C]
+  {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset C} {x y : V → C}
+  (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card) (hx : x ∈ ColoringFiveQuarters.Ω G L)
+  (hy : y ∈ ColoringFiveQuarters.Ω G L) :
+  Relation.ReflTransGen
+    (fun u w =>
+      u ∈ ColoringFiveQuarters.Ω G L ∧ w ∈ ColoringFiveQuarters.Ω G L ∧ Endpoint.Pinning.TreeFlip G Finset.univ u w)
+    x y
+'SpareOne.reachable_on_colorings' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.sampler_gap.{u_3} {V : Type u_3} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ) (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q) :
+  ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q)
+    (1 / (2 * ↑(Fintype.card V) * ↑q))
+'SpareOne.sampler_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.sampler_mixing.{u_3} {V : Type u_3} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ) (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q) {η : ℝ} (hη : 0 < η) {σ : V → ℕ}
+  (hσ : σ ∈ ColoringFiveQuarters.Ω G L) {t : ℕ}
+  (ht : 2 * ↑(Fintype.card V) * ↑q * (↑(Fintype.card V) * Real.log ↑q + Real.log (1 / η)) ≤ ↑t) :
+  (ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L) fun y =>
+      ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q) t σ y) ≤
+    η
+'SpareOne.sampler_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpareOne.delta_plus_one_fpras.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] (O : SpareOne.EdgeOrder G) (rank : V → ℕ) (hrank : Function.Injective rank) {ε δ : ℝ}
+  (he : 0 < ε) (he' : ε < 1) (hd : 0 < δ) (hd' : δ < 1) :
+  let n := Fintype.card V;
+  let q := G.maxDegree + 1;
+  have L := ColoringFiveQuarters.unifList q;
+  have r := ⌈4 * Real.log (1 / (δ / 2))⌉₊;
+  have T := SpareOne.totalSteps n q G.edgeFinset.card r ε;
+  let D := 2 * n * q;
+  have B := SpareOne.blockBits T D δ;
+  (ColoringFiveQuarters.Ω G L).Nonempty ∧
+    ↑T ≤ 274499 * (8 * Real.log (1 / (δ / 2)) + 3) * ↑n ^ 12 * (1 / ε) ^ 3 ∧
+      ∀ σ ∈ ColoringFiveQuarters.Ω G L,
+        1 - δ ≤
+          SpareOne.ticketProb
+            (SpareOne.ticketSuccess ⋯ fun w =>
+              |SpareOne.tapeMedian O L q rank σ ε r w - ↑(ColoringFiveQuarters.Ω G L).card| ≤
+                ε * ↑(ColoringFiveQuarters.Ω G L).card)
+'SpareOne.delta_plus_one_fpras' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Final.list_potts_fpras_names.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (A : V → Finset ℕ) (β : Sym2 V → ℚ) (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+  (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(A v).card) (ε δ : ℚ) (hε : 0 < ε) (hε1 : ε < 1)
+  (hδ : 0 < δ) (hδ1 : δ < 1) (Z : ℝ) (hZdef : Z = ∑ x ∈ Fintype.piFinset A, ∏ e ∈ Potts.mono G x, ↑(β e)) :
+  (Potts.Rotor.rotorTest (Potts.Final.zeroGraph G β) A = true ↔ 0 < Z) ∧
+    (Z = 0 → ∀ (w : Fin (Potts.Final.finalLenNames G A β ε δ) → Bool), Potts.Final.finalAlgNames G A β ε δ w = 0) ∧
+      (0 < Z → ∀ (w : Fin (Potts.Final.finalLenNames G A β ε δ) → Bool), 0 < Potts.Final.finalAlgNames G A β ε δ w) ∧
+        (1 - ↑δ ≤ Potts.tapeProb fun w => |Potts.Final.finalAlgNames G A β ε δ w - Z| ≤ ↑ε * Z) ∧
+          ↑(Potts.Final.finalLenNames G A β ε δ) ≤
+            2 ^ 256 * (↑(Fintype.card V) + ↑G.edgeFinset.card + ↑(Finset.univ.biUnion A).card + 2) ^ 80 *
+                (1 / ↑ε) ^ 32 *
+              (Real.log (1 / ↑δ) + 1)
+'Potts.Final.list_potts_fpras_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Final.list_potts_fpras.{u_2} {V : Type u_2} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (A : V → Finset ℕ) (p : ℕ) (hA : ∀ (v : V), A v ⊆ Finset.range p) (β : Sym2 V → ℚ)
+  (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1) (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(A v).card)
+  (ε δ : ℚ) (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) (Z : ℝ)
+  (hZdef : Z = ∑ x ∈ Fintype.piFinset A, ∏ e ∈ Potts.mono G x, ↑(β e)) :
+  (Potts.Rotor.rotorTest (Potts.Final.zeroGraph G β) A = true ↔ 0 < Z) ∧
+    (Z = 0 → ∀ (w : Fin (Potts.Final.finalLen G A p β ε δ) → Bool), Potts.Final.finalAlg G A p β ε δ w = 0) ∧
+      (0 < Z → ∀ (w : Fin (Potts.Final.finalLen G A p β ε δ) → Bool), 0 < Potts.Final.finalAlg G A p β ε δ w) ∧
+        (1 - ↑δ ≤ Potts.tapeProb fun w => |Potts.Final.finalAlg G A p β ε δ w - Z| ≤ ↑ε * Z) ∧
+          ↑(Potts.Final.finalLen G A p β ε δ) ≤
+            2 ^ 256 * (↑(Fintype.card V) + ↑G.edgeFinset.card + ↑p + 2) ^ 80 * (1 / ↑ε) ^ 32 * (Real.log (1 / ↑δ) + 1)
+'Potts.Final.list_potts_fpras' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.list_potts_mixing.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] {L : V → Finset ℕ} {B : Sym2 V → ℝ} {q : ℕ} (hL : ∀ (v : V), L v ⊆ Finset.range q)
+  (hLne : ∀ (v : V), (L v).Nonempty) {b : ℝ} (hb : 0 < b) (hB : ∀ e ∈ G.edgeFinset, b ≤ B e ∧ B e ≤ 1)
+  (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - B e) ≤ ↑(L v).card) {ε : ℝ} (hε : 0 < ε) {x₀ : V → ℕ}
+  (hx₀ : x₀ ∈ Fintype.piFinset L) {t : ℕ}
+  (ht : Potts.Loc.mixTime (Fintype.card V) G.edgeFinset.card q b ε (Potts.Loc.critD q b G.edgeFinset.card) ≤ t) :
+  Potts.Loc.tvDist (Fintype.piFinset L) (Potts.Loc.heatPow L (Potts.pw G B L) t x₀)
+      (Potts.Loc.normLaw (Fintype.piFinset L) (Potts.pw G B L)) ≤
+    ε
+'Potts.list_potts_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Loc.critD_le {q : ℕ} (hq : 1 ≤ q) {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1) (m : ℕ) :
+  Potts.Loc.critD q b m ≤ Real.exp (4 * (↑q - 1) / b) * (↑m + 1) ^ (4 * (↑q - 1) / b)
+'Potts.Loc.critD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Hardness.gapMaxCut_to_pottsThreshold_below {q Δ : ℕ} {B : ℝ} (hq : 3 ≤ q) (hΔ : 3 ≤ Δ) (hB0 : 0 ≤ B) (hB1 : B < 1)
+  (hqΔ : ↑q < (1 - B) * ↑Δ) (d₀ : ℕ) {a b : ℝ} (hab : a < b) :
+  ∃ R C η U V,
+    0 < η ∧
+      0 < U ∧
+        0 < V ∧
+          ∀ {W : Type} [inst : Fintype W] [inst_1 : LinearOrder W] (D : SimpleGraph W),
+            Potts.Hardness.MaxCutInput d₀ D →
+              (R.graph D).CliqueFree 3 ∧
+                (R.graph D).IsRegularOfDegree Δ ∧
+                  Fintype.card (Potts.Hardness.LVert D R.z' × Fin R.F.g) ≤ C * D.edgeFinset.card ∧
+                    (Potts.Hardness.MaxCutYes d₀ b D →
+                        ∀ (Zhat : ℝ),
+                          Potts.Hardness.IsApprox q B η (R.graph D) Zhat → ↑U ^ R.N D * ↑V ^ D.edgeFinset.card < Zhat) ∧
+                      (Potts.Hardness.MaxCutNo d₀ a D →
+                        ∀ (Zhat : ℝ),
+                          Potts.Hardness.IsApprox q B η (R.graph D) Zhat → ¬↑U ^ R.N D * ↑V ^ D.edgeFinset.card < Zhat)
+'Potts.Hardness.gapMaxCut_to_pottsThreshold_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Hardness.gapMaxCut_to_sampler_below {q Δ : ℕ} {B : ℝ} (hq : 3 ≤ q) (hΔ : 3 ≤ Δ) (hB0 : 0 ≤ B) (hB1 : B < 1)
+  (hqΔ : ↑q < (1 - B) * ↑Δ) (d₀ : ℕ) {a b : ℝ} (hab : a < b) :
+  ∃ R T c,
+    a < ↑c ∧
+      ↑c < b ∧
+        ∀ {W : Type} [inst : Fintype W] [inst_1 : LinearOrder W] (D : SimpleGraph W),
+          (∀ (w : W), D.degree w ≤ d₀) →
+            (∀ (w : W), 0 < D.degree w) →
+              0 < D.edgeFinset.card →
+                (∀ (v : Potts.Hardness.LVert D R.z'),
+                    Potts.Hardness.ldeg (Potts.Hardness.lends D R.z' R.k R.w₁ R.w₂ R.w₃) v ≤ R.M) ∧
+                  (R.graph D).CliqueFree 3 ∧
+                    (R.graph D).IsRegularOfDegree Δ ∧
+                      Fintype.card (Potts.Hardness.LVert D R.z' × Fin R.F.g) ≤ (R.z' + 4) * R.F.g * D.edgeFinset.card ∧
+                        Potts.Hardness.Samp.Decodes R T a b c D ∧
+                          (↑(Potts.Hardness.maxCut D) ≤ a * ↑D.edgeFinset.card →
+                            ∀ (p : (Potts.Hardness.LVert D R.z' × Fin R.F.g → Fin q) → ℝ),
+                              ∑ j ∈ Potts.Hardness.Samp.accepts D c,
+                                  Potts.Hardness.Samp.push p (Potts.Hardness.Samp.physicalDecoder R T D) j =
+                                0)
+'Potts.Hardness.gapMaxCut_to_sampler_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.External.island_gap.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (L : V → Finset ℕ),
+        (∀ (v : V), L v ⊆ Finset.range q) →
+          (∀ (v : V), G.degree v + 2 ≤ (L v).card) →
+            999 * q ≤ 1000 * Fintype.card V →
+              1000 * Fintype.card V ≤ 1001 * q →
+                (∀ (v : V), 1000 * (Fintype.card V - 1 - G.degree v) ≤ q) →
+                  Endpoint.Pinning.TreeBound G L → ColoringFiveQuarters.HasUnitRateGap G L (c / ↑q ^ 80)
+'Endpoint.External.island_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ColoringFiveQuarters.Ω_nonempty.{u_1, u_2} {V : Type u_1} {C : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq C]
+  {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset C} (hL : ∀ (v : V), G.degree v + 2 ≤ (L v).card) :
+  (ColoringFiveQuarters.Ω G L).Nonempty
+'ColoringFiveQuarters.Ω_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoSpare.Ordinary.count_empty.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  [IsEmpty V] (L : V → Finset ℕ) : (ColoringFiveQuarters.Ω G L).card = 1
+'NoSpare.Ordinary.count_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.External.exists_block_move.{u} {W : Type u} [Fintype W] [DecidableEq W] {G : SimpleGraph W}
+  [DecidableRel G.Adj] {q : ℕ} (P : Endpoint.External.BlockPartition G q) (hc : P.Covers) (f : (W → ℕ) → ℝ) (v : W) :
+  ∃ b,
+    ∀ (x y : ↥(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))),
+      (∀ (w : W), w ≠ v → ↑x w = ↑y w) → Endpoint.External.blockMean P f b x = Endpoint.External.blockMean P f b y
+'Endpoint.External.exists_block_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.External.nested_blocks_scales.{u} {W : Type u} [Fintype W] [DecidableEq W] {G : SimpleGraph W}
+  [DecidableRel G.Adj] {q : ℕ} (hdeg : ∀ (v : W), G.degree v + 2 ≤ q) (hq : 0 < q)
+  (hT : Endpoint.Pinning.TreeBound G (ColoringFiveQuarters.unifList q)) {t a b : ℝ} (ht : 0 < t) (hta : t ≤ a / 100)
+  (hab : a ≤ b) (ha : a ≤ 1 / 2000) (hb : b ≤ 1 / 2000) :
+  ∃ I,
+    ∃ (hPa : Endpoint.Geometry.Partition G (↑q) t a I) (hPb : Endpoint.Geometry.Partition G (↑q) t b I),
+      (∀ v ∈ I, Endpoint.Geometry.island G (↑q) t a v ⊆ Endpoint.Geometry.island G (↑q) t b v) ∧
+        Endpoint.Geometry.leftover G (↑q) t b I ⊆ Endpoint.Geometry.leftover G (↑q) t a I ∧
+          Endpoint.Geometry.weak G (↑q) t a I ⊆ Endpoint.Geometry.leftover G (↑q) t b I ∧
+            (∀ v ∈ I,
+                Endpoint.Geometry.edges G (Endpoint.Geometry.island G (↑q) t a v)
+                    (Endpoint.Geometry.weak G (↑q) t a I) ≤
+                  5 * t ^ 2 * ↑q ^ 2) ∧
+              (Endpoint.External.ofPartition t a I hPa ha).Covers ∧
+                (Endpoint.External.ofPartition t b I hPb hb).Covers ∧
+                  ∀ (f : (W → ℕ) → ℝ),
+                    ∑ x,
+                          1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card *
+                            Endpoint.Routing.departure (fun y => f ↑y)
+                              (Endpoint.External.blockMean (Endpoint.External.ofPartition t a I hPa ha) f) x ≤
+                        Endpoint.External.blockC * ↑q ^ 80 *
+                          ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                            (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ∧
+                      ∑ x,
+                          1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card *
+                            Endpoint.Routing.departure (fun y => f ↑y)
+                              (Endpoint.External.blockMean (Endpoint.External.ofPartition t b I hPb hb) f) x ≤
+                        Endpoint.External.blockC * ↑q ^ 80 *
+                          ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                            (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f)
+'Endpoint.External.nested_blocks_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potts.Final.rotorTest_namesList_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {A : V → Finset ℕ}
+  {G : SimpleGraph V} [DecidableRel G.Adj] {β : Sym2 V → ℚ} (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+  (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(A v).card) :
+  Potts.Rotor.rotorTest (Potts.Final.zeroGraph G β) (Potts.Final.namesList A) = true ↔ 0 < Potts.Final.trueZ G β A
+'Potts.Final.rotorTest_namesList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperClaims.A :
+  ∃ a,
+    0 < a ∧
+      ∃ c,
+        0 < c ∧
+          ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+            [inst_3 : DecidableRel H.Adj] (k : ℕ),
+            H.maxDegree + 2 ≤ k →
+              ∀ (δ : ℝ),
+                0 < δ →
+                  δ ≤ 1 / 2 →
+                    PaperClaims.mixesBy H k (PaperClaims.P H k) δ (a * ↑(Fintype.card W) ^ c * Real.log (1 / δ)) ∧
+                      PaperClaims.mixesBy H k (PaperClaims.M H k) δ (a * ↑(Fintype.card W) ^ c * Real.log (1 / δ))
+'PaperClaims.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperClaims.B (ε : ℝ) (hε : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+        [inst_3 : DecidableRel H.Adj] (k : ℕ),
+        H.maxDegree + 2 ≤ k →
+          (1 + ε) * ↑H.maxDegree ≤ ↑k →
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ ≤ 1 / 2 →
+                  PaperClaims.mixesBy H k (PaperClaims.P H k) δ
+                      (c * ↑(Fintype.card W) * Real.log (↑(Fintype.card W) / δ)) ∧
+                    PaperClaims.mixesBy H k (PaperClaims.M H k) δ
+                      (c * ↑(Fintype.card W) * Real.log (↑(Fintype.card W) / δ))
+'PaperClaims.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeClaims.D {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ)
+  [Nonempty V] (hl : ∀ (v : V), G.degree v + 1 ≤ (L v).card) (hp : ∀ (v : V), L v ⊆ Finset.range q) :
+  (∀ x ∈ TreeClaims.states G L,
+      ∀ y ∈ TreeClaims.states G L,
+        Relation.ReflTransGen
+          (fun u w => u ∈ TreeClaims.states G L ∧ w ∈ TreeClaims.states G L ∧ 0 < TreeClaims.K G L q u w) x y) ∧
+    (∀ x ∈ TreeClaims.states G L, ∀ y ∈ TreeClaims.states G L, 0 ≤ TreeClaims.K G L q x y) ∧
+      (∀ x ∈ TreeClaims.states G L, ∑ y ∈ TreeClaims.states G L, TreeClaims.K G L q x y = 1) ∧
+        (∀ x ∈ TreeClaims.states G L, ∀ y ∈ TreeClaims.states G L, TreeClaims.K G L q x y = TreeClaims.K G L q y x) ∧
+          TreeClaims.gap G L q (1 / (2 * ↑(Fintype.card V) * ↑q)) ∧
+            ∀ (δ : ℝ),
+              0 < δ →
+                ∀ x ∈ TreeClaims.states G L,
+                  ∀ (t : ℕ),
+                    2 * ↑(Fintype.card V) * ↑q * (↑(Fintype.card V) * Real.log ↑q + Real.log (1 / δ)) ≤ ↑t →
+                      1 / 2 *
+                          ∑ y ∈ TreeClaims.states G L,
+                            |TreeClaims.step G L q t x y - 1 / ↑(TreeClaims.states G L).card| ≤
+                        δ
+'TreeClaims.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperClaims.E (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    0 < B ∧
+      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+        [inst_3 : DecidableRel H.Adj] (k : ℕ),
+        H.maxDegree + 2 ≤ k →
+          (1 + ε) * ↑H.maxDegree ≤ ↑k →
+            ∀ (f : (W → ℕ) → ℝ),
+              (∀ x ∈ PaperClaims.proper H k, 0 ≤ f x) →
+                PaperClaims.entropy (PaperClaims.proper H k) f ≤
+                  B * ∑ v, PaperClaims.avg (PaperClaims.proper H k) (PaperClaims.conditionalEntropy H k v f)
+'PaperClaims.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+PottsClaims.F_mix {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ)
+  (B : Sym2 V → ℝ) [Nonempty V] (q : ℕ) (b : ℝ) (hb : 0 < b) (hl : ∀ (v : V), L v ⊆ Finset.range q)
+  (hne : ∀ (v : V), (L v).Nonempty) (hf : ∀ e ∈ G.edgeFinset, b ≤ B e ∧ B e ≤ 1)
+  (he : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - B e) ≤ ↑(L v).card) (δ : ℝ) (hδ : 0 < δ) (hu : δ ≤ 1) (x : V → ℕ)
+  (hx : x ∈ Fintype.piFinset L) (t : ℕ)
+  (ht : PottsClaims.timeBound (Fintype.card V) G.edgeFinset.card q (min b 1) δ ≤ ↑t) :
+  1 / 2 *
+      ∑ y ∈ Fintype.piFinset L,
+        |PottsClaims.steps G L B t x y -
+            PottsClaims.weight G L B y / ∑ z ∈ Fintype.piFinset L, PottsClaims.weight G L B z| ≤
+    δ
+'PottsClaims.F_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountClaims.C {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (ε δ : ℚ) (q : ℕ)
+  (hΔ : G.maxDegree ≤ q) (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) :
+  CountClaims.succeeds (CountClaims.colorProc G ε δ q) (CountClaims.count G q) (↑ε) (↑δ)
+    (CountClaims.budget (↑(Fintype.card V) + ↑G.edgeFinset.card + 2 * ↑G.edgeFinset.card / ↑ε + 2) ↑ε ↑δ)
+'CountClaims.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountClaims.F_count {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ)
+  (β : Sym2 V → ℚ) (ε δ : ℚ) (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+  (he : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(L v).card) (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ)
+  (hδ1 : δ < 1) :
+  CountClaims.succeeds (CountClaims.pottsProc G L β ε δ) (CountClaims.partition G L β) (↑ε) (↑δ)
+    (CountClaims.budget (↑(Fintype.card V) + ↑G.edgeFinset.card + ↑(Finset.univ.biUnion L).card + 2) ↑ε ↑δ)
+'CountClaims.F_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 6.05
+user 2.41
+sys 2.88

@@ -1,0 +1,1162 @@
+--- a/endpoint/lean/ColoringFiveQuarters/Consequences.lean
++++ b/endpoint/lean/ColoringFiveQuarters/Consequences.lean
+@@ -281 +281 @@
+-  | h d ih =>
++  | ind d ih =>
+@@ -2642 +2642,2 @@
+-  Fintype.ofFinset (Finset.univ.biUnion (fun v : V => (L v).image (Prod.mk v))) (by
++  Fintype.ofFinset (p := {p : V × C | p.2 ∈ L p.1})
++    (Finset.univ.biUnion (fun v : V => (L v).image (Prod.mk v))) (by
+@@ -2644,2 +2645 @@
+-    simp
+-    rfl)
++    simp)
+--- a/endpoint/lean/ColoringFiveQuarters/StarOperators.lean
++++ b/endpoint/lean/ColoringFiveQuarters/StarOperators.lean
+@@ -1222,0 +1223 @@
++set_option maxHeartbeats 2000000 in
+@@ -2654,0 +2656 @@
++set_option maxHeartbeats 2000000 in
+--- a/endpoint/lean/Endpoint/ActualComparison.lean
++++ b/endpoint/lean/Endpoint/ActualComparison.lean
+@@ -30 +30 @@
+-  tauto
++  exact ⟨fun h => ⟨h.1, fun _ => h.2⟩, fun h => ⟨h.1, h.2 h.1⟩⟩
+--- a/endpoint/lean/Endpoint/Cubes.lean
++++ b/endpoint/lean/Endpoint/Cubes.lean
+@@ -308,0 +309 @@
++set_option maxHeartbeats 2000000 in
+--- a/endpoint/lean/Endpoint/DrawEstimateProduct.lean
++++ b/endpoint/lean/Endpoint/DrawEstimateProduct.lean
+@@ -46 +46 @@
+-    simpa only [prod_const, card_range] using prod_le_prod
++    simpa only [prod_const, card_range] using prod_le_prod₀
+--- a/endpoint/lean/Endpoint/DrawEstimateScalar.lean
++++ b/endpoint/lean/Endpoint/DrawEstimateScalar.lean
+@@ -26 +26 @@
+-    refine (prod_le_prod (fun k _ => abs_nonneg _) (fun k _ => hf k)).trans ?_
++    refine (prod_le_prod₀ (fun k _ => abs_nonneg _) (fun k _ => hf k)).trans ?_
+--- a/endpoint/lean/Endpoint/ErrScorePairTreeEstWeight.lean
++++ b/endpoint/lean/Endpoint/ErrScorePairTreeEstWeight.lean
+@@ -27 +27,2 @@
+-  refine Continuous.mul (by fun_prop) ?_
++  refine Continuous.mul (f := fun p : ℝ => 2 * (1-p)) (g := sample s r Q P N 1)
++    (by fun_prop) ?_
+@@ -29 +30,3 @@
+-  refine Continuous.mul (continuous_finsetProd Q ?_) continuous_const
++  refine Continuous.mul (continuous_finsetProd
++    (f := fun v p => if v ∈ P then 1 / r else if v ∈ N then p / r else 1 - p / r)
++    Q ?_) continuous_const
+--- a/endpoint/lean/Endpoint/Explore.lean
++++ b/endpoint/lean/Endpoint/Explore.lean
+@@ -24 +24 @@
+-  exact prod_le_prod (fun i hi => add_nonneg (hw i hi) zero_le_one)
++  exact prod_le_prod₀ (fun i hi => add_nonneg (hw i hi) zero_le_one)
+--- a/endpoint/lean/Endpoint/ExploreTreeAtomForce.lean
++++ b/endpoint/lean/Endpoint/ExploreTreeAtomForce.lean
+@@ -30 +30 @@
+-  exact prod_le_prod (fun s _ => add_nonneg zero_le_one (hf s))
++  exact prod_le_prod₀ (fun s _ => add_nonneg zero_le_one (hf s))
+--- a/endpoint/lean/Endpoint/ExploreTreeAtomMoments.lean
++++ b/endpoint/lean/Endpoint/ExploreTreeAtomMoments.lean
+@@ -47 +47 @@
+-    refine prod_le_prod
++    refine prod_le_prod₀
+--- a/endpoint/lean/Endpoint/ExploreTreeGeometrySatellite.lean
++++ b/endpoint/lean/Endpoint/ExploreTreeGeometrySatellite.lean
+@@ -60 +60 @@
+-  refine prod_le_prod ?_ fun _ _ => (add_comm _ _).le.trans (add_one_le_exp _)
++  refine prod_le_prod₀ ?_ fun _ _ => (add_comm _ _).le.trans (add_one_le_exp _)
+--- a/endpoint/lean/Endpoint/ExploreTreeTail.lean
++++ b/endpoint/lean/Endpoint/ExploreTreeTail.lean
+@@ -101 +101 @@
+-  exact prod_le_prod (fun i _ => mul_nonneg (mul_nonneg (hβ i) (by positivity))
++  exact prod_le_prod₀ (fun i _ => mul_nonneg (mul_nonneg (hβ i) (by positivity))
+--- a/endpoint/lean/Endpoint/External/AvoidanceLLL.lean
++++ b/endpoint/lean/Endpoint/External/AvoidanceLLL.lean
+@@ -212 +212 @@
+-  refine le_trans (prod_le_prod (fun _ _ => (Real.exp_pos _).le) fun k _ => ?_)
++  refine le_trans (prod_le_prod₀ (fun _ _ => (Real.exp_pos _).le) fun k _ => ?_)
+--- a/endpoint/lean/Endpoint/External/AvoidanceVector.lean
++++ b/endpoint/lean/Endpoint/External/AvoidanceVector.lean
+@@ -62 +62 @@
+-        apply prod_le_prod (fun i _ => by positivity)
++        apply prod_le_prod₀ (fun i _ => by positivity)
+--- a/endpoint/lean/Endpoint/External/BlockFiber.lean
++++ b/endpoint/lean/Endpoint/External/BlockFiber.lean
+@@ -15,0 +16,2 @@
++
++set_option maxRecDepth 8192
+--- a/endpoint/lean/Endpoint/External/DiscoveryGrowth.lean
++++ b/endpoint/lean/Endpoint/External/DiscoveryGrowth.lean
+@@ -843 +843 @@
+-      _ ≤ _ := prod_le_prod (fun β _ => (Real.exp_pos _).le)
++      _ ≤ _ := prod_le_prod₀ (fun β _ => (Real.exp_pos _).le)
+--- a/endpoint/lean/Endpoint/External/DiscoveryHit.lean
++++ b/endpoint/lean/Endpoint/External/DiscoveryHit.lean
+@@ -523 +523 @@
+-        refine prod_le_prod (fun s _ => ?_) (fun s _ => ?_)
++        refine prod_le_prod₀ (fun s _ => ?_) (fun s _ => ?_)
+@@ -569 +569 @@
+-    exact prod_le_prod (fun s _ => by have := cc_nonneg hK s; linarith)
++    exact prod_le_prod₀ (fun s _ => by have := cc_nonneg hK s; linarith)
+--- a/endpoint/lean/Endpoint/External/DiscoveryMoment.lean
++++ b/endpoint/lean/Endpoint/External/DiscoveryMoment.lean
+@@ -154 +154 @@
+-      apply prod_le_prod
++      apply prod_le_prod₀
+--- a/endpoint/lean/Endpoint/External/Island.lean
++++ b/endpoint/lean/Endpoint/External/Island.lean
+@@ -24,0 +25,2 @@
++
++set_option maxRecDepth 8192
+--- a/endpoint/lean/Endpoint/External/IslandAdvice.lean
++++ b/endpoint/lean/Endpoint/External/IslandAdvice.lean
+@@ -68 +68 @@
+-        Finset.prod_le_prod (fun i _ => h0 _) (fun i _ => h1 _ (by simp))
++        Finset.prod_le_prod₀ (fun i _ => h0 _) (fun i _ => h1 _ (by simp))
+--- a/endpoint/lean/Endpoint/External/JointSupportBiased.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportBiased.lean
+@@ -18,0 +19 @@
++set_option maxRecDepth 8192
+--- a/endpoint/lean/Endpoint/External/JointSupportClean.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportClean.lean
+@@ -582 +582 @@
+-    exact Finset.prod_le_prod (fun s _ => (Real.exp_pos _).le)
++    exact Finset.prod_le_prod₀ (fun s _ => (Real.exp_pos _).le)
+--- a/endpoint/lean/Endpoint/External/JointSupportContract.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportContract.lean
+@@ -1,0 +2,2 @@
++
++set_option maxRecDepth 8192
+@@ -200 +202 @@
+-      refine Finset.prod_le_prod (fun i _ => by positivity) fun i hi => ?_
++      refine Finset.prod_le_prod₀ (fun i _ => by positivity) fun i hi => ?_
+--- a/endpoint/lean/Endpoint/External/JointSupportFinal.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportFinal.lean
+@@ -355 +355 @@
+-    refine Finset.prod_le_prod (fun s hs => (one_div_pos.mpr (hθ s ?_)).le) fun s hs => ?_
++    refine Finset.prod_le_prod₀ (fun s hs => (one_div_pos.mpr (hθ s ?_)).le) fun s hs => ?_
+--- a/endpoint/lean/Endpoint/External/JointSupportRecurrence.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportRecurrence.lean
+@@ -2,0 +3,3 @@
++
++set_option maxRecDepth 8192
++
+--- a/endpoint/lean/Endpoint/External/JointSupportRetain.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportRetain.lean
+@@ -415 +415 @@
+-  exact prod_le_prod (fun v _ => by linarith [ha v])
++  exact prod_le_prod₀ (fun v _ => by linarith [ha v])
+--- a/endpoint/lean/Endpoint/External/JointSupportWeight.lean
++++ b/endpoint/lean/Endpoint/External/JointSupportWeight.lean
+@@ -120 +120 @@
+-    have hp := prod_le_prod (s := A.erase (classMin G Y A h)) (f := fun _ => (2 * q : ℝ)⁻¹)
++    have hp := prod_le_prod₀ (s := A.erase (classMin G Y A h)) (f := fun _ => (2 * q : ℝ)⁻¹)
+@@ -277 +277 @@
+-  exact prod_le_prod (fun i hi => add_nonneg (hw i hi) zero_le_one)
++  exact prod_le_prod₀ (fun i hi => add_nonneg (hw i hi) zero_le_one)
+--- a/endpoint/lean/Endpoint/External/RouteIntegrateBridge.lean
++++ b/endpoint/lean/Endpoint/External/RouteIntegrateBridge.lean
+@@ -146 +146 @@
+-    exact Finset.prod_le_prod (fun s hs => (singleFactor_le Γ.D hq (hF hs)).1)
++    exact Finset.prod_le_prod₀ (fun s hs => (singleFactor_le Γ.D hq (hF hs)).1)
+--- a/endpoint/lean/Endpoint/External/RouteProbabilityChain.lean
++++ b/endpoint/lean/Endpoint/External/RouteProbabilityChain.lean
+@@ -258 +258 @@
+-        refine prod_le_prod (fun j _ => by positivity) fun j hj => ?_
++        refine prod_le_prod₀ (fun j _ => by positivity) fun j hj => ?_
+--- a/endpoint/lean/Endpoint/External/RouteProbabilityDonor.lean
++++ b/endpoint/lean/Endpoint/External/RouteProbabilityDonor.lean
+@@ -345 +345 @@
+-      _ ≤ _ := prod_le_prod (fun _ _ => hM0) (fun i _ => hgp i)
++      _ ≤ _ := prod_le_prod₀ (fun _ _ => hM0) (fun i _ => hgp i)
+--- a/endpoint/lean/Endpoint/External/RouteVisitsNode.lean
++++ b/endpoint/lean/Endpoint/External/RouteVisitsNode.lean
+@@ -331 +331 @@
+-      apply prod_le_prod
++      apply prod_le_prod₀
+--- a/endpoint/lean/Endpoint/HistoryInsertSuffix.lean
++++ b/endpoint/lean/Endpoint/HistoryInsertSuffix.lean
+@@ -90 +90 @@
+-  refine ⟨rfl, ?_, ?_, ?_⟩
++  refine ⟨Eq.refl A.original, ?_, ?_, ?_⟩
+--- a/endpoint/lean/Endpoint/KeyBudget.lean
++++ b/endpoint/lean/Endpoint/KeyBudget.lean
+@@ -45 +45 @@
+-  have hlt := Nat.pow_pred_clog_lt_self (by norm_num : 1 < 2) h1
++  have hlt := Nat.pow_pred_clog_lt_self 2 h1
+--- a/endpoint/lean/Endpoint/MultiChargesSum.lean
++++ b/endpoint/lean/Endpoint/MultiChargesSum.lean
+@@ -63 +63 @@
+-local notation "q" => ((card (L (Subtype.val x) ∪ L (Subtype.val y)) : ℝ) - 1)
++local notation "q" => ((card ((L (Subtype.val x) ⊔ L (Subtype.val y))) : ℝ) - 1)
+@@ -65,0 +66 @@
++set_option maxHeartbeats 2000000 in
+--- a/endpoint/lean/Endpoint/RecordCriterion.lean
++++ b/endpoint/lean/Endpoint/RecordCriterion.lean
+@@ -58 +58 @@
+-  tauto
++  exact ⟨fun h => ⟨h.1, fun _ => h.2⟩, fun h => ⟨h.1, h.2 h.1⟩⟩
+--- a/endpoint/lean/Endpoint/ReleaseMultiplicity.lean
++++ b/endpoint/lean/Endpoint/ReleaseMultiplicity.lean
+@@ -74 +74 @@
+-      apply prod_le_prod
++      apply prod_le_prod₀
+--- a/endpoint/lean/Endpoint/ReportLaw.lean
++++ b/endpoint/lean/Endpoint/ReportLaw.lean
+@@ -137,0 +138 @@
++set_option maxHeartbeats 2000000 in
+--- a/endpoint/lean/Endpoint/RouteLikelihood.lean
++++ b/endpoint/lean/Endpoint/RouteLikelihood.lean
+@@ -208 +208 @@
+-      prod_le_prod (fun i _ => hp x i) hstep
++      prod_le_prod₀ (fun i _ => hp x i) hstep
+--- a/endpoint/lean/Endpoint/SectorModes.lean
++++ b/endpoint/lean/Endpoint/SectorModes.lean
+@@ -160,0 +161 @@
++set_option maxHeartbeats 2000000 in
+--- a/endpoint/lean/Endpoint/SmallRangeDense.lean
++++ b/endpoint/lean/Endpoint/SmallRangeDense.lean
+@@ -10,0 +11 @@
++set_option maxRecDepth 8192 in
+--- a/endpoint/lean/Endpoint/SweepDiscovery.lean
++++ b/endpoint/lean/Endpoint/SweepDiscovery.lean
+@@ -28 +28 @@
+-    prod_le_prod (fun s hs => (singleFactor_le D hq (hF hs)).1)
++    prod_le_prod₀ (fun s hs => (singleFactor_le D hq (hF hs)).1)
+--- a/endpoint/lean/lake-manifest.json
++++ b/endpoint/lean/lake-manifest.json
+@@ -1 +1,2 @@
+-{"version": "1.2.0",
++{
++ "version": "1.3.0",
+@@ -3,2 +4,3 @@
+- "packages":
+- [{"url": "https://github.com/leanprover-community/mathlib4.git",
++ "packages": [
++  {
++   "url": "https://github.com/leanprover-community/mathlib4.git",
+@@ -8 +10 @@
+-   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -11 +13 @@
+-   "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -13,2 +15,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/plausible",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/plausible",
+@@ -18 +22 @@
+-   "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+@@ -23,2 +27,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/LeanSearchClient",
+@@ -28 +34 @@
+-   "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+@@ -33,2 +39,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/import-graph",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/import-graph",
+@@ -38 +46 @@
+-   "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+@@ -43,2 +51,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/ProofWidgets4",
+@@ -48 +58 @@
+-   "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+@@ -53,2 +63,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/aesop",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/aesop",
+@@ -58 +70 @@
+-   "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+@@ -63,2 +75,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/quote4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/quote4",
+@@ -68 +82 @@
+-   "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+@@ -73,2 +87,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/batteries",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/batteries",
+@@ -78 +94 @@
+-   "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+@@ -83,2 +99,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover/lean4-cli",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover/lean4-cli",
+@@ -88 +106 @@
+-   "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+@@ -91 +109 @@
+-   "inputRev": "v4.33.0",
++   "inputRev": "v4.36.0",
+@@ -93,2 +111,4 @@
+-   "configFile": "lakefile.toml"}],
+- "name": "coloring_triangle_free",
++   "configFile": "lakefile.toml"
++  }
++ ],
++ "name": "coloring_endpoint",
+@@ -96 +116,2 @@
+- "fixedToolchain": true}
++ "fixedToolchain": false
++}
+--- a/endpoint/lean/lakefile.toml
++++ b/endpoint/lean/lakefile.toml
+@@ -8 +8 @@
+-rev = "0df444a360eaa60ab8c11dca51a86af692955474"
++rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+--- a/endpoint/lean/lean-toolchain
++++ b/endpoint/lean/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0
+--- a/optimal-coloring/Optimal/Field/Gap.lean
++++ b/optimal-coloring/Optimal/Field/Gap.lean
+@@ -95 +95 @@
+-    · have heG := SimpleGraph.mem_edgeFinset.mpr ((SimpleGraph.mem_incidenceFinset _ _ _).mp he).1
++    · have heG := SimpleGraph.mem_edgeFinset.mpr (SimpleGraph.mem_incidenceFinset.mp he).1
+--- a/optimal-coloring/lake-manifest.json
++++ b/optimal-coloring/lake-manifest.json
+@@ -1 +1,2 @@
+-{"version": "1.2.0",
++{
++ "version": "1.3.0",
+@@ -3,2 +4,3 @@
+- "packages":
+- [{"type": "path",
++ "packages": [
++  {
++   "type": "path",
+@@ -10,2 +12,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"type": "path",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "type": "path",
+@@ -17,2 +21,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"type": "path",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "type": "path",
+@@ -24,2 +30,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"type": "path",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "type": "path",
+@@ -31,2 +39,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/mathlib4.git",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/mathlib4.git",
+@@ -36 +46 @@
+-   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -39 +49 @@
+-   "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -41,2 +51,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/plausible",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/plausible",
+@@ -46 +58 @@
+-   "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+@@ -51,2 +63,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/LeanSearchClient",
+@@ -56 +70 @@
+-   "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+@@ -61,2 +75,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/import-graph",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/import-graph",
+@@ -66 +82 @@
+-   "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+@@ -71,2 +87,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/ProofWidgets4",
+@@ -76 +94 @@
+-   "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+@@ -81,2 +99,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/aesop",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/aesop",
+@@ -86 +106 @@
+-   "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+@@ -91,2 +111,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/quote4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/quote4",
+@@ -96 +118 @@
+-   "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+@@ -101,2 +123,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/batteries",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/batteries",
+@@ -106 +130 @@
+-   "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+@@ -111,2 +135,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover/lean4-cli",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover/lean4-cli",
+@@ -116 +142 @@
+-   "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+@@ -119 +145 @@
+-   "inputRev": "v4.33.0",
++   "inputRev": "v4.36.0",
+@@ -121 +147,3 @@
+-   "configFile": "lakefile.toml"}],
++   "configFile": "lakefile.toml"
++  }
++ ],
+@@ -124 +152,2 @@
+- "fixedToolchain": false}
++ "fixedToolchain": false
++}
+--- a/optimal-coloring/lean-toolchain
++++ b/optimal-coloring/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0
+--- a/potts/Potts/Counting/Decompose.lean
++++ b/potts/Potts/Counting/Decompose.lean
+@@ -131 +131 @@
+-            exact mem_filter.2 ⟨(SimpleGraph.mem_incidenceFinset _ _ _).2
++            exact mem_filter.2 ⟨SimpleGraph.mem_incidenceFinset.2
+@@ -195 +195 @@
+-    apply prod_le_prod
++    apply prod_le_prod₀
+--- a/potts/Potts/Counting/RepairStep.lean
++++ b/potts/Potts/Counting/RepairStep.lean
+@@ -182 +182 @@
+-    apply prod_le_prod
++    apply prod_le_prod₀
+--- a/potts/Potts/Forest/Energy.lean
++++ b/potts/Potts/Forest/Energy.lean
+@@ -117 +117,2 @@
+-    · rw [hm]
++    · change ContinuousOn (fun w : V → ℝ => mmin w S) _
++      rw [hm]
+--- a/potts/Potts/HardSamp/Decoder.lean
++++ b/potts/Potts/HardSamp/Decoder.lean
+@@ -384 +384 @@
+-  exact Finset.prod_le_prod
++  exact Finset.prod_le_prod₀
+--- a/potts/Potts/Hardness/Contraction.lean
++++ b/potts/Potts/Hardness/Contraction.lean
+@@ -309 +309 @@
+-    exact Finset.prod_le_prod (fun v _ => hlow v _) (fun v _ => (hW v _).1)
++    exact Finset.prod_le_prod₀ (fun v _ => hlow v _) (fun v _ => (hW v _).1)
+@@ -311 +311 @@
+-    exact Finset.prod_le_prod (fun v _ => (hlow v _).trans (hW v _).1) (fun v _ => (hW v _).2)
++    exact Finset.prod_le_prod₀ (fun v _ => (hlow v _).trans (hW v _).1) (fun v _ => (hW v _).2)
+@@ -358 +358 @@
+-          exact Finset.prod_le_prod (fun _ _ => hl0) (fun v _ => hl (φ0 v))
++          exact Finset.prod_le_prod₀ (fun _ _ => hl0) (fun v _ => hl (φ0 v))
+--- a/potts/Potts/Hardness/Ports/AsymConcAux1.lean
++++ b/potts/Potts/Hardness/Ports/AsymConcAux1.lean
+@@ -52 +52 @@
+-    (Finset.prod_le_one (fun s _ => Finset.sum_nonneg fun b _ => hr _) fun s _ => hsum)
++    (Finset.prod_le_one₀ (fun s _ => Finset.sum_nonneg fun b _ => hr _) fun s _ => hsum)
+@@ -67 +67 @@
+-    (Finset.prod_le_one (fun s _ => Finset.sum_nonneg fun b _ => hp _ _) fun s _ => hsum _)
++    (Finset.prod_le_one₀ (fun s _ => Finset.sum_nonneg fun b _ => hp _ _) fun s _ => hsum _)
+@@ -165 +165 @@
+-        Finset.prod_le_prod (fun b _ => by positivity) fun b _ => h1 b
++        Finset.prod_le_prod₀ (fun b _ => by positivity) fun b _ => h1 b
+--- a/potts/Potts/Hardness/Ports/AsymMomentsAuxCount.lean
++++ b/potts/Potts/Hardness/Ports/AsymMomentsAuxCount.lean
+@@ -186,2 +185,0 @@
+-      unfold jc
+-      exact Finset.card_equiv (Equiv.refl _) fun s => by simp [Prod.ext_iff]
+@@ -247 +245 @@
+-    congr 1; ext s; simp [Prod.ext_iff]
++    congr 1
+@@ -257 +255 @@
+-  congr 1; ext s; simp [Prod.ext_iff]
++  congr 1
+--- a/potts/Potts/Hardness/Ports/AsymMomentsAuxStirling.lean
++++ b/potts/Potts/Hardness/Ports/AsymMomentsAuxStirling.lean
+@@ -256 +256 @@
+-    exact Finset.prod_le_prod (fun i _ => by positivity)
++    exact Finset.prod_le_prod₀ (fun i _ => by positivity)
+@@ -261 +261 @@
+-    exact Finset.prod_le_prod (fun j _ => by positivity)
++    exact Finset.prod_le_prod₀ (fun j _ => by positivity)
+@@ -264 +264 @@
+-    Finset.prod_le_prod (fun i _ => (stir_pos _).le) (fun i _ => stir_le_factorial _)
++    Finset.prod_le_prod₀ (fun i _ => (stir_pos _).le) (fun i _ => stir_le_factorial _)
+@@ -266 +266 @@
+-    Finset.prod_le_prod (fun j _ => (stir_pos _).le) (fun j _ => stir_le_factorial _)
++    Finset.prod_le_prod₀ (fun j _ => (stir_pos _).le) (fun j _ => stir_le_factorial _)
+@@ -268,2 +268,2 @@
+-    Finset.prod_le_prod (fun i _ => Finset.prod_nonneg fun j _ => (stir_pos _).le)
+-      (fun i _ => Finset.prod_le_prod (fun j _ => (stir_pos _).le)
++    Finset.prod_le_prod₀ (fun i _ => Finset.prod_nonneg fun j _ => (stir_pos _).le)
++      (fun i _ => Finset.prod_le_prod₀ (fun j _ => (stir_pos _).le)
+@@ -339 +339 @@
+-    exact Finset.prod_le_prod (fun i _ => by positivity)
++    exact Finset.prod_le_prod₀ (fun i _ => by positivity)
+@@ -343 +343 @@
+-    exact Finset.prod_le_prod (fun j _ => by positivity)
++    exact Finset.prod_le_prod₀ (fun j _ => by positivity)
+@@ -350 +350 @@
+-      exact Finset.prod_le_prod (fun j _ => by positivity)
++      exact Finset.prod_le_prod₀ (fun j _ => by positivity)
+@@ -353 +353 @@
+-          Finset.prod_le_prod (fun i _ => by positivity) (fun i _ => this i)
++          Finset.prod_le_prod₀ (fun i _ => by positivity) (fun i _ => this i)
+@@ -358 +358 @@
+-    Finset.prod_le_prod (fun i _ => (stir_pos _).le) (fun i _ => stir_le_factorial _)
++    Finset.prod_le_prod₀ (fun i _ => (stir_pos _).le) (fun i _ => stir_le_factorial _)
+@@ -360 +360 @@
+-    Finset.prod_le_prod (fun j _ => (stir_pos _).le) (fun j _ => stir_le_factorial _)
++    Finset.prod_le_prod₀ (fun j _ => (stir_pos _).le) (fun j _ => stir_le_factorial _)
+--- a/potts/Potts/Hardness/Ports/AsymQuenchedAux1.lean
++++ b/potts/Potts/Hardness/Ports/AsymQuenchedAux1.lean
+@@ -234 +234 @@
+-        refine prod_le_prod (fun j _ => by positivity) fun j _ => ?_
++        refine prod_le_prod₀ (fun j _ => by positivity) fun j _ => ?_
+--- a/potts/Potts/Hardness/Ports/AsymQuenchedAux3.lean
++++ b/potts/Potts/Hardness/Ports/AsymQuenchedAux3.lean
+@@ -79,0 +80,3 @@
++    change IsClosed ({Q : Fin q × Fin q → Fin q × Fin q → ℝ | ∀ i j, 0 ≤ Q i j} ∩
++      ({Q | ∑ i, ∑ j, Q i j = 1} ∩
++      ({Q | ∀ i j, T i j ≤ 0 → Q i j ≤ 0} ∩ {Q | ε ≤ Metric.infDist Q (prodTables q d B)})))
+--- a/potts/Potts/Hardness/Ports/AsymRegularAux.lean
++++ b/potts/Potts/Hardness/Ports/AsymRegularAux.lean
+@@ -335 +335 @@
+-  Finset.prod_le_one (fun _ _ => mul_nonneg (F.x_pos s _).le (F.y_pos s _).le) fun _ _ =>
++  Finset.prod_le_one₀ (fun _ _ => mul_nonneg (F.x_pos s _).le (F.y_pos s _).le) fun _ _ =>
+@@ -343 +343 @@
+-  Finset.prod_le_one (fun _ _ => K_nonneg hB0 _ _) fun _ _ => K_le_one hB1 _ _
++  Finset.prod_le_one₀ (fun _ _ => K_nonneg hB0 _ _) fun _ _ => K_le_one hB1 _ _
+--- a/potts/Potts/Hardness/Ports/AsymSimpleAux3.lean
++++ b/potts/Potts/Hardness/Ports/AsymSimpleAux3.lean
+@@ -104 +104 @@
+-        Finset.prod_le_prod (fun a _ => by positivity) fun a _ => hterm a
++        Finset.prod_le_prod₀ (fun a _ => by positivity) fun a _ => hterm a
+@@ -144 +144 @@
+-          (Finset.prod_le_prod (fun a _ => by positivity) (fun a _ => h3 a)) (by positivity)
++          (Finset.prod_le_prod₀ (fun a _ => by positivity) (fun a _ => h3 a)) (by positivity)
+@@ -190 +189,0 @@
+-    ext s; simp [Prod.ext_iff]
+@@ -441 +440 @@
+-      congr 1; ext s; simp
++      congr 1
+--- a/potts/Potts/Hardness/Ports/AsymSimpleAux4.lean
++++ b/potts/Potts/Hardness/Ports/AsymSimpleAux4.lean
+@@ -38 +37,0 @@
+-  ext s; simp [Prod.ext_iff]
+--- a/potts/Potts/Hardness/Ports/AsymSimpleAux5.lean
++++ b/potts/Potts/Hardness/Ports/AsymSimpleAux5.lean
+@@ -265 +265 @@
+-      refine Finset.prod_le_prod (fun b _ => ?_) fun b _ => ?_
++      refine Finset.prod_le_prod₀ (fun b _ => ?_) fun b _ => ?_
+--- a/potts/Potts/Hardness/Ports/AsymSimpleAux6.lean
++++ b/potts/Potts/Hardness/Ports/AsymSimpleAux6.lean
+@@ -77 +77 @@
+-    congr 1; ext s; simp [Prod.ext_iff]
++    congr 1
+@@ -106 +106 @@
+-    exact Finset.prod_le_prod (fun a _ => by positivity) fun a _ => hrowm a
++    exact Finset.prod_le_prod₀ (fun a _ => by positivity) fun a _ => hrowm a
+--- a/potts/Potts/Hardness/Ports/AsymSimpleAux8.lean
++++ b/potts/Potts/Hardness/Ports/AsymSimpleAux8.lean
+@@ -228 +228 @@
+-      exact Finset.prod_le_prod (fun a _ => by positivity) fun a _ => hfac _ (hrow' a)
++      exact Finset.prod_le_prod₀ (fun a _ => by positivity) fun a _ => hfac _ (hrow' a)
+@@ -231 +231 @@
+-      exact Finset.prod_le_prod (fun b _ => by positivity) fun b _ => hfac _ (hcol' b)
++      exact Finset.prod_le_prod₀ (fun b _ => by positivity) fun b _ => hfac _ (hcol' b)
+@@ -236 +236 @@
+-      refine Finset.prod_le_prod (fun a _ => by positivity) fun a _ => ?_
++      refine Finset.prod_le_prod₀ (fun a _ => by positivity) fun a _ => ?_
+@@ -238 +238 @@
+-      exact Finset.prod_le_prod (fun b _ => by positivity) fun b _ => hfac _ (hN' a b)
++      exact Finset.prod_le_prod₀ (fun b _ => by positivity) fun b _ => hfac _ (hN' a b)
+--- a/potts/Potts/Hardness/Ports/AsymTerminalAuxFinal.lean
++++ b/potts/Potts/Hardness/Ports/AsymTerminalAuxFinal.lean
+@@ -63 +62,0 @@
+-  rfl
+@@ -84 +82,0 @@
+-  rfl
+--- a/potts/Potts/Hardness/Ports/AsymTerminalAuxSetup.lean
++++ b/potts/Potts/Hardness/Ports/AsymTerminalAuxSetup.lean
+@@ -242 +242 @@
+-    (prod_le_one (fun s _ => K_nonneg hB _ _) (fun s _ => K_le_one hB1 _ _))
++    (prod_le_one₀ (fun s _ => K_nonneg hB _ _) (fun s _ => K_le_one hB1 _ _))
+@@ -257 +256,0 @@
+-  ext s; simp [Prod.ext_iff]
+--- a/potts/Potts/Jerrum/PottsMetropolis.lean
++++ b/potts/Potts/Jerrum/PottsMetropolis.lean
+@@ -52 +52 @@
+-  exact Finset.prod_le_one (fun e he => (hβ e (mono_subset x he)).1.le)
++  exact Finset.prod_le_one₀ (fun e he => (hβ e (mono_subset x he)).1.le)
+@@ -60 +60 @@
+-    Finset.prod_le_one (fun e he => (hβ e (Finset.mem_sdiff.mp he).1).1.le)
++    Finset.prod_le_one₀ (fun e he => (hβ e (Finset.mem_sdiff.mp he).1).1.le)
+--- a/potts/Potts/Mixing/HeatBath.lean
++++ b/potts/Potts/Mixing/HeatBath.lean
+@@ -44 +44 @@
+-      exact prod_le_prod (fun _ _ => hb.le) fun e he => (hB e (hmono_sub he)).1
++      exact prod_le_prod₀ (fun _ _ => hb.le) fun e he => (hB e (hmono_sub he)).1
+@@ -57 +57 @@
+-      exact prod_le_one (fun e he => (hpos e (mem_filter.1 he).1).le)
++      exact prod_le_one₀ (fun e he => (hpos e (mem_filter.1 he).1).le)
+@@ -64 +64 @@
+-          prod_le_prod (fun v _ => Nat.cast_nonneg _) fun v _ => by
++          prod_le_prod₀ (fun v _ => Nat.cast_nonneg _) fun v _ => by
+--- a/potts/Potts/Mixing/RoundLoss.lean
++++ b/potts/Potts/Mixing/RoundLoss.lean
+@@ -34 +34 @@
+-      prod_le_one (fun e he => sub_nonneg.2 (hp e (mem_insert_of_mem he)).2)
++      prod_le_one₀ (fun e he => sub_nonneg.2 (hp e (mem_insert_of_mem he)).2)
+@@ -71 +71 @@
+-      prod_le_one (fun e he => sub_nonneg.2 (hp1 e he).2)
++      prod_le_one₀ (fun e he => sub_nonneg.2 (hp1 e he).2)
+--- a/potts/Potts/Mixing/Schedule.lean
++++ b/potts/Potts/Mixing/Schedule.lean
+@@ -274 +274 @@
+-            prod_le_prod (fun j _ => (Real.exp_pos _).le)
++            prod_le_prod₀ (fun j _ => (Real.exp_pos _).le)
+--- a/potts/Potts/Model/GapAux.lean
++++ b/potts/Potts/Model/GapAux.lean
+@@ -74,0 +75,2 @@
++  change ContinuousOn (fun w : V → ℝ =>
++    if x ∈ inst A p F then gen (hard F.1) (flagList A p F.2) w f x else 0) _
+--- a/potts/Potts/Sampling/EstimatePotts.lean
++++ b/potts/Potts/Sampling/EstimatePotts.lean
+@@ -136 +136 @@
+-      prod_le_one (fun e he => (hβ e (mono_subset_edges G x (mem_sdiff.mp he).1)).1)
++      prod_le_one₀ (fun e he => (hβ e (mono_subset_edges G x (mem_sdiff.mp he).1)).1)
+--- a/potts/Potts/Sampling/EstimateProduct.lean
++++ b/potts/Potts/Sampling/EstimateProduct.lean
+@@ -39 +39 @@
+-      _ ≤ ∏ i, x i := prod_le_prod (fun _ _ => h0) (fun i _ => hlo i)
++      _ ≤ ∏ i, x i := prod_le_prod₀ (fun _ _ => h0) (fun i _ => hlo i)
+@@ -42 +42 @@
+-          prod_le_prod (fun i _ => hx0 i) (fun i _ => hhi i)
++          prod_le_prod₀ (fun i _ => hx0 i) (fun i _ => hhi i)
+--- a/potts/Potts/Sampling/Kernel.lean
++++ b/potts/Potts/Sampling/Kernel.lean
+@@ -323,0 +324 @@
++set_option maxHeartbeats 800000 in
+--- a/potts/Potts/Sampling/Main.lean
++++ b/potts/Potts/Sampling/Main.lean
+@@ -287 +287 @@
+-    have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) h1
++    have hlt := Nat.pow_pred_clog_lt_self 2 h1
+@@ -337 +337 @@
+-  · have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) h1
++  · have hlt := Nat.pow_pred_clog_lt_self 2 h1
+--- a/potts/Potts/Sampling/Mixing.lean
++++ b/potts/Potts/Sampling/Mixing.lean
+@@ -74 +74 @@
+-      _ ≤ ∏ v, lam v := prod_le_prod (fun _ _ => hl₀.le) fun v _ => hl v
++      _ ≤ ∏ v, lam v := prod_le_prod₀ (fun _ _ => hl₀.le) fun v _ => hl v
+--- a/potts/lake-manifest.json
++++ b/potts/lake-manifest.json
+@@ -2 +2 @@
+- "version": "1.2.0",
++ "version": "1.3.0",
+@@ -37 +37 @@
+-   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -40 +40 @@
+-   "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -49 +49 @@
+-   "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+@@ -61 +61 @@
+-   "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+@@ -73 +73 @@
+-   "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+@@ -85 +85 @@
+-   "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+@@ -97 +97 @@
+-   "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+@@ -109 +109 @@
+-   "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+@@ -121 +121 @@
+-   "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+@@ -133 +133 @@
+-   "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+@@ -136 +136 @@
+-   "inputRev": "v4.33.0",
++   "inputRev": "v4.36.0",
+--- a/potts/lean-toolchain
++++ b/potts/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0
+--- a/spare-one/lake-manifest.json
++++ b/spare-one/lake-manifest.json
+@@ -2,124 +2,124 @@
+-  "version": "1.2.0",
+-  "packagesDir": ".lake/packages",
+-  "packages": [
+-    {
+-      "type": "path",
+-      "dir": "../endpoint/lean",
+-      "scope": "",
+-      "name": "coloring_endpoint",
+-      "manifestFile": "lake-manifest.json",
+-      "inherited": false,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/mathlib4.git",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "",
+-      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+-      "name": "mathlib",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
+-      "inherited": true,
+-      "configFile": "lakefile.lean"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/plausible",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+-      "name": "plausible",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/LeanSearchClient",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+-      "name": "LeanSearchClient",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/import-graph",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+-      "name": "importGraph",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/ProofWidgets4",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+-      "name": "proofwidgets",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.lean"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/aesop",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+-      "name": "aesop",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "master",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/quote4",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+-      "name": "Qq",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "master",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/batteries",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+-      "name": "batteries",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover/lean4-cli",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover",
+-      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+-      "name": "Cli",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "v4.33.0",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    }
+-  ],
+-  "name": "spare_one",
+-  "lakeDir": ".lake",
+-  "fixedToolchain": true
++ "version": "1.3.0",
++ "packagesDir": ".lake/packages",
++ "packages": [
++  {
++   "type": "path",
++   "dir": "../endpoint/lean",
++   "scope": "",
++   "name": "coloring_endpoint",
++   "manifestFile": "lake-manifest.json",
++   "inherited": false,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/mathlib4.git",
++   "type": "git",
++   "subDir": null,
++   "scope": "",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
++   "name": "mathlib",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
++   "inherited": true,
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/plausible",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
++   "name": "plausible",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/LeanSearchClient",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
++   "name": "LeanSearchClient",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/import-graph",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
++   "name": "importGraph",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/ProofWidgets4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
++   "name": "proofwidgets",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/aesop",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
++   "name": "aesop",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/quote4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
++   "name": "Qq",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/batteries",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
++   "name": "batteries",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover/lean4-cli",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
++   "name": "Cli",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "v4.36.0",
++   "inherited": true,
++   "configFile": "lakefile.toml"
++  }
++ ],
++ "name": "spare_one",
++ "lakeDir": ".lake",
++ "fixedToolchain": true
+--- a/spare-one/lean-toolchain
++++ b/spare-one/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0
+--- a/zero-spare/lake-manifest.json
++++ b/zero-spare/lake-manifest.json
+@@ -1 +1,2 @@
+-{"version": "1.2.0",
++{
++ "version": "1.3.0",
+@@ -3,2 +4,3 @@
+- "packages":
+- [{"type": "path",
++ "packages": [
++  {
++   "type": "path",
+@@ -10,2 +12,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"type": "path",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "type": "path",
+@@ -17,2 +21,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/mathlib4.git",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/mathlib4.git",
+@@ -22 +28 @@
+-   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -25 +31 @@
+-   "inputRev": "0df444a360eaa60ab8c11dca51a86af692955474",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+@@ -27,2 +33,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/plausible",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/plausible",
+@@ -32 +40 @@
+-   "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+@@ -37,2 +45,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/LeanSearchClient",
+@@ -42 +52 @@
+-   "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+@@ -47,2 +57,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/import-graph",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/import-graph",
+@@ -52 +64 @@
+-   "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+@@ -57,2 +69,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/ProofWidgets4",
+@@ -62 +76 @@
+-   "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+@@ -67,2 +81,4 @@
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/aesop",
++   "configFile": "lakefile.lean"
++  },
++  {
++   "url": "https://github.com/leanprover-community/aesop",
+@@ -72 +88 @@
+-   "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+@@ -77,2 +93,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/quote4",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/quote4",
+@@ -82 +100 @@
+-   "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+@@ -87,2 +105,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/batteries",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover-community/batteries",
+@@ -92 +112 @@
+-   "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+@@ -97,2 +117,4 @@
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover/lean4-cli",
++   "configFile": "lakefile.toml"
++  },
++  {
++   "url": "https://github.com/leanprover/lean4-cli",
+@@ -102 +124 @@
+-   "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+@@ -105 +127 @@
+-   "inputRev": "v4.33.0",
++   "inputRev": "v4.36.0",
+@@ -107 +129,3 @@
+-   "configFile": "lakefile.toml"}],
++   "configFile": "lakefile.toml"
++  }
++ ],
+@@ -110 +134,2 @@
+- "fixedToolchain": false}
++ "fixedToolchain": false
++}
+--- a/zero-spare/lean-toolchain
++++ b/zero-spare/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.33.1
++leanprover/lean4:v4.36.0

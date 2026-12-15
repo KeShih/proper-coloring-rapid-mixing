@@ -1,0 +1,46 @@
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running Lean4Lean Arena 4.33 kernel on solution
+[anonymous]:thmDecl Endpoint.Palette.SectorModes.canonical_iff: lean4lean took 1011
+[anonymous]:thmDecl Endpoint.History.Frame.exchange_agree: lean4lean took 3366
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1314
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1644
+[anonymous]:thmDecl _private.Endpoint.KeyRecovery.0.Endpoint.External.RouteVisits.kd_key_false: lean4lean took 3342
+checked 71009 declarations
+Lean4Lean Arena 4.33 kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 71008 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 71008 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "stdbuf -oL -eL lake comparator --config /mnt/evidence/release/panel.json --challenge-from-export /mnt/evidence/release/question.ndjson --solution-from-export /mnt/evidence/release/extended.ndjson"
+	User time (seconds): 35.15
+	System time (seconds): 2.61
+	Percent of CPU this job got: 3%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:32.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1444800
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 983
+	Minor (reclaiming a frame) page faults: 401049
+	Voluntary context switches: 1449
+	Involuntary context switches: 6979
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

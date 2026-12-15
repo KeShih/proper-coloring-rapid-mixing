@@ -1,0 +1,239 @@
+import Mathlib
+import Potts.Counting.FinalRelabel
+
+/- Independent mathematical specifications. Intended only as Comparator questions. -/
+
+open Finset
+noncomputable section
+namespace PaperClaims
+
+variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (q : ℕ)
+
+def proper : Finset (V → ℕ) :=
+  (Fintype.piFinset (fun _ : V => range q)).filter
+    fun x => ∀ i j, G.Adj i j → x i ≠ x j
+
+def choices (x : V → ℕ) (v : V) : Finset ℕ :=
+  (range q).filter fun c => ∀ w, G.Adj v w → x w ≠ c
+
+def P (x y : V → ℕ) : ℝ :=
+  (∑ v : V, if y v ∈ choices G q x v ∧ Function.update x v (y v) = y
+    then 1 / ((choices G q x v).card : ℝ) else 0) / Fintype.card V
+
+def M (x y : V → ℕ) : ℝ :=
+  (∑ v : V, (((range q).filter fun c =>
+    (if Function.update x v c ∈ proper G q then Function.update x v c else x) = y).card : ℝ)
+    / q) / Fintype.card V
+
+def step (K : (V → ℕ) → (V → ℕ) → ℝ) : ℕ → (V → ℕ) → (V → ℕ) → ℝ
+  | 0, x, y => if x = y then 1 else 0
+  | t + 1, x, y => ∑ z ∈ proper G q, K x z * step K t z y
+
+def succeeds (K : (V → ℕ) → (V → ℕ) → ℝ) (δ : ℝ) (t : ℕ) : Prop :=
+  ∀ x : V → ℕ, (∀ v, x v < q) → (∀ v w, G.Adj v w → x v ≠ x w) →
+    (1 / 2 : ℝ) * ∑ y ∈ proper G q, |step G q K t x y - 1 / ((proper G q).card : ℝ)| ≤ δ
+
+def mixesBy (K : (V → ℕ) → (V → ℕ) → ℝ) (δ T : ℝ) : Prop :=
+  ∃ t : ℕ, (t : ℝ) ≤ T ∧ succeeds G q K δ t
+
+theorem A :
+    ∃ a : ℝ, 0 < a ∧ ∃ c : ℕ, 0 < c ∧
+      ∀ (W : Type) [Fintype W] [DecidableEq W] [Nonempty W]
+      (H : SimpleGraph W) [DecidableRel H.Adj] (k : ℕ), H.maxDegree + 2 ≤ k →
+      ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
+      mixesBy H k (P H k) δ (a * (Fintype.card W : ℝ)^c * Real.log (1/δ)) ∧
+      mixesBy H k (M H k) δ (a * (Fintype.card W : ℝ)^c * Real.log (1/δ)) := by sorry
+
+theorem B (ε : ℝ) (hε : 0 < ε) :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ (W : Type) [Fintype W] [DecidableEq W] [Nonempty W]
+      (H : SimpleGraph W) [DecidableRel H.Adj] (k : ℕ), H.maxDegree + 2 ≤ k →
+      (1 + ε) * H.maxDegree ≤ k → ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
+      mixesBy H k (P H k) δ (c * Fintype.card W * Real.log (Fintype.card W / δ)) ∧
+      mixesBy H k (M H k) δ (c * Fintype.card W * Real.log (Fintype.card W / δ)) := by sorry
+
+def avg (T : Finset (V → ℕ)) (f : (V → ℕ) → ℝ) :=
+  (∑ x ∈ T, f x) / T.card
+
+def phi (x : ℝ) := x * Real.log x
+
+def entropy (T : Finset (V → ℕ)) (f : (V → ℕ) → ℝ) :=
+  avg T (fun x => phi (f x)) - phi (avg T f)
+
+def resampleMean (v : V) (f : (V → ℕ) → ℝ) (x : V → ℕ) : ℝ :=
+  (∑ c ∈ choices G q x v, f (Function.update x v c)) / (choices G q x v).card
+
+def conditionalEntropy (v : V) (f : (V → ℕ) → ℝ) (x : V → ℕ) : ℝ :=
+  resampleMean G q v (fun y => phi (f y)) x - phi (resampleMean G q v f x)
+
+theorem E (ε : ℝ) (hε : 0 < ε) :
+    ∃ B : ℝ, 0 < B ∧ ∀ (W : Type) [Fintype W] [DecidableEq W] [Nonempty W]
+      (H : SimpleGraph W) [DecidableRel H.Adj] (k : ℕ), H.maxDegree + 2 ≤ k →
+      (1 + ε) * H.maxDegree ≤ k →
+      ∀ f : (W → ℕ) → ℝ, (∀ x ∈ proper H k, 0 ≤ f x) →
+      entropy (proper H k) f ≤ B * ∑ v : W, avg (proper H k) (conditionalEntropy H k v f) := by sorry
+
+end PaperClaims
+end
+
+open Finset
+open scoped Classical
+noncomputable section
+namespace TreeClaims
+
+variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ)
+
+def states : Finset (V → ℕ) :=
+  (Fintype.piFinset L).filter fun x => ∀ v w, G.Adj v w → x v ≠ x w
+
+def changeSet (x y : V → ℕ) : Finset V :=
+  univ.filter fun i => x i ≠ y i
+
+def exchange (x y : V → ℕ) : Prop :=
+  (G.induce (↑(changeSet x y) : Set V)).IsTree ∧
+  ∀ i ∈ changeSet x y, ∀ j ∈ changeSet x y,
+    (x j = x i ∧ y j = y i) ∨ (x j = y i ∧ y j = x i)
+
+def K (x y : V → ℕ) : ℝ :=
+  let n := (Fintype.card V : ℝ)
+  let neighbors := (states G L).filter (exchange G x)
+  (1 / 2 : ℝ) * ((if x = y then 1 else 0) +
+    ((if exchange G x y then 1 / (n * q) else 0) +
+    (if x = y then 1 - neighbors.card / (n * q) else 0)))
+
+def step : ℕ → (V → ℕ) → (V → ℕ) → ℝ
+  | 0, x, y => if x = y then 1 else 0
+  | t + 1, x, y => ∑ z ∈ states G L, K G L q x z * step t z y
+
+def mean (f : (V → ℕ) → ℝ) : ℝ :=
+  (∑ x ∈ states G L, f x) / (states G L).card
+
+def gap (γ : ℝ) : Prop :=
+  ∀ f : (V → ℕ) → ℝ,
+    γ * mean G L (fun x => (f x - mean G L f) * (f x - mean G L f)) ≤
+      mean G L (fun x => f x * (f x - ∑ y ∈ states G L, K G L q x y * f y))
+
+variable [Nonempty V]
+
+theorem D (hl : ∀ v, G.degree v + 1 ≤ (L v).card) (hp : ∀ v, L v ⊆ range q) :
+    (∀ x ∈ states G L, ∀ y ∈ states G L,
+      Relation.ReflTransGen (fun u w => u ∈ states G L ∧ w ∈ states G L ∧
+        0 < K G L q u w) x y) ∧
+    (∀ x ∈ states G L, ∀ y ∈ states G L, 0 ≤ K G L q x y) ∧
+    (∀ x ∈ states G L, ∑ y ∈ states G L, K G L q x y = 1) ∧
+    (∀ x ∈ states G L, ∀ y ∈ states G L, K G L q x y = K G L q y x) ∧
+    gap G L q (1 / (2 * (Fintype.card V : ℝ) * q)) ∧
+    (∀ δ : ℝ, 0 < δ → ∀ x ∈ states G L, ∀ t : ℕ, 2 * (Fintype.card V : ℝ) * q *
+      ((Fintype.card V : ℝ) * Real.log q + Real.log (1 / δ)) ≤ t →
+      (1 / 2 : ℝ) * ∑ y ∈ states G L,
+        |step G L q t x y - 1 / ((states G L).card : ℝ)| ≤ δ) := by sorry
+
+end TreeClaims
+end
+
+open Finset
+noncomputable section
+namespace PottsClaims
+
+variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (L : V → Finset ℕ) (B : Sym2 V → ℝ)
+
+def weight (x : V → ℕ) : ℝ :=
+  (if x ∈ Fintype.piFinset L then 1 else 0) *
+  ∏ e ∈ G.edgeFinset.filter (fun e =>
+    Sym2.lift ⟨fun u v => decide (x u = x v), fun _ _ => by simp [eq_comm]⟩ e = true), B e
+
+def heat (x y : V → ℕ) : ℝ :=
+  (Fintype.card V : ℝ)⁻¹ * ∑ v, ∑ c ∈ L v,
+    if y = Function.update x v c then
+      weight G L B (Function.update x v c) /
+        ∑ d ∈ L v, weight G L B (Function.update x v d)
+    else 0
+
+def steps : ℕ → (V → ℕ) → (V → ℕ) → ℝ
+  | 0, x, y => if x = y then 1 else 0
+  | t + 1, x, y => ∑ z ∈ Fintype.piFinset L, heat G L B x z * steps t z y
+
+def degreeExp (q : ℕ) (b : ℝ) := 4 * ((q : ℝ) - 1) / b
+
+def timeBound (n m q : ℕ) (b δ : ℝ) : ℝ :=
+  let k := degreeExp q b
+  n * (Real.exp k * ((m : ℝ) + 1) ^ k) *
+    ((m * Real.log (1 / b) + n * Real.log q) / 2 + Real.log (1 / δ))
+
+theorem F_mix [Nonempty V] (q : ℕ) (b : ℝ) (hb : 0 < b)
+    (hl : ∀ v, L v ⊆ range q) (hne : ∀ v, (L v).Nonempty)
+    (hf : ∀ e ∈ G.edgeFinset, b ≤ B e ∧ B e ≤ 1)
+    (he : ∀ v, ∑ e ∈ G.incidenceFinset v, (1 - B e) ≤ (L v).card)
+    (δ : ℝ) (hδ : 0 < δ) (hu : δ ≤ 1)
+    (x : V → ℕ) (hx : x ∈ Fintype.piFinset L)
+    (t : ℕ) (ht : timeBound (Fintype.card V) G.edgeFinset.card q (min b 1) δ ≤ t) :
+    (1 / 2 : ℝ) * ∑ y ∈ Fintype.piFinset L,
+      |steps G L B t x y - weight G L B y / (∑ z ∈ Fintype.piFinset L, weight G L B z)| ≤ δ := by sorry
+
+end PottsClaims
+end
+
+
+/- The counting problem fixes the supplied estimator by its declared name. -/
+
+open Finset
+open scoped Classical
+noncomputable section
+namespace CountClaims
+
+structure Procedure where
+  bits : ℕ
+  run : (Fin bits → Bool) → ℝ
+
+def succeeds (proc : Procedure) (Z ε δ bound : ℝ) : Prop :=
+  (Z = 0 → ∀ w, proc.run w = 0) ∧
+  (0 < Z → ∀ w, 0 < proc.run w) ∧
+  1 - δ ≤ (((univ.filter fun w => |proc.run w - Z| ≤ ε * Z).card : ℝ) / 2 ^ proc.bits) ∧
+  (proc.bits : ℝ) ≤ bound
+
+def budget (N ε δ : ℝ) : ℝ :=
+  2 ^ 256 * N ^ 80 * (1 / ε) ^ 32 * (Real.log (1 / δ) + 1)
+
+variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (L : V → Finset ℕ) (β : Sym2 V → ℚ) (ε δ : ℚ)
+
+def mono (x : V → ℕ) : Finset (Sym2 V) :=
+  G.edgeFinset.filter fun e =>
+    Sym2.lift ⟨fun u v => decide (x u = x v), fun _ _ => by simp [eq_comm]⟩ e = true
+
+def partition : ℝ :=
+  ∑ x ∈ Fintype.piFinset L, ∏ e ∈ mono G x, (β e : ℝ)
+
+def pottsProc : Procedure :=
+  ⟨Potts.Final.finalLenNames G L β ε δ, Potts.Final.finalAlgNames G L β ε δ⟩
+
+theorem F_count (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+    (he : ∀ v, ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ((L v).card : ℚ))
+    (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) :
+    succeeds (pottsProc G L β ε δ) (partition G L β) ε δ
+      (budget ((Fintype.card V : ℝ) + G.edgeFinset.card + (univ.biUnion L).card + 2) ε δ) := by sorry
+
+variable (q : ℕ)
+
+def count : ℝ :=
+  (((Fintype.piFinset (fun _ : V => range q)).filter
+    fun x => ∀ i j, G.Adj i j → x i ≠ x j).card : ℝ)
+
+def colorProc : Procedure :=
+  if 2 * (G.edgeFinset.card : ℚ) < ε * q then
+    ⟨0, fun _ => (q : ℝ) ^ Fintype.card V⟩
+  else pottsProc G (fun _ => range q) (fun _ => 0) ε δ
+
+/-- Relative error, exact zeros, positivity on every tape and a bit bound
+independent of the numerical value of the binary input q. -/
+theorem C (hΔ : G.maxDegree ≤ q)
+    (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) :
+    succeeds (colorProc G ε δ q) (count G q) ε δ
+      (budget ((Fintype.card V : ℝ) + G.edgeFinset.card +
+         2 * G.edgeFinset.card / (ε : ℝ) + 2) ε δ) := by sorry
+
+end CountClaims
+end
