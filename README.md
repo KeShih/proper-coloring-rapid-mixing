@@ -2,7 +2,7 @@
 
 *Rapid Mixing with Two Spare Colors and Counting with None*
 
-**[v3-extend · 50 pages](paper/v3-extend.pdf)** &nbsp; · &nbsp; [v3-short · 13 pages](paper/v3.pdf) &nbsp; · &nbsp; [Lean proofs of A–F](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Theorem G and counting](uniform-potts/) &nbsp; · &nbsp; [Verification](#verifying-the-proofs)
+**[v3-extend · 50 pages](paper/v3-extend.pdf)** &nbsp; · &nbsp; [Single-file TeX](paper/main.tex) &nbsp; · &nbsp; [v3-short · 13 pages](paper/v3.pdf) &nbsp; · &nbsp; [Lean proofs of A–F](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Theorem G and counting](uniform-potts/) &nbsp; · &nbsp; [Verification](#verifying-the-proofs)
 
 How many colors does it take to sample a proper coloring by updating one vertex at a time? How many does it take to count colorings approximately? For a graph of maximum degree $\Delta$, **$\Delta+2$ colors suffice for rapid mixing, and $\Delta$ suffice for approximate counting**.
 
@@ -23,6 +23,8 @@ In A and B, the [heat bath](proof-checks/Claims.lean#L31) chooses a feasible col
 **[Counting with exceptional vertices](uniform-potts/Bit/Corollary.lean#L47) (Corollary 1.1).** Let $S$ consist of vertices whose lists are smaller than their effective degrees. If the number of assignments $\prod_{v\in S}\lvert L_v\rvert$ is polynomial in the input length, we can still approximate the partition function and detect zeros exactly.
 
 **Sharpness (Proposition 11.1, pp. 27–28).** Over all $\Delta$-regular bipartite graphs with $\Delta\ge 2$, the optimal spectral independence constant is $R=q/(q-\Delta)$ for $q>\Delta$. For $q\ge\Delta+2$, there are families on which both coloring chains require $\Omega(Rn\log n)$ steps at fixed error.
+
+The [single-file source](paper/main.tex) includes the figures and all 43 references. Run `latexmk -pdf main.tex` in `paper/` to compile it with pdfLaTeX.
 
 The [full manuscript](paper/v3-extend.pdf) develops forest curvature in Part I and gives the nine-page single-site comparison in Part V. [Section 23](paper/v3-extend.pdf#page=48) distinguishes the formal statements from the arguments in the paper. The sharpness results and the revised Part V argument have separate mathematical proofs.
 
