@@ -1,0 +1,22 @@
+Replay root Bit.
+Collected 22612 declarations in 1015 project modules.
+Checking 309 repeated theorem proofs under fresh names.
+The base environment contains 10498 non-project modules.
+Kernel replay checked 22575 declarations including 16356 theorems.
+Excluded 37 generated runtime helpers with checked definitions.
+Among these, 104 Thermal and Bit modules contributed 1773 checked declarations including 1280 theorems.
+Replayed Thermal.theoremG
+Replayed Thermal.Exceptions.corollary_1_1
+Replayed Bit.color_rational
+Replayed Bit.list_rational
+Replayed Bit.Decision.test_iff
+Replayed Bit.Decision.step_eq
+Replayed Bit.Wire.residual
+Replayed Bit.exceptional_rational
+Replayed Bit.Work.job_ticks
+Replayed Bit.Work.theoremC
+Replayed Bit.Work.theoremFi
+Replayed Bit.Work.corollary_1_1
+Replayed Bit.Work.polynomial_exceptions
+Traversed 78327 declarations including transitive dependencies.
+Axioms used #[propext, Classical.choice, Quot.sound]

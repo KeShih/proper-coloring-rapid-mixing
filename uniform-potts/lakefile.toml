@@ -1,0 +1,13 @@
+name = "uniform_potts"
+version = "0.1.0"
+defaultTargets = ["Bit"]
+
+[[require]]
+name = "optimal_coloring"
+path = "../optimal-coloring"
+
+[[lean_lib]]
+name = "Thermal"
+
+[[lean_lib]]
+name = "Bit"
