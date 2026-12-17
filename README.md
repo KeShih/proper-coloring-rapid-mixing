@@ -1,6 +1,6 @@
-# A Proof of Jerrum’s Conjecture and Approximate Counting down to Δ Colors
+# Forest Curvature and Jerrum’s Conjecture
 
-**[Read the paper · 13 pages](paper/v3.pdf)** &nbsp; · &nbsp; [Theorems A–F in Lean](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Verification results](proof-checks/) &nbsp; · &nbsp; [Reproduce the checks](proof-checks/REPRODUCE.md)
+**[Full manuscript · 50 pages](paper/full.pdf)** &nbsp; · &nbsp; [v3 announcement · 13 pages](paper/v3.pdf) &nbsp; · &nbsp; [Theorems A–F in Lean](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Verification results](proof-checks/) &nbsp; · &nbsp; [Reproduce the checks](proof-checks/REPRODUCE.md)
 
 How many colors does it take to sample a proper coloring by updating one vertex at a time? How many does it take to count colorings approximately? For a graph of maximum degree $\Delta$, **$\Delta+2$ colors suffice for rapid mixing, and $\Delta$ suffice for approximate counting**.
 
@@ -13,6 +13,14 @@ The [v3 announcement](paper/v3.pdf) addresses the three questions in [Section 5 
 | [C · Approximate counting](zero-spare/NoSpare/Ordinary.lean#L305) | $q\ge\Delta$ | An FPRAS counts proper colorings and detects zero counts exactly. Equality is included. |
 
 In A and B, the [heat bath](proof-checks/Claims.lean#L31) chooses a feasible color uniformly. [Jerrum’s chain](proof-checks/Claims.lean#L35) proposes a uniform color and rejects an improper proposal. Both choose a uniform vertex and start from any proper coloring. The error is total variation distance $0<\delta\le 1/2$.
+
+### New in the full manuscript
+
+**Optimal Potts mixing (Theorem G, pp. 3–4).** For a common edge factor $B\in[0,1]$ and fixed $\varepsilon>0$, the antiferromagnetic Potts heat bath mixes in $O_\varepsilon(n\log(n/\delta))$ steps when $q\ge 2$ and $q\ge(1+\varepsilon)(1-B)\Delta$. The constant is uniform in the temperature except at pairs satisfying both $q=\Delta+1$ and $\varepsilon\Delta\le 1$. A clique shows why these exceptions are necessary.
+
+**Sharpness (Proposition 11.1, pp. 27–28).** Over all $\Delta$-regular bipartite graphs with $\Delta\ge 2$, the optimal spectral independence constant is $R=q/(q-\Delta)$ for $q>\Delta$. For $q\ge\Delta+2$, there are families on which both coloring chains require $\Omega(Rn\log n)$ steps at fixed error.
+
+The [full manuscript](paper/full.pdf) gives the forest argument in Part I and the nine-page proof of the single-site comparison in Part V (pp. 39–47). Section 23 describes the scope of the Lean proofs. Theorem G, the sharpness results and the revised Part V argument are outside the existing formal checks.
 
 ### Why flip a tree?
 
