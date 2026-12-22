@@ -1,0 +1,104 @@
+Endpoint/External/RouteProbabilityChain.lean:117:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.stateAt_zero`:
+Endpoint/External/RouteProbabilityChain.lean:119:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_nonneg`:
+Endpoint/External/RouteProbabilityChain.lean:127:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_eq_prod`:
+Endpoint/External/RouteProbabilityChain.lean:198:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.prob_append`:
+Endpoint/External/RouteProbabilityChain.lean:285:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteChain.UChain.stateAt_take`:
+Endpoint/External/JointSupportKernel.lean:69:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.SubMarkov.kcomp'`:
+Endpoint/External/JointSupportKernel.lean:92:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.tvNorm_push_le`:
+Endpoint/External/JointSupportKernel.lean:104:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.push_nonneg_mass`:
+Endpoint/External/JointSupportKernel.lean:169:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.JointSupport.symm_comparison`:
+NoSpare/BrooksPath.lean:72:0: warning: automatically included section variable(s) unused in theorem `NoSpare.Brooks.rigid_component`:
+Potts/Sampling/Lazy.lean:145:55: warning: Variable name `hγ` is not explicitly referenced.
+NoSpare/Basic.lean:58:0: warning: automatically included section variable(s) unused in theorem `NoSpare.blank_notMem`:
+NoSpare/Basic.lean:70:0: warning: automatically included section variable(s) unused in theorem `NoSpare.fullList_subset`:
+NoSpare/Basic.lean:77:8: warning: automatically included section variable(s) unused in theorem `NoSpare.mem_ordFull`:
+NoSpare/Basic.lean:80:8: warning: automatically included section variable(s) unused in theorem `NoSpare.mem_blanks`:
+NoSpare/Basic.lean:144:0: warning: automatically included section variable(s) unused in theorem `NoSpare.wt_pos`:
+NoSpare/FlagsProb.lean:111:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+NoSpare/BrooksRigid.lean:165:5: warning: Variable name `hv` is not explicitly referenced.
+NoSpare/Mixing.lean:73:55: warning: Variable name `hγ` is not explicitly referenced.
+NoSpare/EdgeBlank.lean:59:28: warning: Variable name `ha` is not explicitly referenced.
+Endpoint/External/DiscoveryMoment.lean:59:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.nonnb_symm`:
+Endpoint/External/DiscoveryReplay.lean:610:39: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/DiscoveryShadow.lean:40:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.coef_le`:
+Endpoint/External/DiscoveryShadow.lean:64:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.shadow_union`:
+Endpoint/External/DiscoveryShadow.lean:70:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.Discovery.Explorer.shadow_mono`:
+Bit/Hole.lean:21:0: warning: automatically included section variable(s) unused in theorem `Bit.Decision.Hole.realize`:
+Endpoint/External/DiscoveryOffered.lean:97:59: warning: Variable name `hβ` is not explicitly referenced.
+Endpoint/External/DiscoveryGrowth.lean:426:28: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/DiscoveryGrowth.lean:537:21: warning: Variable name `hK` is not explicitly referenced.
+Endpoint/External/DiscoveryGrowth.lean:537:47: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/DiscoveryJoint.lean:315:69: warning: Variable name `hX` is not explicitly referenced.
+Endpoint/External/DiscoveryTail.lean:95:30: warning: Variable name `hj` is not explicitly referenced.
+Bit/Reach.lean:21:0: warning: automatically included section variable(s) unused in theorem `Bit.Decision.ball_sub`:
+Bit/Reach.lean:58:6: warning: try 'simp' instead of 'simpa'
+Bit/Component.lean:15:0: warning: automatically included section variable(s) unused in theorem `Bit.Decision.reach_min`:
+Bit/GreedyJob.lean:59:0: warning: automatically included section variable(s) unused in theorem `Bit.Work.available_ticks`:
+Endpoint/External/RouteJointTransport.lean:56:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.Route.finColor_opposite`:
+Endpoint/External/RouteProbabilityStates.lean:354:19: warning: Variable name `hS` is not explicitly referenced.
+Endpoint/External/RouteProbabilityStates.lean:368:20: warning: Variable name `hS` is not explicitly referenced.
+Endpoint/External/RouteProbabilityStates.lean:562:19: warning: Variable name `hS` is not explicitly referenced.
+Endpoint/External/RouteProbabilityStates.lean:562:34: warning: Variable name `hl` is not explicitly referenced.
+Endpoint/External/RouteVisitsNode.lean:210:42: warning: Variable name `haf` is not explicitly referenced.
+Endpoint/External/RouteProbabilityLive.lean:30:23: warning: Variable name `hS` is not explicitly referenced.
+Endpoint/External/RouteProbabilitySupport.lean:175:77: warning: Variable name `b₀` is not explicitly referenced.
+Endpoint/External/RouteVisitsReplay.lean:391:0: warning: automatically included section variable(s) unused in theorem `Endpoint.External.RouteVisits.cut_cut'`:
+Endpoint/External/RouteVisitsReplay.lean:410:53: warning: Variable name `hsrc` is not explicitly referenced.
+Endpoint/External/RouteVisitsReplay.lean:464:53: warning: Variable name `hsrc` is not explicitly referenced.
+Endpoint/External/RouteVisitsReplay.lean:464:79: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/RouteVisitsReplay.lean:518:26: warning: Variable name `hp` is not explicitly referenced.
+Endpoint/External/RouteExploreDonor.lean:405:43: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/RouteCongestionReduce.lean:516:21: warning: Variable name `hc` is not explicitly referenced.
+Endpoint/External/RouteCongestionReduce.lean:517:5: warning: Variable name `hk` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:287:23: warning: Variable name `hX` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:287:51: warning: Variable name `ha` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:287:66: warning: Variable name `hb` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:325:21: warning: Variable name `hK` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:326:28: warning: Variable name `hη` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:326:54: warning: Variable name `hq` is not explicitly referenced.
+Endpoint/External/RouteVisitsPotential.lean:418:22: warning: Variable name `hj` is not explicitly referenced.
+Endpoint/External/JointSupportFinal.lean:387:46: warning: Variable name `hs` is not explicitly referenced.
+Endpoint/External/JointSupportBad.lean:339:21: warning: Variable name `hSb` is not explicitly referenced.
+Potts/Forest/Defs.lean:105:0: warning: automatically included section variable(s) unused in theorem `Potts.hard_adj`:
+Potts/Forest/Basic.lean:31:20: warning: Variable name `hT` is not explicitly referenced.
+Potts/Forest/Basic.lean:106:5: warning: Variable name `hS` is not explicitly referenced.
+Potts/Forest/Basic.lean:136:0: warning: automatically included section variable(s) unused in theorem `Potts.CubeCalc.sum_chi_flip`:
+Potts/Forest/Basic.lean:144:0: warning: automatically included section variable(s) unused in theorem `Potts.flip_inversion`:
+Potts/Forest/Basic.lean:177:18: warning: Variable name `hab` is not explicitly referenced.
+Endpoint/KeySum.lean:581:17: warning: Variable name `hK` is not explicitly referenced.
+Potts/Forest/Energy.lean:55:32: warning: Variable name `hw` is not explicitly referenced.
+Potts/Sampling/Kernel.lean:326:48: warning: Variable name `hβ` is not explicitly referenced.
+Potts/Sampling/Kernel.lean:327:5: warning: Variable name `hlam` is not explicitly referenced.
+NoSpare/Chain.lean:57:0: warning: automatically included section variable(s) unused in theorem `NoSpare.Chain.label_lt`:
+NoSpare/Chain.lean:66:0: warning: automatically included section variable(s) unused in theorem `NoSpare.Chain.label_injective`:
+NoSpare/Chain.lean:76:0: warning: automatically included section variable(s) unused in theorem `NoSpare.Chain.exists_label`:
+NoSpare/Chain.lean:249:0: warning: automatically included section variable(s) unused in theorem `NoSpare.Chain.card_ticket_pos`:
+Thermal/Fiber.lean:55:0: warning: automatically included section variable(s) unused in theorem `Thermal.norm_ge`:
+Thermal/SmallEnergy.lean:41:67: warning: Variable name `ha` is not explicitly referenced.
+Thermal/Paths.lean:12:0: warning: automatically included section variable(s) unused in theorem `Thermal.fresh_color`:
+NoSpare/Tape.lean:62:36: warning: Variable name `hA` is not explicitly referenced.
+NoSpare/Tape.lean:62:62: warning: Variable name `hr` is not explicitly referenced.
+Potts/Model/Averaged.lean:87:22: warning: Variable name `hA` is not explicitly referenced.
+Potts/Model/Averaged.lean:111:29: warning: Variable name `hA` is not explicitly referenced.
+Potts/Model/Gap.lean:25:24: warning: Variable name `hA` is not explicitly referenced.
+Potts/Model/Gap.lean:32:26: warning: Variable name `hA` is not explicitly referenced.
+Potts/Model/Gap.lean:78:26: warning: Variable name `hA` is not explicitly referenced.
+Potts/Sampling/Gap.lean:152:50: warning: Variable name `hβ` is not explicitly referenced.
+Potts/Mixing/EdgeProjection.lean:42:27: warning: Variable name `hE` is not explicitly referenced.
+Potts/Sampling/Mixing.lean:35:24: warning: Variable name `hA` is not explicitly referenced.
+Potts/Mixing/ProductES.lean:102:60: warning: Variable name `hLne` is not explicitly referenced.
+Potts/Mixing/ProductES.lean:219:43: warning: This simp argument is unused:
+Potts/Counting/FinalEstimator.lean:386:0: warning: automatically included section variable(s) unused in theorem `Potts.Final.estLen_le`:
+Thermal/Leaf.lean:83:49: warning: This simp argument is unused:
+Bit/Global.lean:48:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Bit/Global.lean:59:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Bit/Params.lean:24:0: warning: automatically included section variable(s) unused in theorem `Bit.width_tau`:
+Endpoint/RouteCriterion.lean:64:2: warning: Try this: 
+Bit/DecomposeJob.lean:20:4: warning: Unused tactic linter: `change (↑(ball G univ v (Fintype.card V)) : Set V) = _` does nothing
+Bit/Encoding.lean:45:0: warning: automatically included section variable(s) unused in theorem `Bit.name_bound`:
+Bit/Plan.lean:21:0: warning: automatically included section variable(s) unused in theorem `Bit.Work.rank_out`:
+Thermal/Cold.lean:35:0: warning: automatically included section variable(s) unused in theorem `Thermal.zero_score`:
+Thermal/Cold.lean:64:46: warning: Variable name `hy` is not explicitly referenced.
+Thermal/Uniform.lean:45:0: warning: automatically included section variable(s) unused in theorem `Thermal.cold_slack`:
+Thermal/Uniform.lean:80:6: warning: Try this: 
+Thermal/Uniform.lean:91:6: warning: Try this: 

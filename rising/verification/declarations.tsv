@@ -1,0 +1,339 @@
+declaration	command	file	name_line	name_column	statement_line	axiom_report_line
+ColoringFiveQuarters.unifList	#print	ColoringFiveQuarters/Consequences.lean	1445	5	1	
+ColoringFiveQuarters.Ω	#print	ColoringFiveQuarters/Defs.lean	138	5	3	
+ColoringFiveQuarters.heatBathKernel	#print	ColoringFiveQuarters/Consequences.lean	1278	19	10	
+ColoringFiveQuarters.markovPow	#print	ColoringFiveQuarters/Consequences.lean	693	19	17	
+ColoringFiveQuarters.tvDist	#print	ColoringFiveQuarters/Consequences.lean	698	19	20	
+Endpoint.distance	#print	Endpoint/Statement.lean	22	5	22	
+Endpoint.guarantee	#print	Endpoint/Statement.lean	27	5	28	
+Endpoint.Statement	#print	Endpoint/Statement.lean	35	5	40	
+Endpoint.worstDistance	#print	Endpoint/MixingTime.lean	21	5	46	
+Endpoint.mixingTime	#print	Endpoint/MixingTime.lean	31	5	51	
+Endpoint.TheoremA	#print	Endpoint/MixingTime.lean	62	5	58	
+Potts.Jerrum.jerrumStep	#print	Potts/Jerrum/Hard.lean	78	5	75	
+Potts.Jerrum.siteJerrumKernel	#print	Potts/Jerrum/Hard.lean	82	5	81	
+Potts.Jerrum.jerrumKernel	#print	Potts/Jerrum/Hard.lean	86	5	85	
+Potts.Jerrum.jerrumWorstDistance	#print	Potts/Jerrum/HardMixing.lean	32	5	89	
+Potts.Jerrum.jerrumMixingTime	#print	Potts/Jerrum/HardMixing.lean	37	5	97	
+Optimal.phi	#print	Optimal/Base.lean	7	5	104	
+Optimal.ent	#print	Optimal/Base.lean	9	5	106	
+Optimal.site	#print	Optimal/Base.lean	14	5	108	
+Optimal.AT	#print	Optimal/Base.lean	18	5	114	
+Thermal.Allowed	#print	Thermal/Parameters.lean	8	5	121	
+Thermal.states	#print	Thermal/Explicit.lean	12	5	123	
+Thermal.weight	#print	Thermal/Explicit.lean	14	5	127	
+Thermal.gibbs	#print	Thermal/Explicit.lean	16	5	129	
+Thermal.resample	#print	Thermal/Explicit.lean	23	5	133	
+Thermal.heat	#print	Thermal/Explicit.lean	27	5	138	
+Thermal.distance	#print	Thermal/Explicit.lean	30	5	142	
+Thermal.EntropyBound	#print	Thermal/Explicit.lean	34	5	148	
+Thermal.Near	#print	Thermal/Uniform.lean	12	5	155	
+Thermal.MixingBound	#print	Thermal/Uniform.lean	15	5	159	
+Rising.Low.kernel	#print	Rising.lean	8431	5	169	
+Rising.Low.near	#print	Rising.lean	10407	5	175	
+NoSpare.Ordinary.ordSuccess	#print	NoSpare/Ordinary.lean	287	19	179	
+SpareOne.kernel	#print	SpareOne/Kernel.lean	25	19	186	
+ColoringFiveQuarters.HasChainGap	#print	ColoringFiveQuarters/Consequences.lean	709	5	191	
+Potts.Final.finalAlgNames	#print	Potts/Counting/FinalRelabel.lean	155	5	196	
+Potts.tapeProb	#print	Potts/Sampling/EstimateTape.lean	34	5	204	
+Bit.Work.Certified	#print	Bit/Statements.lean	23	5	206	
+Rising.Fields.partition	#print	ExternalFields.lean	150	5	208	
+Rising.Serial.kernel	#print	Rising.lean	2796	5	213	
+Rising.Parallel.kernel	#print	Rising.lean	6864	5	219	
+PaperClaims.proper	#print	Claims.lean	24	5	224	
+PaperClaims.choices	#print	Claims.lean	28	5	228	
+PaperClaims.P	#print	Claims.lean	31	5	231	
+PaperClaims.M	#print	Claims.lean	35	5	238	
+PaperClaims.step	#print	Claims.lean	40	5	246	
+PaperClaims.succeeds	#print	Claims.lean	44	5	252	
+PaperClaims.mixesBy	#print	Claims.lean	48	5	260	
+PaperClaims.avg	#print	Claims.lean	105	5	264	
+PaperClaims.phi	#print	Claims.lean	108	5	266	
+PaperClaims.entropy	#print	Claims.lean	110	5	268	
+PaperClaims.resampleMean	#print	Claims.lean	113	5	270	
+PaperClaims.conditionalEntropy	#print	Claims.lean	116	5	274	
+TreeClaims.states	#print	Claims.lean	162	5	279	
+TreeClaims.changeSet	#print	Claims.lean	165	5	283	
+TreeClaims.exchange	#print	Claims.lean	168	5	285	
+TreeClaims.K	#print	Claims.lean	173	5	289	
+TreeClaims.step	#print	Claims.lean	180	5	298	
+TreeClaims.mean	#print	Claims.lean	184	5	303	
+TreeClaims.gap	#print	Claims.lean	187	5	307	
+PottsClaims.weight	#print	Claims.lean	250	5	313	
+PottsClaims.heat	#print	Claims.lean	255	5	319	
+PottsClaims.steps	#print	Claims.lean	262	5	330	
+PottsClaims.degreeExp	#print	Claims.lean	266	5	336	
+PottsClaims.timeBound	#print	Claims.lean	268	5	338	
+CountClaims.succeeds	#print	Claims.lean	329	5	342	
+CountClaims.budget	#print	Claims.lean	335	5	347	
+CountClaims.mono	#print	Claims.lean	341	5	349	
+CountClaims.partition	#print	Claims.lean	345	5	353	
+CountClaims.pottsProc	#print	Claims.lean	348	5	357	
+CountClaims.count	#print	Claims.lean	361	5	363	
+CountClaims.colorProc	#print	Claims.lean	387	5	367	
+Endpoint.External.island_gap	#check	Endpoint/External/Island.lean	198	9	372	1
+Endpoint.External.exists_block_move	#check	Endpoint/External/BlockScales.lean	40	9	383	2
+Endpoint.External.nested_blocks_scales	#check	Endpoint/External/BlockScales.lean	53	9	388	3
+Endpoint.polynomial_mixing	#check	Endpoint/Conclusion.lean	12	9	418	4
+Endpoint.theoremA	#check	Endpoint/Conclusion.lean	17	9	419	5
+Potts.Jerrum.jerrum_polynomial_mixing	#check	Potts/Jerrum/HardMixing.lean	54	9	420	6
+Optimal.polynomial_mixing	#check	Announcement.lean	56	9	451	7
+Optimal.polynomial_mixing_time	#check	Announcement.lean	107	9	463	8
+Optimal.optimal_mixing_time	#check	Optimal.lean	65	9	476	9
+Optimal.uniform_tensorization	#check	Optimal.lean	19	9	490	10
+NoSpare.Ordinary.ordinary_target	#check	NoSpare/Ordinary.lean	305	9	495	11
+NoSpare.Tape.fair_bits	#check	NoSpare/Tape.lean	126	9	508	12
+NoSpare.Cost.graph_tickets_le	#check	NoSpare/Cost.lean	177	9	521	13
+SpareOne.sampler_gap	#check	SpareOne/Mixing.lean	89	9	526	14
+SpareOne.sampler_mixing	#check	SpareOne/Mixing.lean	95	9	531	15
+SpareOne.delta_plus_one_fpras	#check	SpareOne.lean	75	9	539	16
+Potts.Final.list_potts_fpras_names	#check	Potts/Counting/FinalRelabel.lean	197	9	557	17
+Potts.list_potts_mixing	#check	Potts/Mixing/HeatBath.lean	89	9	569	18
+Thermal.theoremG	#check	Thermal/Uniform.lean	53	9	578	19
+Thermal.Exceptions.corollary_1_1	#check	Thermal/Exceptions.lean	15	9	585	20
+Rising.relative_entropy	#check	Rising.lean	2650	9	594	21
+Rising.serial_chains	#check	Rising.lean	4236	9	604	22
+Rising.Serial.tree_mixing	#check	Rising.lean	4408	9	632	23
+Rising.Nearby.mixing	#check	Rising.lean	4905	9	641	24
+Rising.Parallel.colorwise	#check	Rising.lean	6632	9	654	25
+Rising.Parallel.colorwise_full	#check	Rising.lean	6656	9	664	26
+Rising.Parallel.mixing	#check	Rising.lean	6900	9	671	27
+Rising.Parallel.wsk_logarithmic	#check	Rising.lean	6960	9	679	28
+Rising.Low.upper	#check	Rising.lean	8874	9	687	29
+Rising.Low.uniform	#check	Rising.lean	8913	9	690	30
+Rising.Low.slack	#check	Rising.lean	8882	9	696	31
+Rising.Low.lower	#check	Rising.lean	10369	9	702	32
+Rising.Low.theoremJ	#check	Rising.lean	10433	9	706	33
+Rising.Matching.lower	#check	Rising.lean	11254	9	731	34
+Rising.Matching.wsk_lower	#check	Rising.lean	11265	9	738	35
+Rising.Matching.clock	#check	Rising.lean	11271	9	743	36
+Rising.Parallel.one_round	#check	Rising.lean	11337	9	751	37
+Rising.Soft.unequal_temperatures	#check	Rising.lean	20833	9	755	38
+Rising.Soft.default_pair	#check	Rising.lean	20841	9	761	39
+Rising.Soft.proposal_mixing	#check	Rising.lean	20663	9	767	40
+Rising.Soft.proposal_law	#check	Rising.lean	21003	9	771	41
+Rising.Soft.two_slack_proposals	#check	Rising.lean	20847	9	774	42
+Rising.Soft.support_ne	#check	Rising.lean	20190	7	777	43
+Rising.Soft.entropy_with_exchanges	#check	Rising.lean	21378	9	780	44
+Rising.Soft.pinned_one_site	#check	Rising.lean	21395	9	792	45
+Rising.Soft.pair_reversible	#check	Rising.lean	21551	9	800	46
+Rising.Soft.proposal_reversible	#check	Rising.lean	21555	9	803	47
+Rising.Soft.expected_edge	#check	Rising.lean	21671	7	806	48
+Rising.Sharp.sharp_variance	#check	Rising.lean	22606	9	815	49
+Rising.Sharp.cost_of_size_limit	#check	Rising.lean	23454	9	819	50
+Rising.Sharp.serial_lower	#check	Rising.lean	23323	9	827	51
+Rising.Sharp.capped_lower	#check	Rising.lean	23431	9	834	52
+Rising.Sharp.Cap.limited	#check	Rising.lean	22943	7	838	53
+Rising.Sharp.Linked.factors	#check	Rising.lean	23184	7	841	54
+Rising.Sharp.sharp_mixing	#check	Rising.lean	23693	9	847	55
+Rising.Comparison.colorings	#check	Comparisons.lean	257	9	856	56
+Rising.Comparison.list_heat_bath	#check	Comparisons.lean	169	9	870	57
+Rising.Comparison.potts	#check	Comparisons.lean	231	9	886	58
+Rising.Comparison.weighted_parameters	#check	Comparisons.lean	288	9	898	59
+Rising.Fields.partition_eq	#check	ExternalFields.lean	171	9	907	60
+Rising.Fields.linear_size	#check	ExternalFields.lean	277	9	911	61
+Rising.Fields.exceptional_product	#check	ExternalFields.lean	254	9	915	62
+Rising.Fields.polynomial_exceptions	#check	ExternalFields.lean	336	9	920	63
+Rising.Fields.field_fpras	#check	ExternalFields.lean	364	9	934	64
+Rising.Fields.Warm.field_variance	#check	WeightedPins.lean	223	9	948	65
+Rising.Fields.Warm.field_mixing	#check	FieldMixing.lean	86	9	956	66
+Rising.Fields.Warm.fieldD_bound	#check	FieldMixing.lean	135	9	967	67
+Rising.Shift.Hereditary.perturb	#check	OverlapTilt.lean	58	9	971	68
+Rising.Shift.perturb_visible	#check	OverlapTilt.lean	105	9	977	69
+Rising.Groups.extension_count	#check	GroupLift.lean	20	9	985	70
+Rising.Groups.extension_cancel	#check	GroupLift.lean	48	9	988	71
+Rising.Groups.activity_sum	#check	GroupLift.lean	86	9	991	72
+Rising.Groups.visible_weight	#check	GroupLift.lean	118	9	994	73
+Rising.Groups.endpoint_obstruction	#check	GroupLift.lean	160	9	1000	74
+Rising.Groups.pinned_obstruction	#check	GroupObstruction.lean	49	9	1002	75
+Rising.MatrixHeat.affine_log	#check	MatrixHeating.lean	33	9	1005	76
+Rising.MatrixHeat.diameter_warm	#check	MatrixContraction.lean	72	9	1007	77
+Rising.MatrixHeat.cross_ratio_contract	#check	MatrixContraction.lean	104	9	1011	78
+Rising.MatrixHeat.report_fiber	#check	ReportLoss.lean	9	9	1020	79
+Rising.MatrixHeat.hazard_difference	#check	MatrixLoss.lean	22	9	1024	80
+Rising.MatrixHeat.hazard_scale	#check	MatrixLoss.lean	40	9	1027	81
+Rising.MatrixHeat.report_loss	#check	MatrixLoss.lean	59	9	1029	82
+Rising.MatrixHeat.Heights.forest	#check	MatrixTerminal.lean	22	9	1035	83
+Rising.MatrixHeat.Heights.report_cost	#check	MatrixWalk.lean	77	9	1039	84
+Rising.MatrixHeat.Heights.walk_envelope	#check	MatrixWalk.lean	159	9	1046	85
+Rising.MatrixHeat.Heights.report_envelope	#check	MatrixTerminal.lean	97	9	1051	86
+Rising.Factors.Data.Valid.forest	#check	FactorForest.lean	103	9	1060	87
+Rising.Factors.Data.Valid.future	#check	FactorSums.lean	56	9	1063	88
+Rising.Factors.Data.Valid.plan	#check	FactorCosts.lean	91	9	1066	89
+Rising.Factors.Data.Valid.lambda_bounds	#check	FactorCosts.lean	33	9	1068	90
+Rising.Factors.Data.Valid.charge_bound	#check	FactorCosts.lean	70	9	1071	91
+Rising.Factors.Data.Valid.one_step	#check	FactorWalk.lean	79	9	1074	92
+Rising.Factors.Data.Valid.walk_envelope	#check	FactorWalk.lean	123	9	1078	93
+Rising.Factors.Data.Valid.start_envelope	#check	FactorWalk.lean	135	9	1081	94
+Rising.Resolvent.heights	#check	WeakResolvent.lean	85	9	1084	95
+Rising.Factors.Data.Geometry.walk_bound	#check	FactorRadius.lean	79	9	1088	96
+Rising.Amplifier.tree_amplifies	#check	FieldAmplifier.lean	91	9	1099	97
+Rising.Amplifier.subdivision	#check	FieldPath.lean	136	9	1104	98
+Rising.Amplifier.transfer_pos	#check	FieldPath.lean	46	9	1106	99
+Rising.Amplifier.transfer_symm	#check	FieldPath.lean	77	9	1108	100
+Rising.Amplifier.transfer_limit	#check	FieldPath.lean	90	9	1111	101
+Rising.Amplifier.attainable	#check	FieldPath.lean	120	9	1114	102
+Rising.Amplifier.suppression	#check	FieldSuppression.lean	115	9	1121	103
+Rising.Amplifier.two_fields	#check	FieldReduction.lean	57	9	1128	104
+Rising.Rows.power_bound	#check	RowPowers.lean	45	9	1143	105
+Rising.Rows.Law.projection	#check	RowProjection.lean	118	9	1147	106
+Rising.Flow.derivative	#check	ReportFlow.lean	46	9	1152	107
+Rising.Flow.polynomial_bound	#check	ReportGap.lean	14	9	1159	108
+Rising.Flow.Channel.stochastic	#check	ReportKernel.lean	45	9	1163	109
+Rising.Flow.reversible	#check	ReportKernel.lean	53	9	1165	110
+Rising.Flow.Channel.psd	#check	ReportKernel.lean	75	9	1167	111
+Rising.Flow.Channel.energy_eq	#check	ReportKernel.lean	80	9	1169	112
+Rising.Flow.Channel.comparison	#check	ReportComparison.lean	35	9	1173	113
+Rising.Rows.Law.variation	#check	BoundaryTilt.lean	29	9	1195	114
+Rising.Rows.Law.change_osc	#check	BoundaryTilt.lean	75	9	1198	115
+Rising.Intervals.telescope	#check	JointIntervals.lean	18	9	1201	116
+Rising.Intervals.joint	#check	JointIntervals.lean	43	9	1204	117
+Rising.Intervals.log_deriv	#check	LinearFraction.lean	32	9	1211	118
+Rising.Intervals.contraction	#check	LinearFraction.lean	91	9	1214	119
+Rising.Balanced.Edge.contract	#check	BalancedPath.lean	46	9	1219	120
+Rising.Balanced.Path.bound	#check	BalancedPath.lean	80	9	1222	121
+Rising.Polymer.delete_set	#check	BalancedRatio.lean	20	9	1224	122
+Rising.Polymer.Gas.Rules.ratios	#check	BalancedRatio.lean	119	9	1226	123
+Rising.Polymer.Gas.Bounds.zero_free	#check	BalancedBounds.lean	135	9	1228	124
+Rising.PositiveProbe.marked_moment	#check	BalancedMoments.lean	22	9	1231	125
+Rising.PositiveProbe.moments	#check	BalancedMoments.lean	42	9	1233	126
+Rising.PositiveProbe.short_count	#check	BalancedCompare.lean	17	9	1235	127
+Rising.PositiveProbe.positive_edge	#check	BalancedCompare.lean	20	9	1236	128
+Rising.PositiveProbe.positive_series	#check	BalancedCompare.lean	35	9	1238	129
+Rising.PositiveProbe.dominated	#check	BalancedCompare.lean	87	9	1239	130
+Rising.PositiveProbe.marked	#check	BalancedCompare.lean	99	9	1242	131
+Rising.FormalLoop.normalized	#check	FormalLoop.lean	20	9	1247	132
+Rising.FormalLoop.centered	#check	FormalLoop.lean	30	9	1250	133
+Rising.FormalLoop.first_order	#check	FormalLoop.lean	49	9	1257	134
+Rising.FormalLoop.cancellation	#check	FormalLoop.lean	58	9	1260	135
+Rising.Classes.by_class	#check	ClassKernel.lean	24	9	1265	136
+Rising.Classes.Channel.contract	#check	ClassKernel.lean	142	9	1267	137
+Rising.Classes.Channel.path_contract	#check	ClassTrace.lean	22	9	1269	138
+Rising.Classes.Channel.cycle	#check	ClassTrace.lean	63	9	1272	139
+Rising.Polymer.Gas.grouped_sum	#check	ClassBounds.lean	95	9	1275	140
+Rising.Binary.parity	#check	BinaryEncoding.lean	18	9	1280	141
+Rising.Binary.mate	#check	BinaryEncoding.lean	23	9	1281	142
+Rising.Binary.sync	#check	BinaryEncoding.lean	28	9	1283	143
+Rising.Binary.choices	#check	BinaryEncoding.lean	33	9	1284	144
+Rising.Binary.clauses	#check	BinaryEncoding.lean	62	9	1285	145
+Rising.SingleColor.independent	#check	IndependentScore.lean	20	9	1288	146
+Rising.SingleColor.penalized	#check	IndependentScore.lean	50	9	1290	147
+Rising.Three.cycle_balance	#check	ThreeState.lean	20	9	1294	148
+Rising.Three.roots	#check	ThreeState.lean	28	9	1296	149
+Rising.Three.power_trace	#check	ThreeState.lean	73	9	1299	150
+Rising.Three.cycles	#check	ThreeState.lean	93	9	1301	151
+Rising.TreeClasses.Family.product	#check	TreeClasses.lean	44	9	1304	152
+Rising.TreeClasses.Family.indicator	#check	TreeClasses.lean	89	9	1306	153
+Rising.TreeClasses.Family.stable	#check	TreeClasses.lean	112	9	1308	154
+Rising.Penalty.Edge.bounds	#check	SoftPenalty.lean	61	9	1313	155
+Rising.Penalty.Edge.closed	#check	SoftPenalty.lean	68	9	1315	156
+Rising.Penalty.Edge.contract	#check	SoftPenalty.lean	103	9	1316	157
+Rising.Penalty.Edge.row_change	#check	SoftPenalty.lean	110	9	1318	158
+Rising.Penalty.Edge.path_contract	#check	PenaltyTrace.lean	23	9	1320	159
+Rising.Penalty.Edge.cycle	#check	PenaltyTrace.lean	58	9	1323	160
+Rising.Prefix.extension	#check	PenaltyPrune.lean	21	9	1326	161
+Rising.Prefix.count	#check	PenaltyPrune.lean	31	9	1329	162
+Rising.Prefix.discarded	#check	PenaltyPrune.lean	37	9	1331	163
+Rising.RankCut.bessel	#check	RankCut.lean	41	9	1334	164
+Rising.RankCut.energy	#check	RankCut.lean	59	9	1338	165
+Rising.RankCut.dimension	#check	RankCut.lean	82	9	1343	166
+Rising.RankCut.projection	#check	RankCut.lean	94	9	1349	167
+Rising.RankSeries.absolute	#check	RankSeries.lean	50	9	1357	168
+Rising.RankSeries.close	#check	RankSeries.lean	55	9	1360	169
+Rising.RankSeries.endpoint	#check	RankSeries.lean	74	9	1363	170
+Rising.RankPrice.cuts	#check	RankProduct.lean	27	9	1365	171
+Rising.RankPrice.term	#check	RankProduct.lean	32	9	1368	172
+Rising.RankPrice.dilute	#check	RankProduct.lean	47	9	1370	173
+Rising.RankPrice.after_sum	#check	RankProduct.lean	53	9	1371	174
+Rising.Polymer.Gas.rank_sum	#check	RankDeletion.lean	21	9	1375	175
+Rising.Polymer.Gas.RankEstimates.zero_free	#check	RankDeletion.lean	81	9	1380	176
+Rising.Marked.dominated	#check	RankMarked.lean	34	9	1383	177
+Rising.Marked.marked	#check	RankMarked.lean	46	9	1386	178
+Rising.RankPrice.final_constant	#check	RankProduct.lean	69	9	1391	179
+Rising.Slopes.leaf_difference	#check	SplitLevel.lean	15	9	1392	180
+Rising.Slopes.leaf_distinguishes	#check	SplitLevel.lean	21	9	1393	181
+Rising.Slopes.avoid	#check	SplitLevel.lean	28	9	1395	182
+Rising.Slopes.amplify	#check	SplitLevel.lean	45	9	1397	183
+Rising.WeightedClass.Edge.lower	#check	WeightedClass.lean	47	9	1401	184
+Rising.WeightedClass.Edge.upper	#check	WeightedClass.lean	41	9	1403	185
+Rising.WeightedClass.Edge.stochastic	#check	WeightedClass.lean	67	9	1405	186
+Rising.WeightedClass.Edge.common	#check	WeightedClass.lean	104	9	1407	187
+Rising.WeightedClass.Edge.contract	#check	WeightedClass.lean	119	9	1410	188
+Rising.WeightedClass.Edge.pair	#check	WeightedClass.lean	132	9	1413	189
+Rising.WeightedClass.Edge.along	#check	WeightedClass.lean	157	9	1415	190
+Rising.WeightedClass.Edge.trace	#check	WeightedClass.lean	175	9	1418	191
+Rising.BinaryGram.from_minor	#check	BinaryGram.lean	30	9	1421	192
+Rising.BinaryGram.spread_injective	#check	BinaryGram.lean	36	9	1423	193
+Rising.BinaryGram.overlap	#check	BinaryGram.lean	76	9	1426	194
+Rising.BinaryGram.gram_det	#check	BinaryGram.lean	102	9	1429	195
+Rising.BinaryGram.effective	#check	BinaryGram.lean	123	9	1432	196
+Rising.BinaryGram.parallel	#check	BinaryGram.lean	133	9	1437	197
+Rising.BinaryGram.pressure	#check	BinaryGram.lean	138	9	1441	198
+Rising.BinaryGram.wrapped_leaf	#check	BinaryGram.lean	147	9	1442	199
+Rising.WalkTrace.Chain.walks	#check	WalkTrace.lean	46	9	1446	200
+Rising.WalkTrace.Chain.closed	#check	WalkTrace.lean	63	9	1448	201
+Rising.WalkTrace.Chain.concat	#check	WalkTrace.lean	87	9	1450	202
+Rising.WalkTrace.Chain.minorization	#check	WalkTrace.lean	156	9	1452	203
+Rising.WalkTrace.Chain.damp	#check	WalkTrace.lean	108	9	1454	204
+Rising.WalkTrace.Chain.decay	#check	WalkTrace.lean	126	9	1457	205
+Rising.WalkTrace.Chain.trace_floor	#check	WalkTrace.lean	143	9	1460	206
+Rising.Tuning.grid	#check	RatioTuning.lean	14	9	1462	207
+Rising.Tuning.shift	#check	RatioTuning.lean	32	9	1464	208
+Rising.Tuning.tune	#check	RatioTuning.lean	57	9	1466	209
+Rising.Tuning.dense	#check	RatioTuning.lean	68	9	1468	210
+Rising.Bundle.orthogonal	#check	BundleTransfer.lean	25	9	1471	211
+Rising.Bundle.Table.product	#check	BundleTransfer.lean	69	9	1473	212
+Rising.Bundle.Table.interaction	#check	BundleTransfer.lean	97	9	1478	213
+Rising.Bundle.Table.residual	#check	BundleTransfer.lean	110	9	1480	214
+Rising.Bundle.Table.determinant	#check	BundleTransfer.lean	118	9	1481	215
+Rising.Bundle.Table.negative	#check	BundleTransfer.lean	126	9	1482	216
+Rising.Bundle.split_eigenvalues	#check	BundleTransfer.lean	139	9	1484	217
+Rising.Bundle.residual_smaller	#check	BundleTransfer.lean	152	9	1486	218
+Rising.Bundle.threshold	#check	BundleTransfer.lean	161	9	1488	219
+Rising.Bundle.rounding	#check	BundleRates.lean	17	9	1490	220
+Rising.Bundle.count_bound	#check	BundleRates.lean	24	9	1492	221
+Rising.Bundle.interaction_limit	#check	BundleRates.lean	32	9	1494	222
+Rising.Bundle.negligible	#check	BundleRates.lean	40	9	1497	223
+Rising.Bundle.radius	#check	BundleRates.lean	57	9	1500	224
+Rising.Bundle.odd_choice	#check	BundleRates.lean	68	9	1502	225
+Rising.Discount.keep	#check	Discounted.lean	14	9	1505	226
+Rising.Discount.Report.top	#check	Discounted.lean	73	9	1508	227
+Rising.Discount.Report.coarse	#check	Discounted.lean	76	9	1509	228
+Rising.Discount.Report.sharp	#check	Discounted.lean	83	9	1510	229
+Rising.Discount.Report.balance	#check	Discounted.lean	89	9	1511	230
+Rising.Discount.Report.stop	#check	Discounted.lean	106	9	1512	231
+Rising.Discount.Report.other	#check	Discounted.lean	122	9	1514	232
+Rising.Discount.siblings	#check	Discounted.lean	130	9	1515	233
+Rising.Discount.continue_bound	#check	Discounted.lean	137	9	1517	234
+Rising.Discount.local_cost	#check	CoreEntropy.lean	20	9	1520	235
+Rising.Discount.cost_nn	#check	CoreEntropy.lean	31	9	1521	236
+Rising.Discount.budget	#check	CoreEntropy.lean	35	9	1522	237
+Rising.Discount.log_product	#check	CoreEntropy.lean	62	9	1526	238
+Rising.Discount.path_budget	#check	CoreEntropy.lean	70	9	1528	239
+Rising.Discount.uniform	#check	CoreEntropy.lean	79	9	1530	240
+Rising.Discount.return_to_strengths	#check	CoreEntropy.lean	91	9	1531	241
+Rising.Window.equality_chain	#check	Window.lean	21	9	1535	242
+Rising.Window.flip	#check	Window.lean	31	9	1537	243
+Rising.Window.even_chain	#check	Window.lean	35	9	1539	244
+Rising.Window.radius	#check	Window.lean	42	9	1540	245
+Rising.Window.excess	#check	Window.lean	51	9	1542	246
+Rising.Window.delete_edges	#check	Window.lean	56	9	1543	247
+Rising.Window.log_error	#check	Window.lean	72	9	1546	248
+Rising.LogWindow.core	#check	LogWindow.lean	15	9	1548	249
+Rising.LogWindow.total	#check	LogWindow.lean	26	9	1550	250
+Rising.LogWindow.heat_bound	#check	LogWindow.lean	38	9	1552	251
+Rising.LogWindow.price	#check	LogWindow.lean	59	9	1554	252
+Rising.LogWindow.product	#check	LogWindow.lean	76	9	1556	253
+Rising.LogWindow.return_law	#check	LogWindow.lean	89	9	1559	254
+Rising.LogWindow.retries	#check	LogWindow.lean	96	9	1561	255
+Rising.LogWindow.packed	#check	LogWindow.lean	101	9	1562	256
+Rising.BinaryGram.potts_ge	#check	PositiveSpread.lean	20	9	1564	257
+Rising.BinaryGram.potts_injective	#check	PositiveSpread.lean	26	9	1566	258
+Rising.BinaryGram.potts_gram	#check	PositiveSpread.lean	56	9	1569	259
+PaperClaims.A	#check	Claims.lean	79	9	1576	260
+PaperClaims.B	#check	Claims.lean	92	9	1589	261
+CountClaims.C	#check	Claims.lean	394	9	1603	262
+TreeClaims.D	#check	Claims.lean	200	9	1607	263
+PaperClaims.E	#check	Claims.lean	129	9	1626	264
+CountClaims.F_count	#check	Claims.lean	351	9	1637	265
+PottsClaims.F_mix	#check	Claims.lean	279	9	1643	266

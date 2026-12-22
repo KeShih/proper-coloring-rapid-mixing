@@ -1,0 +1,4228 @@
+{
+  "AllResults": [
+    "Announcement",
+    "BalancedCompare",
+    "BalancedPath",
+    "BinaryEncoding",
+    "BinaryGram",
+    "BoundaryTilt",
+    "BundleRates",
+    "BundleTransfer",
+    "Claims",
+    "ClassBounds",
+    "ClassTrace",
+    "Comparisons",
+    "CoreEntropy",
+    "Discounted",
+    "Endpoint.External.BlockScales",
+    "FactorRadius",
+    "FactorWalk",
+    "FieldMixing",
+    "FieldReduction",
+    "FormalLoop",
+    "GroupLift",
+    "GroupObstruction",
+    "IndependentScore",
+    "LinearFraction",
+    "LogWindow",
+    "MatrixContraction",
+    "MatrixLoss",
+    "MatrixTerminal",
+    "NoSpare.Cost",
+    "OverlapTilt",
+    "PenaltyPrune",
+    "PenaltyTrace",
+    "PositiveSpread",
+    "Potts.Counting.FinalRelabel",
+    "Potts.Mixing.HeatBath",
+    "RankCut",
+    "RankMarked",
+    "RankSeries",
+    "RatioTuning",
+    "ReportComparison",
+    "RowProjection",
+    "SpareOne",
+    "SpareOne.Mixing",
+    "SplitLevel",
+    "Thermal.Exceptions",
+    "Thermal.Uniform",
+    "ThreeState",
+    "TreeClasses",
+    "WalkTrace",
+    "WeightedClass",
+    "Window"
+  ],
+  "Announcement": [
+    "Optimal"
+  ],
+  "BalancedBounds": [
+    "BalancedRatio"
+  ],
+  "BalancedCompare": [
+    "BalancedMoments"
+  ],
+  "BalancedMoments": [
+    "BalancedBounds"
+  ],
+  "BalancedPath": [],
+  "BalancedRatio": [],
+  "BinaryEncoding": [],
+  "BinaryGram": [],
+  "Bit.Arithmetic": [
+    "Bit.Work"
+  ],
+  "Bit.AssembleJob": [
+    "Bit.CompJob",
+    "Bit.Plan"
+  ],
+  "Bit.Assembly": [
+    "Bit.Estimator",
+    "Potts.Counting.FinalRelabel"
+  ],
+  "Bit.BatchJob": [
+    "Bit.MiddleJob",
+    "Bit.Trials"
+  ],
+  "Bit.BatchTable": [
+    "Bit.BatchJob"
+  ],
+  "Bit.Block": [
+    "Bit.NoCut"
+  ],
+  "Bit.Bounds": [
+    "Bit.Estimator",
+    "Potts.Counting.FinalBound"
+  ],
+  "Bit.BranchWidth": [
+    "Bit.Encoding",
+    "Thermal.Exceptions"
+  ],
+  "Bit.Choices": [
+    "Bit.GreedyJob"
+  ],
+  "Bit.Coloring": [
+    "Bit.Counting",
+    "NoSpare.Ordinary"
+  ],
+  "Bit.CompJob": [
+    "Bit.PartJob",
+    "Bit.SolveJob"
+  ],
+  "Bit.Component": [
+    "Bit.Reach",
+    "Endpoint.Cubes"
+  ],
+  "Bit.CopyMass": [
+    "Bit.Meter"
+  ],
+  "Bit.Corollary": [
+    "Bit.ExtraGrowth",
+    "Bit.Statements"
+  ],
+  "Bit.Counting": [
+    "Bit.Global",
+    "Thermal.SumTape"
+  ],
+  "Bit.Cuts": [
+    "Bit.Reach"
+  ],
+  "Bit.Decide": [
+    "Bit.Cuts",
+    "Bit.Paint"
+  ],
+  "Bit.DecomposeJob": [
+    "Bit.Partition",
+    "Bit.Scan"
+  ],
+  "Bit.DrawJob": [
+    "Bit.BatchTable",
+    "Bit.HitJob",
+    "Bit.Params"
+  ],
+  "Bit.Dyadic": [
+    "Bit.Flip"
+  ],
+  "Bit.Encoding": [
+    "Bit.Counting",
+    "Bit.Partition"
+  ],
+  "Bit.Estimator": [
+    "Bit.Schedule",
+    "Bit.Wire",
+    "Potts.Counting.FinalEstimator"
+  ],
+  "Bit.ExceptionalJob": [
+    "Bit.CopyMass",
+    "Bit.Family"
+  ],
+  "Bit.Exceptions": [
+    "Bit.BranchWidth",
+    "Bit.Monotone",
+    "Bit.RationalClaim"
+  ],
+  "Bit.ExtraGrowth": [
+    "Bit.ExceptionalJob"
+  ],
+  "Bit.Family": [
+    "Bit.Growth",
+    "Bit.Meter"
+  ],
+  "Bit.Flip": [
+    "Bit.Component",
+    "Potts.Sampling.Defs"
+  ],
+  "Bit.Global": [
+    "Bit.Assembly",
+    "Bit.Bounds"
+  ],
+  "Bit.GreedyJob": [
+    "Bit.Scan",
+    "Bit.Sort"
+  ],
+  "Bit.Growth": [
+    "Bit.AssembleJob",
+    "Bit.Exceptions",
+    "Bit.Polynomial"
+  ],
+  "Bit.HitJob": [
+    "Bit.Sample",
+    "Bit.StepJob"
+  ],
+  "Bit.Hole": [
+    "Potts.Rotor.Test"
+  ],
+  "Bit.Median": [
+    "Bit.Width",
+    "SpareOne.ConcentrationMedian"
+  ],
+  "Bit.Meter": [
+    "Bit.AssembleJob",
+    "Bit.Exceptions"
+  ],
+  "Bit.MiddleJob": [
+    "Bit.Arithmetic",
+    "Bit.Median"
+  ],
+  "Bit.Monotone": [
+    "Bit.ResultWidth"
+  ],
+  "Bit.NoCut": [
+    "Bit.Hole"
+  ],
+  "Bit.Paint": [
+    "Bit.Reach"
+  ],
+  "Bit.Params": [
+    "Bit.Global",
+    "Bit.Width"
+  ],
+  "Bit.PartJob": [
+    "Bit.DrawJob",
+    "Bit.ResultWidth",
+    "Bit.WeightJob"
+  ],
+  "Bit.Partition": [
+    "Bit.Decide",
+    "Bit.Params"
+  ],
+  "Bit.Piece": [
+    "Bit.Block"
+  ],
+  "Bit.Plan": [
+    "Bit.DecomposeJob",
+    "Bit.DrawJob",
+    "Bit.Encoding"
+  ],
+  "Bit.Polynomial": [],
+  "Bit.QFactors": [
+    "Bit.Partition"
+  ],
+  "Bit.Rational": [
+    "Bit.QFactors",
+    "Bit.Sample"
+  ],
+  "Bit.RationalClaim": [
+    "Bit.Coloring",
+    "Bit.Encoding",
+    "Bit.ResultWidth"
+  ],
+  "Bit.Reach": [
+    "Bit.Piece"
+  ],
+  "Bit.ResultWidth": [
+    "Bit.Rational"
+  ],
+  "Bit.Sample": [
+    "Bit.Bounds",
+    "Bit.Dyadic",
+    "Bit.Trials"
+  ],
+  "Bit.Scan": [
+    "Bit.Decide",
+    "Bit.Work"
+  ],
+  "Bit.Schedule": [
+    "Potts.Sampling.EstimateChain"
+  ],
+  "Bit.SolveJob": [
+    "Bit.Choices"
+  ],
+  "Bit.Sort": [
+    "Bit.Work"
+  ],
+  "Bit.Statements": [
+    "Bit.Family"
+  ],
+  "Bit.StepJob": [
+    "Bit.Arithmetic",
+    "Bit.SweepJob"
+  ],
+  "Bit.SweepJob": [
+    "Bit.Dyadic",
+    "Bit.Scan"
+  ],
+  "Bit.Trials": [
+    "Bit.Median",
+    "Bit.Wire"
+  ],
+  "Bit.WeightJob": [
+    "Bit.Arithmetic",
+    "Bit.QFactors"
+  ],
+  "Bit.Width": [],
+  "Bit.Wire": [
+    "Potts.Sampling.EstimateChain"
+  ],
+  "Bit.Work": [
+    "Bit.Width"
+  ],
+  "BoundaryTilt": [
+    "RowProjection"
+  ],
+  "BundleRates": [
+    "BundleTransfer"
+  ],
+  "BundleTransfer": [],
+  "Claims": [
+    "Announcement",
+    "NoSpare.Ordinary",
+    "Potts.Counting.FinalRelabel",
+    "Potts.Mixing.HeatBath",
+    "SpareOne.ConnReach",
+    "SpareOne.KernelProposal",
+    "SpareOne.Mixing"
+  ],
+  "ClassBounds": [
+    "BalancedBounds"
+  ],
+  "ClassKernel": [
+    "RowProjection"
+  ],
+  "ClassTrace": [
+    "ClassKernel"
+  ],
+  "ColoringFiveQuarters.Consequences": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "ColoringFiveQuarters.Defs": [],
+  "ColoringFiveQuarters.StarOperators": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "ColoringTriangleFree.PlusTwoSpectral": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "Comparisons": [
+    "Rising"
+  ],
+  "CoreEntropy": [],
+  "Discounted": [],
+  "Endpoint.ActualCanonical": [
+    "Endpoint.ActualGeomRegime",
+    "Endpoint.ActualOriented",
+    "Endpoint.ActualTreeSource",
+    "Endpoint.SweepDiscoveryBudget"
+  ],
+  "Endpoint.ActualComparison": [
+    "Endpoint.ActualCanonical",
+    "Endpoint.KeyVisits",
+    "Endpoint.OrientedPrices",
+    "Endpoint.RouteCriterion"
+  ],
+  "Endpoint.ActualExploreBase": [
+    "Endpoint.ActualExploreChoice",
+    "Endpoint.ActualExploreDefs"
+  ],
+  "Endpoint.ActualExploreChoice": [
+    "Endpoint.External.DiscoveryConstants"
+  ],
+  "Endpoint.ActualExploreDefs": [
+    "Endpoint.External.DiscoveryConstants",
+    "Endpoint.External.DiscoveryLeaves",
+    "Endpoint.External.DiscoveryShadow"
+  ],
+  "Endpoint.ActualExploreGood": [
+    "Endpoint.ActualExploreDefs",
+    "Endpoint.External.RouteExploreDefs"
+  ],
+  "Endpoint.ActualExploreSweep": [
+    "Endpoint.ActualExploreBase",
+    "Endpoint.ExploreTreeUnion",
+    "Endpoint.SweepDiscovery"
+  ],
+  "Endpoint.ActualGeom": [
+    "Endpoint.ActualScales",
+    "Endpoint.External.RouteIntegrateBridge"
+  ],
+  "Endpoint.ActualGeomRegime": [
+    "Endpoint.ActualGeom",
+    "Endpoint.External.RouteIntegrateBad",
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.ActualLikelihood": [
+    "Endpoint.ActualLikelihoodLift"
+  ],
+  "Endpoint.ActualLikelihoodAgree": [
+    "Endpoint.ReportLaw"
+  ],
+  "Endpoint.ActualLikelihoodBoundary": [
+    "Endpoint.ActualLikelihoodEdge"
+  ],
+  "Endpoint.ActualLikelihoodEdge": [
+    "Endpoint.ActualLikelihood",
+    "Endpoint.ActualLikelihoodProjection",
+    "Endpoint.TerminalDecodePair"
+  ],
+  "Endpoint.ActualLikelihoodFactor": [
+    "Endpoint.ActualLikelihoodAgree",
+    "Endpoint.ActualLikelihoodLog"
+  ],
+  "Endpoint.ActualLikelihoodLift": [
+    "Endpoint.ActualLikelihoodFactor",
+    "Endpoint.External.RouteJoint",
+    "Endpoint.TerminalReplace"
+  ],
+  "Endpoint.ActualLikelihoodLive": [
+    "Endpoint.ActualLikelihoodFactor"
+  ],
+  "Endpoint.ActualLikelihoodLog": [
+    "Endpoint.HistoryCovOrder",
+    "Endpoint.OrderCurvature",
+    "Endpoint.OrderForestTrees",
+    "Endpoint.RouteLikelihood"
+  ],
+  "Endpoint.ActualLikelihoodOpposite": [
+    "Endpoint.ActualLikelihoodBoundary"
+  ],
+  "Endpoint.ActualLikelihoodProjection": [
+    "Endpoint.ActualLikelihoodFactor",
+    "Endpoint.External.RouteDefs"
+  ],
+  "Endpoint.ActualLikelihoodRecorded": [
+    "Endpoint.ActualLikelihoodBoundary",
+    "Endpoint.ActualLikelihoodLive",
+    "Endpoint.ActualLikelihoodTest"
+  ],
+  "Endpoint.ActualLikelihoodRun": [
+    "Endpoint.ActualLikelihoodOpposite",
+    "Endpoint.ActualLikelihoodRecorded",
+    "Endpoint.ActualProhibitionRun",
+    "Endpoint.External.RouteProbabilitySupport"
+  ],
+  "Endpoint.ActualLikelihoodTest": [
+    "Endpoint.ActualLikelihoodProjection"
+  ],
+  "Endpoint.ActualOriented": [
+    "Endpoint.ActualRouteLocal",
+    "Endpoint.OrientedRoute"
+  ],
+  "Endpoint.ActualProhibition": [
+    "Endpoint.ActualLikelihood",
+    "Endpoint.FrameNat"
+  ],
+  "Endpoint.ActualProhibitionRun": [
+    "Endpoint.ActualProhibition",
+    "Endpoint.External.RouteProbabilityStates"
+  ],
+  "Endpoint.ActualRouteLocal": [
+    "Endpoint.ActualLikelihoodRun",
+    "Endpoint.RouteLocal"
+  ],
+  "Endpoint.ActualScales": [
+    "Endpoint.ActualExploreBase",
+    "Endpoint.FineApplicationData",
+    "Endpoint.SweepFinalCore"
+  ],
+  "Endpoint.ActualTree": [
+    "Endpoint.ActualLikelihoodBoundary"
+  ],
+  "Endpoint.ActualTreeSource": [
+    "Endpoint.ActualExploreGood",
+    "Endpoint.ActualTree",
+    "Endpoint.RevealGeometry"
+  ],
+  "Endpoint.Assembly": [
+    "Endpoint.Close",
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.BitProjection": [
+    "Endpoint.Walsh"
+  ],
+  "Endpoint.BlockApplication": [
+    "Endpoint.DoubleReduction",
+    "Endpoint.External.BlockTerminal"
+  ],
+  "Endpoint.Close": [
+    "Endpoint.LargePalette",
+    "Endpoint.Statement"
+  ],
+  "Endpoint.Conclusion": [
+    "Endpoint.ActualComparison",
+    "Endpoint.MixingTime"
+  ],
+  "Endpoint.Concrete": [
+    "Endpoint.Upgrade",
+    "Endpoint.Walsh"
+  ],
+  "Endpoint.ConcreteLocal": [
+    "Endpoint.FrameNat",
+    "Endpoint.HistoryCov",
+    "Endpoint.ScheduleParamsEmpty"
+  ],
+  "Endpoint.Contract": [
+    "Endpoint.MultiTree",
+    "Endpoint.Perturb"
+  ],
+  "Endpoint.Cubes": [
+    "Endpoint.Tree"
+  ],
+  "Endpoint.DegreeBoundary": [
+    "Endpoint.DoubleBefore",
+    "Endpoint.DoubleClassify",
+    "Endpoint.MultiAssembly",
+    "Endpoint.MultiChargesMix"
+  ],
+  "Endpoint.DegreeCosts": [
+    "Endpoint.DegreeBoundary",
+    "Endpoint.MultiCharges",
+    "Endpoint.MultiParallelSigns",
+    "Endpoint.MultiSignsSum"
+  ],
+  "Endpoint.DegreeDistinct": [
+    "Endpoint.DegreeCosts",
+    "Endpoint.DoubleGenerator",
+    "Endpoint.MultiSigns"
+  ],
+  "Endpoint.DegreeStep": [
+    "Endpoint.MultiCases",
+    "Endpoint.MultiLeaf",
+    "Endpoint.MultiTwoLeaf"
+  ],
+  "Endpoint.DeletionEnergy": [
+    "Endpoint.ExtensionCases",
+    "Endpoint.FiberEnergy",
+    "Endpoint.Isolate",
+    "Endpoint.TripleReduction"
+  ],
+  "Endpoint.Deplete": [
+    "Endpoint.Perturb",
+    "Endpoint.Sector"
+  ],
+  "Endpoint.Diagonal": [
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.Disjoint": [
+    "Endpoint.DisjointMix",
+    "Endpoint.PairBasis"
+  ],
+  "Endpoint.DisjointMix": [
+    "Endpoint.Tree"
+  ],
+  "Endpoint.Dobrushin": [
+    "ColoringTriangleFree.PlusTwoSpectral",
+    "Endpoint.Oscillation"
+  ],
+  "Endpoint.DoubleAction": [
+    "Endpoint.DoubleFactors"
+  ],
+  "Endpoint.DoubleActive": [
+    "Endpoint.DoubleTree"
+  ],
+  "Endpoint.DoubleAggregate": [
+    "Endpoint.DoubleAlgebra"
+  ],
+  "Endpoint.DoubleAlgebra": [
+    "Endpoint.DoubleSum"
+  ],
+  "Endpoint.DoubleBefore": [
+    "Endpoint.DoubleCases",
+    "Endpoint.MultiInduct"
+  ],
+  "Endpoint.DoubleCases": [
+    "Endpoint.DoubleSpare"
+  ],
+  "Endpoint.DoubleClassify": [
+    "Endpoint.DoubleLeafMix"
+  ],
+  "Endpoint.DoubleConnected": [
+    "Endpoint.DoubleDelete"
+  ],
+  "Endpoint.DoubleCount": [
+    "Endpoint.DoublePull",
+    "Endpoint.MultiLeafCount"
+  ],
+  "Endpoint.DoubleDelete": [
+    "Endpoint.Contract"
+  ],
+  "Endpoint.DoubleFactors": [
+    "Endpoint.DoubleClassify"
+  ],
+  "Endpoint.DoubleGenerator": [
+    "Endpoint.DoubleAggregate",
+    "Endpoint.DoubleOutside",
+    "Endpoint.DoubleState",
+    "Endpoint.MultiParallelSigns"
+  ],
+  "Endpoint.DoubleJoined": [
+    "Endpoint.DoubleProject"
+  ],
+  "Endpoint.DoubleLeaf": [
+    "Endpoint.DoublePassiveMix",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.DoubleLeafMix": [
+    "Endpoint.DoubleLeaf"
+  ],
+  "Endpoint.DoubleMap": [
+    "Endpoint.DoubleConnected"
+  ],
+  "Endpoint.DoubleOutside": [
+    "Endpoint.MultiChargesOutside"
+  ],
+  "Endpoint.DoublePassive": [
+    "Endpoint.DoubleJoined"
+  ],
+  "Endpoint.DoublePassiveMix": [
+    "Endpoint.DoublePassive"
+  ],
+  "Endpoint.DoubleProject": [
+    "Endpoint.DoubleBefore",
+    "Endpoint.MultiProject"
+  ],
+  "Endpoint.DoublePull": [
+    "Endpoint.DoubleAction"
+  ],
+  "Endpoint.DoubleReduction": [
+    "Endpoint.IslandApplication",
+    "Endpoint.SectorInduct",
+    "Endpoint.TwoLeaf"
+  ],
+  "Endpoint.DoubleSpare": [
+    "Endpoint.DoubleActive"
+  ],
+  "Endpoint.DoubleState": [
+    "Endpoint.DoubleAction"
+  ],
+  "Endpoint.DoubleSum": [
+    "Endpoint.DoubleCount"
+  ],
+  "Endpoint.DoubleTransport": [
+    "Endpoint.DoubleReduction",
+    "Endpoint.DoubleTransportCore",
+    "Endpoint.InductionReduction"
+  ],
+  "Endpoint.DoubleTransportCore": [
+    "Endpoint.FiberEnergy"
+  ],
+  "Endpoint.DoubleTree": [
+    "Endpoint.DoubleMap"
+  ],
+  "Endpoint.DrawEstimate": [
+    "Endpoint.DrawEstimateSlots"
+  ],
+  "Endpoint.DrawEstimateBase": [
+    "Endpoint.JointReportParent"
+  ],
+  "Endpoint.DrawEstimateBounds": [
+    "Endpoint.DrawEstimateScalar"
+  ],
+  "Endpoint.DrawEstimateMean": [
+    "Endpoint.DrawEstimateBase",
+    "Endpoint.DrawEstimateProduct",
+    "Endpoint.DrawEstimateRaw"
+  ],
+  "Endpoint.DrawEstimateProduct": [
+    "Endpoint.ScoreParent"
+  ],
+  "Endpoint.DrawEstimateRaw": [
+    "Endpoint.DrawEstimateRawNonpair",
+    "Endpoint.DrawEstimateRawPair",
+    "Endpoint.HistoryCovMaskLocalSupport"
+  ],
+  "Endpoint.DrawEstimateRawNonpair": [
+    "Endpoint.ScoreSlots"
+  ],
+  "Endpoint.DrawEstimateRawPair": [
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.DrawEstimateScalar": [
+    "Endpoint.DrawEstimateMean"
+  ],
+  "Endpoint.DrawEstimateSlots": [
+    "Endpoint.DrawEstimateBounds",
+    "Endpoint.HistoryCov",
+    "Endpoint.ThinningExpect",
+    "Endpoint.ThinningMoment"
+  ],
+  "Endpoint.EnergyReduction": [
+    "Endpoint.DeletionEnergy",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.Erasure": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ErrScore": [
+    "Endpoint.ErrScoreCutoffCost",
+    "Endpoint.ErrScoreJoint",
+    "Endpoint.ErrScoreLiftSupport"
+  ],
+  "Endpoint.ErrScoreAverage": [
+    "Endpoint.ScoreExceptional"
+  ],
+  "Endpoint.ErrScoreCenter": [
+    "Endpoint.ErrScoreTransfer"
+  ],
+  "Endpoint.ErrScoreClip": [
+    "Endpoint.ErrScoreClipFlip",
+    "Endpoint.ErrScoreCutoffThreshold",
+    "Endpoint.ErrScoreScalar"
+  ],
+  "Endpoint.ErrScoreClipBoundary": [
+    "Endpoint.ErrScoreClip"
+  ],
+  "Endpoint.ErrScoreClipFlip": [
+    "Endpoint.ErrScoreCutoffMakeSlots",
+    "Endpoint.ErrScoreLiftSupport",
+    "Endpoint.ErrScoreScalarForestDefs"
+  ],
+  "Endpoint.ErrScoreCutoff": [
+    "Endpoint.HistoryCovBounds",
+    "Endpoint.ScoreExceptional"
+  ],
+  "Endpoint.ErrScoreCutoffCost": [
+    "Endpoint.ErrScoreCutoffMoments",
+    "Endpoint.ErrScoreCutoffTree"
+  ],
+  "Endpoint.ErrScoreCutoffFits": [
+    "Endpoint.ErrScoreCutoffCost",
+    "Endpoint.ErrScoreLiftSupport"
+  ],
+  "Endpoint.ErrScoreCutoffMake": [
+    "Endpoint.ErrScoreCutoffMakeSlots"
+  ],
+  "Endpoint.ErrScoreCutoffMakeCounts": [
+    "Endpoint.Reports"
+  ],
+  "Endpoint.ErrScoreCutoffMakeRamp": [
+    "Endpoint.HistoryCovMaskLocalSupport"
+  ],
+  "Endpoint.ErrScoreCutoffMakeSlots": [
+    "Endpoint.ErrScoreCutoffMakeCounts",
+    "Endpoint.ErrScoreCutoffMakeRamp"
+  ],
+  "Endpoint.ErrScoreCutoffMoments": [
+    "Endpoint.ErrScoreCutoff"
+  ],
+  "Endpoint.ErrScoreCutoffSlots": [
+    "Endpoint.ErrScoreCutoff",
+    "Endpoint.ErrScoreLiftSupport"
+  ],
+  "Endpoint.ErrScoreCutoffThreshold": [
+    "Endpoint.ErrScoreCutoffMake",
+    "Endpoint.ErrScoreCutoffSlots",
+    "Endpoint.ErrScoreCutoffVariation"
+  ],
+  "Endpoint.ErrScoreCutoffTree": [
+    "Endpoint.ErrScoreCutoffTreeCount",
+    "Endpoint.ErrScoreCutoffTreeSum"
+  ],
+  "Endpoint.ErrScoreCutoffTreeCount": [
+    "Endpoint.HistoryCovTree"
+  ],
+  "Endpoint.ErrScoreCutoffTreeSum": [
+    "Endpoint.HistoryCovTree"
+  ],
+  "Endpoint.ErrScoreCutoffVariation": [
+    "Endpoint.ErrScoreCutoffFits"
+  ],
+  "Endpoint.ErrScoreFinal": [
+    "Endpoint.ErrScoreReady",
+    "Endpoint.ErrScoreScalarClip",
+    "Endpoint.TreeBudget"
+  ],
+  "Endpoint.ErrScoreJoint": [
+    "Endpoint.ErrScoreCenter",
+    "Endpoint.ErrScoreCutoffMoments",
+    "Endpoint.ErrScorePair"
+  ],
+  "Endpoint.ErrScoreLift": [
+    "Endpoint.HistoryCovFamily",
+    "Endpoint.ScoreExceptional"
+  ],
+  "Endpoint.ErrScoreLiftSlots": [
+    "Endpoint.ErrScoreLift",
+    "Endpoint.OrderForestTrees",
+    "Endpoint.SpareTailAvail"
+  ],
+  "Endpoint.ErrScoreLiftSupport": [
+    "Endpoint.ErrScoreLiftSlots"
+  ],
+  "Endpoint.ErrScoreOrder": [
+    "Endpoint.ErrScoreAverage",
+    "Endpoint.HistoryCov"
+  ],
+  "Endpoint.ErrScorePair": [
+    "Endpoint.ErrScorePairParent",
+    "Endpoint.HistoryCov"
+  ],
+  "Endpoint.ErrScorePairDraw": [
+    "Endpoint.ErrScorePairKernel",
+    "Endpoint.ErrScorePairLocal",
+    "Endpoint.ErrScorePairSymmetry"
+  ],
+  "Endpoint.ErrScorePairKernel": [
+    "Endpoint.JointReportParent"
+  ],
+  "Endpoint.ErrScorePairLocal": [
+    "Endpoint.HistoryCovMaskLocal"
+  ],
+  "Endpoint.ErrScorePairParent": [
+    "Endpoint.ErrScorePairDraw",
+    "Endpoint.HistoryCovFamily",
+    "Endpoint.HistoryCovMark"
+  ],
+  "Endpoint.ErrScorePairSymmetry": [
+    "Endpoint.JointReportDraw"
+  ],
+  "Endpoint.ErrScorePairTree": [
+    "Endpoint.ErrScoreJoint",
+    "Endpoint.ErrScorePairTreeBase",
+    "Endpoint.ErrScorePairTreeEst"
+  ],
+  "Endpoint.ErrScorePairTreeBase": [
+    "Endpoint.DrawEstimateRaw",
+    "Endpoint.ErrScorePairTreeCost",
+    "Endpoint.ErrScorePairTreePush"
+  ],
+  "Endpoint.ErrScorePairTreeCost": [
+    "Endpoint.ErrScorePairTreeSum",
+    "Endpoint.ScoreDiff"
+  ],
+  "Endpoint.ErrScorePairTreeEst": [
+    "Endpoint.ErrScorePairTreeEstCore",
+    "Endpoint.ErrScorePairTreeEstWeight"
+  ],
+  "Endpoint.ErrScorePairTreeEstCore": [
+    "Endpoint.TreeBudgetEstCore"
+  ],
+  "Endpoint.ErrScorePairTreeEstWeight": [
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.ErrScorePairTreePush": [
+    "Endpoint.ErrScorePair",
+    "Endpoint.ErrScorePairTreeSum",
+    "Endpoint.TreeBudgetEvent"
+  ],
+  "Endpoint.ErrScorePairTreeSum": [
+    "Endpoint.ErrScorePairDraw"
+  ],
+  "Endpoint.ErrScoreReady": [
+    "Endpoint.ErrScore",
+    "Endpoint.ErrScoreClipBoundary",
+    "Endpoint.ErrScorePairTree"
+  ],
+  "Endpoint.ErrScoreScalar": [
+    "Endpoint.ScoreExceptional"
+  ],
+  "Endpoint.ErrScoreScalarActual": [
+    "Endpoint.ErrScoreScalarComparison",
+    "Endpoint.ErrScoreScalarLip"
+  ],
+  "Endpoint.ErrScoreScalarClip": [
+    "Endpoint.DrawEstimateSlots",
+    "Endpoint.ErrScoreCenter",
+    "Endpoint.ErrScoreClipBoundary",
+    "Endpoint.ErrScoreScalarActual"
+  ],
+  "Endpoint.ErrScoreScalarCommon": [
+    "Endpoint.ErrScoreScalarForestWeights",
+    "Endpoint.ThinningExpectCommon"
+  ],
+  "Endpoint.ErrScoreScalarComparison": [
+    "Endpoint.ErrScoreScalarCommon",
+    "Endpoint.ErrScoreScalarDispRegular",
+    "Endpoint.ErrScoreScalarGraph"
+  ],
+  "Endpoint.ErrScoreScalarDisp": [
+    "Endpoint.Masks"
+  ],
+  "Endpoint.ErrScoreScalarDispActual": [
+    "Endpoint.DrawEstimateRaw",
+    "Endpoint.ErrScorePairDraw",
+    "Endpoint.ErrScoreScalarDispThin"
+  ],
+  "Endpoint.ErrScoreScalarDispCat": [
+    "Endpoint.JointReportDraw"
+  ],
+  "Endpoint.ErrScoreScalarDispFrame": [
+    "Endpoint.ErrScorePairParent",
+    "Endpoint.ErrScoreScalar",
+    "Endpoint.ErrScoreScalarDispActual",
+    "Endpoint.HistoryCov"
+  ],
+  "Endpoint.ErrScoreScalarDispRegular": [
+    "Endpoint.ErrScoreScalarDispFrame",
+    "Endpoint.ThinningExpectCapped"
+  ],
+  "Endpoint.ErrScoreScalarDispThin": [
+    "Endpoint.ErrScoreScalarDisp",
+    "Endpoint.ErrScoreScalarDispCat",
+    "Endpoint.ThinningMomentBound"
+  ],
+  "Endpoint.ErrScoreScalarEdge": [
+    "Endpoint.ErrScoreScalar"
+  ],
+  "Endpoint.ErrScoreScalarForest": [
+    "Endpoint.ErrScoreScalarForestBound",
+    "Endpoint.ErrScoreScalarForestCount",
+    "Endpoint.HistoryCovFamily",
+    "Endpoint.OrderCurvature"
+  ],
+  "Endpoint.ErrScoreScalarForestBound": [
+    "Endpoint.ErrScoreScalar",
+    "Endpoint.ErrScoreScalarForestDefs",
+    "Endpoint.ForestApplications"
+  ],
+  "Endpoint.ErrScoreScalarForestCount": [
+    "Endpoint.ErrScoreScalarForestDefs",
+    "Endpoint.ScoreSlots"
+  ],
+  "Endpoint.ErrScoreScalarForestDefs": [
+    "Endpoint.HistoryState",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.ErrScoreScalarForestFrequency": [
+    "Endpoint.ErrScoreScalarForestCount"
+  ],
+  "Endpoint.ErrScoreScalarForestWeights": [
+    "Endpoint.ErrScoreScalarForest",
+    "Endpoint.ErrScoreScalarForestFrequency"
+  ],
+  "Endpoint.ErrScoreScalarGraph": [
+    "Endpoint.ErrScoreScalarForestBound",
+    "Endpoint.ErrScoreScalarForestCount",
+    "Endpoint.ErrScoreScalarVar"
+  ],
+  "Endpoint.ErrScoreScalarLip": [
+    "Endpoint.ErrScoreScalarForestWeights",
+    "Endpoint.ScoreSlotsPair"
+  ],
+  "Endpoint.ErrScoreScalarLost": [
+    "Endpoint.ErrScoreScalar"
+  ],
+  "Endpoint.ErrScoreScalarSum": [
+    "Endpoint.ErrScoreScalarEdge",
+    "Endpoint.ErrScoreScalarLost"
+  ],
+  "Endpoint.ErrScoreScalarVar": [
+    "Endpoint.ErrScoreScalarSum"
+  ],
+  "Endpoint.ErrScoreSchedule": [
+    "Endpoint.ErrScoreFinal",
+    "Endpoint.ScheduleParams"
+  ],
+  "Endpoint.ErrScoreTransfer": [
+    "Endpoint.ErrScoreLift",
+    "Endpoint.ErrScoreOrder",
+    "Endpoint.ErrScoreScalar"
+  ],
+  "Endpoint.Explore": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ExploreTests": [
+    "Endpoint.ExploreWeights"
+  ],
+  "Endpoint.ExploreTreeCode": [
+    "Endpoint.ExploreTests"
+  ],
+  "Endpoint.ExploreTreeUnion": [
+    "Endpoint.ExploreTreeUnionCount",
+    "Endpoint.ExploreTreeUnionScale"
+  ],
+  "Endpoint.ExploreTreeUnionCount": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ExploreTreeUnionScale": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ExploreWeights": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ExtensionCases": [
+    "Endpoint.Extensions"
+  ],
+  "Endpoint.Extensions": [
+    "Endpoint.Deplete",
+    "Endpoint.SingleFrame"
+  ],
+  "Endpoint.External.AvoidanceLLL": [
+    "Endpoint.External.AvoidanceProduct"
+  ],
+  "Endpoint.External.AvoidanceProduct": [],
+  "Endpoint.External.AvoidanceVector": [
+    "Endpoint.External.AvoidanceLLL",
+    "Endpoint.External.DonorJoint"
+  ],
+  "Endpoint.External.Block": [
+    "Endpoint.External.BlockFiber",
+    "Endpoint.External.BlockGeometry",
+    "Endpoint.External.BlockSum",
+    "Endpoint.External.BlockTree"
+  ],
+  "Endpoint.External.BlockDefs": [
+    "Endpoint.Geometry",
+    "Endpoint.OrderProjection",
+    "Endpoint.Routing",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.External.BlockFiber": [
+    "Endpoint.External.BlockResidual",
+    "Endpoint.External.Island"
+  ],
+  "Endpoint.External.BlockGeometry": [
+    "Endpoint.External.BlockDefs"
+  ],
+  "Endpoint.External.BlockResidual": [
+    "Endpoint.External.BlockDefs"
+  ],
+  "Endpoint.External.BlockScales": [
+    "Endpoint.Concrete",
+    "Endpoint.External.BlockTerminal",
+    "Endpoint.InductionReduction"
+  ],
+  "Endpoint.External.BlockSum": [
+    "Endpoint.OrderProjection",
+    "Endpoint.Routing"
+  ],
+  "Endpoint.External.BlockTerminal": [
+    "Endpoint.DoubleReduction",
+    "Endpoint.External.Block",
+    "Endpoint.RouteTerminal",
+    "Endpoint.Upgrade"
+  ],
+  "Endpoint.External.BlockTree": [
+    "Endpoint.OrderProjection",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.External.CompressionAnchor": [
+    "Endpoint.External.CompressionDefs"
+  ],
+  "Endpoint.External.CompressionDefs": [
+    "Endpoint.External.RouteDefs"
+  ],
+  "Endpoint.External.CompressionRare": [
+    "Endpoint.External.CompressionAnchor"
+  ],
+  "Endpoint.External.CompressionRelease": [
+    "Endpoint.External.CompressionRare",
+    "Endpoint.SupportReleaseExact"
+  ],
+  "Endpoint.External.CompressionRetain": [
+    "Endpoint.External.CompressionDefs"
+  ],
+  "Endpoint.External.CompressionReverse": [
+    "Endpoint.External.CompressionTransfer"
+  ],
+  "Endpoint.External.CompressionTransfer": [
+    "Endpoint.External.BlockResidual",
+    "Endpoint.External.CompressionRelease",
+    "Endpoint.External.CompressionRetain"
+  ],
+  "Endpoint.External.DiscoveryBlocks": [
+    "Endpoint.ExploreTreeCode",
+    "Endpoint.External.FineGeometry"
+  ],
+  "Endpoint.External.DiscoveryConstants": [
+    "Endpoint.External.DiscoveryMoment",
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DiscoveryGrowth": [
+    "Endpoint.Explore",
+    "Endpoint.External.DiscoveryOffered",
+    "Endpoint.External.DiscoveryPattern"
+  ],
+  "Endpoint.External.DiscoveryHit": [
+    "Endpoint.External.DiscoveryConstants"
+  ],
+  "Endpoint.External.DiscoveryIncidence": [
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DiscoveryJoint": [
+    "Endpoint.External.DiscoveryGrowth",
+    "Endpoint.External.DiscoveryLeaves",
+    "Endpoint.External.DiscoveryShadow"
+  ],
+  "Endpoint.External.DiscoveryLeaves": [
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DiscoveryMoment": [
+    "Endpoint.ExploreWeights",
+    "Endpoint.External.DiscoveryBlocks",
+    "Endpoint.ReleaseMultiplicity",
+    "Endpoint.SupportBroad"
+  ],
+  "Endpoint.External.DiscoveryOffered": [
+    "Endpoint.External.DiscoveryHit",
+    "Endpoint.External.DiscoveryReplay",
+    "Endpoint.External.DiscoveryTested"
+  ],
+  "Endpoint.External.DiscoveryPattern": [
+    "Endpoint.External.DiscoveryReplay",
+    "Endpoint.External.DiscoveryTested"
+  ],
+  "Endpoint.External.DiscoveryProcess": [
+    "Endpoint.External.DiscoveryBlocks"
+  ],
+  "Endpoint.External.DiscoveryReplay": [
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DiscoveryShadow": [
+    "Endpoint.External.DiscoveryMoment",
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DiscoveryTail": [
+    "Endpoint.External.DiscoveryJoint"
+  ],
+  "Endpoint.External.DiscoveryTested": [
+    "Endpoint.External.DiscoveryProcess"
+  ],
+  "Endpoint.External.DonorDefs": [
+    "Endpoint.External.RouteDefs"
+  ],
+  "Endpoint.External.DonorJoint": [
+    "Endpoint.External.DonorTests"
+  ],
+  "Endpoint.External.DonorTests": [
+    "Endpoint.External.DonorDefs"
+  ],
+  "Endpoint.External.FineGeometry": [
+    "Endpoint.External.BlockDefs",
+    "Endpoint.Geometry"
+  ],
+  "Endpoint.External.Island": [
+    "Endpoint.External.IslandLarge",
+    "Endpoint.External.IslandSmall",
+    "Endpoint.Routing",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.External.IslandAdvice": [
+    "Endpoint.External.IslandPlan"
+  ],
+  "Endpoint.External.IslandBrute": [
+    "Endpoint.External.IslandRoute"
+  ],
+  "Endpoint.External.IslandChoice": [],
+  "Endpoint.External.IslandCount": [
+    "Endpoint.External.IslandRoute"
+  ],
+  "Endpoint.External.IslandDecode": [
+    "Endpoint.External.IslandAdvice",
+    "Endpoint.External.IslandFacts",
+    "Endpoint.External.IslandPlanRun"
+  ],
+  "Endpoint.External.IslandFacts": [
+    "Endpoint.External.IslandPath"
+  ],
+  "Endpoint.External.IslandLarge": [
+    "Endpoint.External.IslandDecode",
+    "Endpoint.External.IslandProper"
+  ],
+  "Endpoint.External.IslandOptions": [
+    "Endpoint.External.IslandPlan"
+  ],
+  "Endpoint.External.IslandPath": [
+    "Endpoint.External.IslandPlan"
+  ],
+  "Endpoint.External.IslandPlan": [
+    "Endpoint.External.IslandChoice",
+    "Endpoint.External.IslandCount",
+    "Endpoint.External.IslandShape"
+  ],
+  "Endpoint.External.IslandPlanRun": [
+    "Endpoint.External.IslandOptions"
+  ],
+  "Endpoint.External.IslandProper": [
+    "Endpoint.External.IslandPath"
+  ],
+  "Endpoint.External.IslandRoute": [
+    "Endpoint.Routing",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.External.IslandShape": [
+    "Endpoint.External.IslandRoute"
+  ],
+  "Endpoint.External.IslandSmall": [
+    "Endpoint.External.IslandBrute"
+  ],
+  "Endpoint.External.JointSupportBad": [
+    "Endpoint.External.JointSupportFinal"
+  ],
+  "Endpoint.External.JointSupportBiased": [
+    "Endpoint.External.JointSupportUpdate",
+    "Endpoint.SupportReleaseExact"
+  ],
+  "Endpoint.External.JointSupportClean": [
+    "Endpoint.External.JointSupportSweep"
+  ],
+  "Endpoint.External.JointSupportCompare": [
+    "ColoringFiveQuarters.StarOperators",
+    "Endpoint.External.JointSupportContract"
+  ],
+  "Endpoint.External.JointSupportContract": [
+    "Endpoint.External.JointSupportRecurrence"
+  ],
+  "Endpoint.External.JointSupportDefs": [
+    "Endpoint.External.FineGeometry",
+    "Endpoint.External.JointSupportKernel"
+  ],
+  "Endpoint.External.JointSupportFinal": [
+    "Endpoint.Explore",
+    "Endpoint.External.JointSupportCompare"
+  ],
+  "Endpoint.External.JointSupportKernel": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.External.JointSupportRecurrence": [
+    "Endpoint.External.JointSupportBiased",
+    "Endpoint.External.JointSupportClean"
+  ],
+  "Endpoint.External.JointSupportRetain": [
+    "Endpoint.External.JointSupportWeight"
+  ],
+  "Endpoint.External.JointSupportSweep": [
+    "Endpoint.External.JointSupportDefs"
+  ],
+  "Endpoint.External.JointSupportUpdate": [
+    "Endpoint.External.JointSupportRetain",
+    "Endpoint.External.JointSupportSweep"
+  ],
+  "Endpoint.External.JointSupportWeight": [
+    "Endpoint.External.CompressionTransfer",
+    "Endpoint.External.JointSupportDefs",
+    "Endpoint.SupportBroad"
+  ],
+  "Endpoint.External.MeetingDonate": [
+    "Endpoint.External.DonorDefs",
+    "Endpoint.External.MeetingWalk"
+  ],
+  "Endpoint.External.MeetingFlip": [
+    "Endpoint.External.MeetingWalk"
+  ],
+  "Endpoint.External.MeetingRoute": [
+    "Endpoint.External.MeetingDonate",
+    "Endpoint.External.MeetingFlip",
+    "Endpoint.External.OppositeLegal"
+  ],
+  "Endpoint.External.MeetingTests": [
+    "Endpoint.External.ReconstructionInverse"
+  ],
+  "Endpoint.External.MeetingWalk": [
+    "Endpoint.External.RouteDefs"
+  ],
+  "Endpoint.External.OppositeHistory": [
+    "Endpoint.External.OppositeLegal"
+  ],
+  "Endpoint.External.OppositeLegal": [
+    "Endpoint.External.MeetingWalk"
+  ],
+  "Endpoint.External.ReconstructionChain": [
+    "Endpoint.External.CompressionReverse"
+  ],
+  "Endpoint.External.ReconstructionHidden": [
+    "Endpoint.ExploreWeights",
+    "Endpoint.External.CompressionDefs"
+  ],
+  "Endpoint.External.ReconstructionInverse": [
+    "Endpoint.External.MeetingRoute"
+  ],
+  "Endpoint.External.RouteApplication": [
+    "Endpoint.External.BlockTerminal",
+    "Endpoint.External.MeetingTests",
+    "Endpoint.External.OppositeHistory"
+  ],
+  "Endpoint.External.RouteConcrete": [
+    "Endpoint.External.RouteDraw",
+    "Endpoint.External.RouteJoint"
+  ],
+  "Endpoint.External.RouteCongestionReduce": [
+    "Endpoint.External.RouteConcrete",
+    "Endpoint.External.RouteRecordsKernel"
+  ],
+  "Endpoint.External.RouteDefs": [
+    "Endpoint.External.BlockScales",
+    "Endpoint.ReleaseMultiplicity",
+    "Endpoint.ReleaseSwitch",
+    "Endpoint.RouteLikelihood",
+    "Endpoint.RoutePreimage"
+  ],
+  "Endpoint.External.RouteDraw": [
+    "Endpoint.External.RouteProbabilityLive",
+    "Endpoint.External.RouteProbabilitySupport"
+  ],
+  "Endpoint.External.RouteExploreDefs": [
+    "Endpoint.External.DiscoveryConstants",
+    "Endpoint.External.DiscoveryLeaves",
+    "Endpoint.External.DiscoveryShadow",
+    "Endpoint.External.RouteProbabilitySetup",
+    "Endpoint.FineRoutePartition"
+  ],
+  "Endpoint.External.RouteExploreDonor": [
+    "Endpoint.External.DiscoveryIncidence",
+    "Endpoint.External.RouteExploreNumeric",
+    "Endpoint.External.RouteScale"
+  ],
+  "Endpoint.External.RouteExploreNumeric": [
+    "Endpoint.External.RouteExploreValid"
+  ],
+  "Endpoint.External.RouteExploreValid": [
+    "Endpoint.External.RouteExploreDefs"
+  ],
+  "Endpoint.External.RouteIntegrateBad": [
+    "Endpoint.External.Block",
+    "Endpoint.External.JointSupportBad",
+    "Endpoint.External.RouteExploreDefs",
+    "Endpoint.External.RouteIntegrateBridge",
+    "Endpoint.FineRoutePartition"
+  ],
+  "Endpoint.External.RouteIntegrateBridge": [
+    "Endpoint.External.DiscoveryTail",
+    "Endpoint.External.JointSupportFinal"
+  ],
+  "Endpoint.External.RouteJoint": [
+    "Endpoint.External.RouteApplication",
+    "Endpoint.External.RouteJointTransport"
+  ],
+  "Endpoint.External.RouteJointTransport": [
+    "Endpoint.External.OppositeHistory"
+  ],
+  "Endpoint.External.RouteProbabilityChain": [],
+  "Endpoint.External.RouteProbabilityDonor": [
+    "Endpoint.External.AvoidanceVector",
+    "Endpoint.External.DonorJoint",
+    "Endpoint.External.RouteProbabilitySetup"
+  ],
+  "Endpoint.External.RouteProbabilityLive": [
+    "Endpoint.External.RouteProbabilityDonor",
+    "Endpoint.External.RouteProbabilityStates"
+  ],
+  "Endpoint.External.RouteProbabilitySetup": [
+    "Endpoint.External.BlockScales",
+    "Endpoint.External.CompressionTransfer",
+    "Endpoint.External.MeetingTests",
+    "Endpoint.External.RouteProbabilityChain"
+  ],
+  "Endpoint.External.RouteProbabilityStates": [
+    "Endpoint.External.RouteProbabilitySetup"
+  ],
+  "Endpoint.External.RouteProbabilitySupport": [
+    "Endpoint.External.RouteProbabilityStates"
+  ],
+  "Endpoint.External.RouteRecordsChain": [
+    "Endpoint.External.RouteProbabilityChain"
+  ],
+  "Endpoint.External.RouteRecordsKernel": [
+    "Endpoint.External.ReconstructionChain",
+    "Endpoint.External.RouteProbabilityLive",
+    "Endpoint.External.RouteRecordsChain"
+  ],
+  "Endpoint.External.RouteScale": [
+    "Endpoint.External.FineGeometry",
+    "Endpoint.External.RouteProbabilitySetup"
+  ],
+  "Endpoint.External.RouteVisitsFactor": [
+    "Endpoint.KeyFactorIsland",
+    "Endpoint.KeyFactorStep"
+  ],
+  "Endpoint.External.RouteVisitsNode": [
+    "Endpoint.External.CompressionTransfer",
+    "Endpoint.External.DonorDefs",
+    "Endpoint.External.ReconstructionHidden",
+    "Endpoint.External.RouteExploreDefs"
+  ],
+  "Endpoint.External.RouteVisitsPotential": [
+    "Endpoint.External.DiscoveryTested",
+    "Endpoint.External.RouteCongestionReduce",
+    "Endpoint.External.RouteExploreDonor",
+    "Endpoint.External.RouteVisitsReplay"
+  ],
+  "Endpoint.External.RouteVisitsReplay": [
+    "Endpoint.External.DiscoveryGrowth",
+    "Endpoint.External.RouteVisitsNode"
+  ],
+  "Endpoint.FiberEnergy": [
+    "Endpoint.Forest"
+  ],
+  "Endpoint.FineApplication": [
+    "Endpoint.SweepFine"
+  ],
+  "Endpoint.FineApplicationBound": [
+    "Endpoint.FineApplicationData"
+  ],
+  "Endpoint.FineApplicationData": [
+    "Endpoint.FineApplication",
+    "Endpoint.FineApplicationScale"
+  ],
+  "Endpoint.FineApplicationScale": [
+    "Endpoint.External.JointSupportDefs",
+    "Endpoint.PaletteFloorCoarse"
+  ],
+  "Endpoint.FineRoutePartition": [
+    "Endpoint.External.BlockScales",
+    "Endpoint.External.FineGeometry"
+  ],
+  "Endpoint.Forest": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ForestApplications": [
+    "Endpoint.BlockApplication",
+    "Endpoint.External.BlockScales",
+    "Endpoint.ForestTheorem",
+    "Endpoint.RootLists",
+    "Endpoint.TruePin"
+  ],
+  "Endpoint.ForestTheorem": [
+    "Endpoint.DegreeDistinct",
+    "Endpoint.DegreeStep",
+    "Endpoint.DoubleTransport"
+  ],
+  "Endpoint.FrameEquiv": [
+    "Endpoint.FrameNat"
+  ],
+  "Endpoint.FrameNat": [
+    "Endpoint.HistoryState",
+    "Endpoint.Statement",
+    "Endpoint.TreeColors"
+  ],
+  "Endpoint.Geometry": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.GeometryLow": [
+    "Endpoint.Geometry"
+  ],
+  "Endpoint.Hamming": [
+    "ColoringFiveQuarters.Consequences",
+    "Endpoint.UniformLine"
+  ],
+  "Endpoint.HistoryBranch": [
+    "Endpoint.HistoryState"
+  ],
+  "Endpoint.HistoryCov": [
+    "Endpoint.HistoryCovBounds"
+  ],
+  "Endpoint.HistoryCovBounds": [
+    "Endpoint.HistoryCovBudget",
+    "Endpoint.HistoryCovMark",
+    "Endpoint.HistoryCovMaskLocal",
+    "Endpoint.HistoryCovTree",
+    "Endpoint.HistoryStep"
+  ],
+  "Endpoint.HistoryCovBudget": [
+    "Endpoint.HistoryCovFamily",
+    "Endpoint.ScoreParent"
+  ],
+  "Endpoint.HistoryCovDraw": [
+    "Endpoint.HistoryCovLocal",
+    "Endpoint.HistoryCovSupport"
+  ],
+  "Endpoint.HistoryCovFamily": [
+    "Endpoint.HistoryCovDraw",
+    "Endpoint.HistoryCovSum"
+  ],
+  "Endpoint.HistoryCovLocal": [
+    "Endpoint.HistoryCovOrder",
+    "Endpoint.HistoryLossStep",
+    "Endpoint.JointReportParent"
+  ],
+  "Endpoint.HistoryCovMark": [
+    "Endpoint.HistoryCovSum",
+    "Endpoint.HistorySpare",
+    "Endpoint.OrderForestTrees"
+  ],
+  "Endpoint.HistoryCovMaskLocal": [
+    "Endpoint.HistoryCovMaskLocalDefs",
+    "Endpoint.HistoryCovMaskLocalSupport"
+  ],
+  "Endpoint.HistoryCovMaskLocalDefs": [
+    "Endpoint.HistoryCovDraw"
+  ],
+  "Endpoint.HistoryCovMaskLocalSupport": [
+    "Endpoint.JointReportParent"
+  ],
+  "Endpoint.HistoryCovMean": [
+    "Endpoint.HistoryMean",
+    "Endpoint.OrderMarked"
+  ],
+  "Endpoint.HistoryCovNext": [
+    "Endpoint.HistoryCovMean",
+    "Endpoint.HistoryLoss"
+  ],
+  "Endpoint.HistoryCovOrder": [
+    "Endpoint.HistoryCovMean",
+    "Endpoint.HistoryLossAppend"
+  ],
+  "Endpoint.HistoryCovParent": [
+    "Endpoint.Masks"
+  ],
+  "Endpoint.HistoryCovSites": [
+    "Endpoint.HistoryCovLocal",
+    "Endpoint.HistoryCovNext",
+    "Endpoint.HistoryCovParent"
+  ],
+  "Endpoint.HistoryCovSum": [
+    "Endpoint.HistoryCovSites"
+  ],
+  "Endpoint.HistoryCovSupport": [
+    "Endpoint.HistoryInsert",
+    "Endpoint.HistoryLossAppend",
+    "Endpoint.JointReportParent"
+  ],
+  "Endpoint.HistoryCovTree": [
+    "Endpoint.HistoryCovSum",
+    "Endpoint.OrderForest"
+  ],
+  "Endpoint.HistoryInsert": [
+    "Endpoint.HistoryInsertSuffix",
+    "Endpoint.OrderCountHistory"
+  ],
+  "Endpoint.HistoryInsertStep": [
+    "Endpoint.HistoryBranch"
+  ],
+  "Endpoint.HistoryInsertSuffix": [
+    "Endpoint.HistoryInsertStep"
+  ],
+  "Endpoint.HistoryLaw": [
+    "Endpoint.HistoryBranch",
+    "Endpoint.Insertion",
+    "Endpoint.OrderCount"
+  ],
+  "Endpoint.HistoryLoss": [
+    "Endpoint.HistoryLossStep"
+  ],
+  "Endpoint.HistoryLossAppend": [
+    "Endpoint.HistoryMean"
+  ],
+  "Endpoint.HistoryLossBounds": [
+    "Endpoint.HistoryLossOmitted",
+    "Endpoint.HistoryLossProjection"
+  ],
+  "Endpoint.HistoryLossMoment": [
+    "Endpoint.HistoryLoss"
+  ],
+  "Endpoint.HistoryLossOmitted": [
+    "Endpoint.HistoryLossMoment",
+    "Endpoint.OrderMarkedTail"
+  ],
+  "Endpoint.HistoryLossProjection": [
+    "Endpoint.HistoryLossMoment",
+    "Endpoint.OrderMarkedTail",
+    "Endpoint.OrderProjection"
+  ],
+  "Endpoint.HistoryLossStep": [
+    "Endpoint.HistoryLossAppend"
+  ],
+  "Endpoint.HistoryLossTerminal": [
+    "Endpoint.HistoryLossBounds"
+  ],
+  "Endpoint.HistoryMean": [
+    "Endpoint.HistoryLaw"
+  ],
+  "Endpoint.HistorySpare": [
+    "Endpoint.HistoryInsert"
+  ],
+  "Endpoint.HistoryState": [
+    "Endpoint.ReportLaw"
+  ],
+  "Endpoint.HistoryStep": [
+    "Endpoint.ForestTheorem",
+    "Endpoint.HistoryCovNext",
+    "Endpoint.HistoryLossBounds",
+    "Endpoint.OrderApplication"
+  ],
+  "Endpoint.Identify": [
+    "Endpoint.Walsh"
+  ],
+  "Endpoint.InductionReduction": [
+    "Endpoint.MultiReduction",
+    "Endpoint.SectorModes"
+  ],
+  "Endpoint.Insertion": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.IslandApplication": [
+    "Endpoint.External.Island",
+    "Endpoint.SectorInduct"
+  ],
+  "Endpoint.Isolate": [
+    "Endpoint.Disjoint",
+    "Endpoint.SectorSum",
+    "Endpoint.SingleFrame"
+  ],
+  "Endpoint.JointReport": [
+    "Endpoint.Masks",
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.JointReportDraw": [
+    "Endpoint.JointReport"
+  ],
+  "Endpoint.JointReportParent": [
+    "Endpoint.JointReportDraw"
+  ],
+  "Endpoint.KeyBridge": [
+    "Endpoint.External.RouteVisitsFactor",
+    "Endpoint.KeyFactor",
+    "Endpoint.KeyFactorProd",
+    "Endpoint.KeyMember",
+    "Endpoint.KeyRecovery"
+  ],
+  "Endpoint.KeyData": [
+    "Endpoint.External.DiscoveryTail",
+    "Endpoint.External.RouteVisitsPotential"
+  ],
+  "Endpoint.KeyFactor": [
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.KeyFactorIsland": [
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.KeyFactorProd": [
+    "Endpoint.KeyFactorStep"
+  ],
+  "Endpoint.KeyFactorStep": [
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.KeyMember": [
+    "Endpoint.KeyMemberDonor"
+  ],
+  "Endpoint.KeyMemberDonor": [
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.KeyRecovery": [
+    "Endpoint.KeyData"
+  ],
+  "Endpoint.KeySum": [
+    "Endpoint.KeyBridge"
+  ],
+  "Endpoint.KeyVisits": [
+    "Endpoint.External.RouteIntegrateBad",
+    "Endpoint.KeySum"
+  ],
+  "Endpoint.LargePalette": [
+    "Endpoint.Dobrushin",
+    "Endpoint.Statement"
+  ],
+  "Endpoint.LastInputs": [
+    "Endpoint.ErrScoreSchedule",
+    "Endpoint.RevealGeometry"
+  ],
+  "Endpoint.LastReduction": [
+    "Endpoint.LastInputs"
+  ],
+  "Endpoint.Leaf": [
+    "Endpoint.Isolate"
+  ],
+  "Endpoint.LeafEnergy": [
+    "Endpoint.LeafEnergyTransfer"
+  ],
+  "Endpoint.LeafEnergyCancel": [
+    "Endpoint.LeafEnergyCharge",
+    "Endpoint.LeafEnergyGraph",
+    "Endpoint.LeafEnergySpectrum"
+  ],
+  "Endpoint.LeafEnergyCharge": [
+    "Endpoint.DeletionEnergy",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.LeafEnergyCost": [
+    "Endpoint.LeafEnergyCharge",
+    "Endpoint.LeafEnergyGraph",
+    "Endpoint.LeafEnergySpectrum"
+  ],
+  "Endpoint.LeafEnergyGraph": [
+    "Endpoint.DeletionEnergy",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.LeafEnergyOperator": [
+    "Endpoint.LeafEnergyGraph",
+    "Endpoint.LeafEnergyProject",
+    "Endpoint.LeafEnergySpectrum"
+  ],
+  "Endpoint.LeafEnergyProject": [
+    "Endpoint.DeletionEnergy",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.LeafEnergySpectrum": [
+    "Endpoint.DeletionEnergy",
+    "Endpoint.Leaf"
+  ],
+  "Endpoint.LeafEnergyTransfer": [
+    "Endpoint.LeafEnergyCancel",
+    "Endpoint.LeafEnergyCost",
+    "Endpoint.LeafEnergyOperator"
+  ],
+  "Endpoint.LinkDefects": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.LinkDonors": [
+    "Endpoint.LinkSwaps"
+  ],
+  "Endpoint.LinkExterior": [
+    "Endpoint.LinkTransfer",
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.LinkMissing": [
+    "Endpoint.LinkDonors"
+  ],
+  "Endpoint.LinkSwaps": [
+    "Endpoint.LinkDefects"
+  ],
+  "Endpoint.LinkTransfer": [
+    "Endpoint.LinkMissing"
+  ],
+  "Endpoint.Masks": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.MixingTime": [
+    "Endpoint.Statement"
+  ],
+  "Endpoint.MultiAssembly": [
+    "Endpoint.MultiCases",
+    "Endpoint.MultiChargesDef"
+  ],
+  "Endpoint.MultiCases": [
+    "Endpoint.DoubleCases",
+    "Endpoint.MultiInduct"
+  ],
+  "Endpoint.MultiCharges": [
+    "Endpoint.MultiChargesPin",
+    "Endpoint.MultiChargesSum"
+  ],
+  "Endpoint.MultiChargesDef": [
+    "Endpoint.DoubleAction"
+  ],
+  "Endpoint.MultiChargesJoin": [
+    "Endpoint.MultiChargesState"
+  ],
+  "Endpoint.MultiChargesLocal": [
+    "Endpoint.DoubleAction"
+  ],
+  "Endpoint.MultiChargesMap": [
+    "Endpoint.MultiChargesMix"
+  ],
+  "Endpoint.MultiChargesMix": [
+    "Endpoint.MultiChargesLocal",
+    "Endpoint.MultiChargesWinner",
+    "Endpoint.MultiLeafCost"
+  ],
+  "Endpoint.MultiChargesOutside": [
+    "Endpoint.DoubleFactors",
+    "Endpoint.DoublePassiveMix",
+    "Endpoint.DoublePull",
+    "Endpoint.LeafEnergyCost",
+    "Endpoint.MultiParallelSigns",
+    "Endpoint.MultiSignsGraph"
+  ],
+  "Endpoint.MultiChargesParallel": [
+    "Endpoint.DoublePull",
+    "Endpoint.MultiChargesMap"
+  ],
+  "Endpoint.MultiChargesPin": [
+    "Endpoint.DoubleSum",
+    "Endpoint.MultiChargesOutside",
+    "Endpoint.MultiChargesParallel"
+  ],
+  "Endpoint.MultiChargesState": [
+    "Endpoint.DoublePull",
+    "Endpoint.MultiChargesMap"
+  ],
+  "Endpoint.MultiChargesSum": [
+    "Endpoint.DoubleSum",
+    "Endpoint.MultiChargesJoin",
+    "Endpoint.MultiChargesOutside"
+  ],
+  "Endpoint.MultiChargesWinner": [
+    "Endpoint.MultiChargesDef"
+  ],
+  "Endpoint.MultiInduct": [
+    "Endpoint.Deplete",
+    "Endpoint.MultiWalshFrame"
+  ],
+  "Endpoint.MultiLeaf": [
+    "Endpoint.DoubleBefore",
+    "Endpoint.MultiLeafMap"
+  ],
+  "Endpoint.MultiLeafCost": [
+    "Endpoint.DoubleAction",
+    "Endpoint.LeafEnergyCost"
+  ],
+  "Endpoint.MultiLeafCount": [
+    "Endpoint.DoubleClassify",
+    "Endpoint.MultiWalshFrame"
+  ],
+  "Endpoint.MultiLeafMap": [
+    "Endpoint.MultiLeafCost",
+    "Endpoint.MultiLeafCount"
+  ],
+  "Endpoint.MultiParallelSigns": [
+    "Endpoint.DoublePull",
+    "Endpoint.MultiChargesDef",
+    "Endpoint.MultiTwoLeafPinMap",
+    "Endpoint.MultiTwoLeafPinRows"
+  ],
+  "Endpoint.MultiProject": [
+    "Endpoint.LeafEnergySpectrum",
+    "Endpoint.MultiWalsh"
+  ],
+  "Endpoint.MultiReduction": [
+    "Endpoint.MultiInduct",
+    "Endpoint.SimpleModes",
+    "Endpoint.Transport",
+    "Endpoint.TripleReduction"
+  ],
+  "Endpoint.MultiSigns": [
+    "Endpoint.MultiSignsDiagonal",
+    "Endpoint.MultiSignsFrozen",
+    "Endpoint.MultiSignsSum"
+  ],
+  "Endpoint.MultiSignsCoordinates": [
+    "Endpoint.MultiSignsRates",
+    "Endpoint.MultiSignsRestriction"
+  ],
+  "Endpoint.MultiSignsDef": [
+    "Endpoint.Identify",
+    "Endpoint.MultiProject"
+  ],
+  "Endpoint.MultiSignsDiagonal": [
+    "Endpoint.MultiSignsCoordinates"
+  ],
+  "Endpoint.MultiSignsFrozen": [
+    "Endpoint.MultiSignsCoordinates"
+  ],
+  "Endpoint.MultiSignsGraph": [
+    "Endpoint.MultiSignsGraphSplit"
+  ],
+  "Endpoint.MultiSignsGraphSplit": [
+    "Endpoint.Contract",
+    "Endpoint.DoubleConnected"
+  ],
+  "Endpoint.MultiSignsModel": [
+    "Endpoint.DoubleAction",
+    "Endpoint.MultiSignsDef"
+  ],
+  "Endpoint.MultiSignsRates": [
+    "Endpoint.MultiSignsDef"
+  ],
+  "Endpoint.MultiSignsRestriction": [
+    "Endpoint.MultiSignsGraph",
+    "Endpoint.MultiSignsSlices"
+  ],
+  "Endpoint.MultiSignsSlices": [
+    "Endpoint.DoublePull",
+    "Endpoint.MultiSignsModel"
+  ],
+  "Endpoint.MultiSignsSum": [
+    "Endpoint.DoubleOutside",
+    "Endpoint.MultiChargesWinner",
+    "Endpoint.MultiSignsSlices",
+    "Endpoint.MultiSignsSumCubes"
+  ],
+  "Endpoint.MultiSignsSumCubes": [
+    "Endpoint.MultiProject"
+  ],
+  "Endpoint.MultiTree": [
+    "Endpoint.Cubes"
+  ],
+  "Endpoint.MultiTreeCube": [
+    "Endpoint.MultiTree"
+  ],
+  "Endpoint.MultiTwoLeaf": [
+    "Endpoint.DoubleBefore",
+    "Endpoint.MultiTwoLeafCharge",
+    "Endpoint.MultiTwoLeafEnergy"
+  ],
+  "Endpoint.MultiTwoLeafAction": [
+    "Endpoint.MultiTwoLeafFiber",
+    "Endpoint.TwoLeafOperator"
+  ],
+  "Endpoint.MultiTwoLeafCharge": [
+    "Endpoint.MultiLeafCost",
+    "Endpoint.MultiTwoLeafDef",
+    "Endpoint.MultiTwoLeafMix",
+    "Endpoint.MultiTwoLeafSum",
+    "Endpoint.TwoLeafChargeSum"
+  ],
+  "Endpoint.MultiTwoLeafDef": [
+    "Endpoint.DoubleAction",
+    "Endpoint.LeafEnergyTransfer",
+    "Endpoint.MultiLeafCount",
+    "Endpoint.MultiTwoLeafPinMap"
+  ],
+  "Endpoint.MultiTwoLeafEnergy": [
+    "Endpoint.MultiTwoLeafAction",
+    "Endpoint.MultiTwoLeafPin"
+  ],
+  "Endpoint.MultiTwoLeafFiber": [
+    "Endpoint.MultiTwoLeafMix"
+  ],
+  "Endpoint.MultiTwoLeafMix": [
+    "Endpoint.MultiTwoLeafDef"
+  ],
+  "Endpoint.MultiTwoLeafPin": [
+    "Endpoint.MultiTwoLeafPinAction",
+    "Endpoint.MultiTwoLeafPinRows"
+  ],
+  "Endpoint.MultiTwoLeafPinAction": [
+    "Endpoint.DoubleAction",
+    "Endpoint.MultiTwoLeafPinMap"
+  ],
+  "Endpoint.MultiTwoLeafPinMap": [
+    "Endpoint.MultiTree",
+    "Endpoint.TwoLeafGraph"
+  ],
+  "Endpoint.MultiTwoLeafPinRows": [
+    "Endpoint.MultiProject"
+  ],
+  "Endpoint.MultiTwoLeafSum": [
+    "Endpoint.MultiTwoLeafDef"
+  ],
+  "Endpoint.MultiWalsh": [
+    "Endpoint.MultiTreeCube",
+    "Endpoint.Walsh"
+  ],
+  "Endpoint.MultiWalshFrame": [
+    "Endpoint.BitProjection",
+    "Endpoint.MultiWalsh"
+  ],
+  "Endpoint.OneStep": [
+    "Endpoint.Insertion",
+    "Endpoint.Masks"
+  ],
+  "Endpoint.OrderApplication": [
+    "Endpoint.OrderCurvature",
+    "Endpoint.OrderMarked",
+    "Endpoint.RootLists"
+  ],
+  "Endpoint.OrderCount": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.OrderCountChannel": [
+    "Endpoint.OrderCountPair",
+    "Endpoint.OrderProjection"
+  ],
+  "Endpoint.OrderCountHistory": [
+    "Endpoint.HistoryLaw",
+    "Endpoint.OrderCountChannel"
+  ],
+  "Endpoint.OrderCountPair": [
+    "Endpoint.Insertion",
+    "Endpoint.OrderCount"
+  ],
+  "Endpoint.OrderCurvature": [
+    "Endpoint.HistoryLaw",
+    "Endpoint.OrderForest",
+    "Endpoint.TreeColors"
+  ],
+  "Endpoint.OrderForest": [
+    "Endpoint.HistorySpare",
+    "Endpoint.OrderForestTrees"
+  ],
+  "Endpoint.OrderForestTrees": [
+    "Endpoint.HistoryInsert",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.OrderMarked": [
+    "Endpoint.HistoryInsert",
+    "Endpoint.OrderMarkedTail"
+  ],
+  "Endpoint.OrderMarkedTail": [
+    "Endpoint.OrderCountPair"
+  ],
+  "Endpoint.OrderProjection": [
+    "Endpoint.Dobrushin",
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.OrientedPrices": [
+    "Endpoint.OrientedRoute",
+    "Endpoint.RoutePrices",
+    "Endpoint.RouteSizes"
+  ],
+  "Endpoint.OrientedRoute": [
+    "Endpoint.RouteAssembler",
+    "Endpoint.TerminalDecode"
+  ],
+  "Endpoint.Oscillation": [
+    "Endpoint.Hamming"
+  ],
+  "Endpoint.Pair": [
+    "Endpoint.Walsh"
+  ],
+  "Endpoint.PairBasis": [
+    "Endpoint.Pair"
+  ],
+  "Endpoint.PairSum": [
+    "Endpoint.PaletteSum",
+    "Endpoint.Sector"
+  ],
+  "Endpoint.PaletteFloor": [
+    "Endpoint.PaletteFloorTwoScales"
+  ],
+  "Endpoint.PaletteFloorAbsorb": [
+    "Endpoint.PaletteFloorAbsorbConstants"
+  ],
+  "Endpoint.PaletteFloorAbsorbConstants": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.PaletteFloorAbsorbGraph": [
+    "Endpoint.ForestApplications",
+    "Endpoint.PaletteFloorAbsorb",
+    "Endpoint.PaletteFloorRare"
+  ],
+  "Endpoint.PaletteFloorAll": [
+    "ColoringFiveQuarters.StarOperators",
+    "Endpoint.PaletteFloorWeighted",
+    "Endpoint.PaletteWeightsApplication",
+    "Endpoint.PaletteWeightsGraphTotal"
+  ],
+  "Endpoint.PaletteFloorAttach": [
+    "Endpoint.PaletteFloorAttachFlow",
+    "Endpoint.PaletteFloorAttachSum",
+    "Endpoint.PaletteFloorAttachTransfer",
+    "Endpoint.PaletteFloorGraph"
+  ],
+  "Endpoint.PaletteFloorAttachChange": [
+    "Endpoint.PaletteFloorAttachDefs"
+  ],
+  "Endpoint.PaletteFloorAttachCount": [
+    "Endpoint.PaletteFloorAttachCountCore",
+    "Endpoint.PaletteFloorAttachDefs"
+  ],
+  "Endpoint.PaletteFloorAttachCountCore": [
+    "Endpoint.PaletteFloorBoundary"
+  ],
+  "Endpoint.PaletteFloorAttachDefs": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteFloorMean"
+  ],
+  "Endpoint.PaletteFloorAttachFlow": [
+    "Endpoint.PaletteFloorAttachChange",
+    "Endpoint.PaletteFloorAttachCount"
+  ],
+  "Endpoint.PaletteFloorAttachSum": [
+    "Endpoint.PaletteFloorAttachTransfer",
+    "Endpoint.PaletteFloorGeometry"
+  ],
+  "Endpoint.PaletteFloorAttachTransfer": [
+    "Endpoint.OrderProjection",
+    "Endpoint.PaletteFloorRare",
+    "Endpoint.PaletteWeightsApplication"
+  ],
+  "Endpoint.PaletteFloorAux": [
+    "Endpoint.GeometryLow"
+  ],
+  "Endpoint.PaletteFloorBoundary": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.PaletteFloorBudget": [
+    "Endpoint.PaletteFloorParameters"
+  ],
+  "Endpoint.PaletteFloorCoarse": [
+    "Endpoint.PaletteFloorBudget",
+    "Endpoint.PaletteFloorIncoming",
+    "Endpoint.PaletteFloorReturn"
+  ],
+  "Endpoint.PaletteFloorCover": [
+    "Endpoint.PaletteFloorLow",
+    "Endpoint.PaletteFloorNormalization"
+  ],
+  "Endpoint.PaletteFloorEdge": [
+    "Endpoint.PaletteWeightsGraphBudget"
+  ],
+  "Endpoint.PaletteFloorGeometry": [
+    "Endpoint.PaletteFloorTotals",
+    "Endpoint.PaletteTwoHopPartition"
+  ],
+  "Endpoint.PaletteFloorGraph": [
+    "Endpoint.PaletteFloorGeometry",
+    "Endpoint.PaletteFloorParameters"
+  ],
+  "Endpoint.PaletteFloorHigh": [
+    "Endpoint.PaletteFloorBoundary",
+    "Endpoint.PaletteFloorRare"
+  ],
+  "Endpoint.PaletteFloorIncoming": [
+    "Endpoint.PaletteFloorGraph",
+    "Endpoint.PaletteFloorIncomingAggregate"
+  ],
+  "Endpoint.PaletteFloorIncomingAggregate": [
+    "Endpoint.PaletteFloorIncomingAlgebra",
+    "Endpoint.PaletteFloorIncomingBad",
+    "Endpoint.PaletteFloorIncomingGroup",
+    "Endpoint.PaletteFloorIncomingLargeSum",
+    "Endpoint.PaletteFloorIncomingPair",
+    "Endpoint.PaletteFloorIncomingRate"
+  ],
+  "Endpoint.PaletteFloorIncomingAlgebra": [
+    "Endpoint.PaletteFloorIncomingLargeDefs"
+  ],
+  "Endpoint.PaletteFloorIncomingBad": [
+    "Endpoint.PaletteFloorIncomingBadClass",
+    "Endpoint.PaletteFloorIncomingBadTransfer"
+  ],
+  "Endpoint.PaletteFloorIncomingBadBoard": [
+    "Endpoint.PaletteFloorIncomingBadDefs",
+    "Endpoint.PaletteTiltAverage"
+  ],
+  "Endpoint.PaletteFloorIncomingBadClass": [
+    "Endpoint.PaletteFloorIncomingBadClassPrice"
+  ],
+  "Endpoint.PaletteFloorIncomingBadClassMean": [
+    "Endpoint.PaletteTiltAverage",
+    "Endpoint.SupportRelease"
+  ],
+  "Endpoint.PaletteFloorIncomingBadClassPrice": [
+    "Endpoint.PaletteFloorIncomingBadClassMean",
+    "Endpoint.PaletteFloorIncomingBadClassRelease"
+  ],
+  "Endpoint.PaletteFloorIncomingBadClassRelease": [
+    "Endpoint.PaletteTiltAverage",
+    "Endpoint.SupportReleaseInverse"
+  ],
+  "Endpoint.PaletteFloorIncomingBadDefs": [
+    "Endpoint.PaletteFloorRare",
+    "Endpoint.PaletteWeightsPhi"
+  ],
+  "Endpoint.PaletteFloorIncomingBadTilt": [
+    "Endpoint.PaletteFloorIncomingBadBoard",
+    "Endpoint.PaletteFloorNormalization"
+  ],
+  "Endpoint.PaletteFloorIncomingBadTransfer": [
+    "Endpoint.PaletteFloorIncomingBadTilt"
+  ],
+  "Endpoint.PaletteFloorIncomingCheap": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteFloorNormalization",
+    "Endpoint.PaletteTwoHopFlow"
+  ],
+  "Endpoint.PaletteFloorIncomingCollision": [
+    "Endpoint.PaletteFloorIncomingCollisionSum",
+    "Endpoint.PaletteFloorNormalization"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionCount": [
+    "Endpoint.PaletteFloorIncomingCollisionDefinitions"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionDefinitions": [
+    "Endpoint.PaletteTwoHopFlow"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionFlow": [
+    "Endpoint.PaletteFloorIncomingCollisionDefinitions"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionPair": [
+    "Endpoint.PaletteFloorIncomingCollisionFlow",
+    "Endpoint.PaletteFloorIncomingCollisionRepeat"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionRepeat": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteFloorIncomingCollisionDefinitions"
+  ],
+  "Endpoint.PaletteFloorIncomingCollisionSum": [
+    "Endpoint.PaletteFloorIncomingCollisionCount",
+    "Endpoint.PaletteFloorIncomingCollisionPair"
+  ],
+  "Endpoint.PaletteFloorIncomingEnergy": [
+    "Endpoint.PaletteFloorAbsorbGraph"
+  ],
+  "Endpoint.PaletteFloorIncomingGroup": [
+    "Endpoint.PaletteFloorIncomingLargeSumCore"
+  ],
+  "Endpoint.PaletteFloorIncomingHeavy": [
+    "Endpoint.PaletteFloorIncomingHeavyBound",
+    "Endpoint.PaletteFloorIncomingLightTransfer"
+  ],
+  "Endpoint.PaletteFloorIncomingHeavyBound": [
+    "Endpoint.PaletteFloorIncomingHeavyDefs"
+  ],
+  "Endpoint.PaletteFloorIncomingHeavyDefs": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteFloorIncomingHeavyMaps",
+    "Endpoint.PaletteFloorRare"
+  ],
+  "Endpoint.PaletteFloorIncomingHeavyMaps": [
+    "Endpoint.PaletteHeavyChoices",
+    "Endpoint.SupportReleaseInverse"
+  ],
+  "Endpoint.PaletteFloorIncomingLarge": [
+    "Endpoint.PaletteFloorIncomingLargeCount"
+  ],
+  "Endpoint.PaletteFloorIncomingLargeCount": [
+    "Endpoint.PaletteFloorIncomingLargeDefs",
+    "Endpoint.PaletteFloorIncomingSmallCount"
+  ],
+  "Endpoint.PaletteFloorIncomingLargeDefs": [
+    "Endpoint.PaletteFloorTotals"
+  ],
+  "Endpoint.PaletteFloorIncomingLargeSum": [
+    "Endpoint.PaletteFloorIncomingCollision",
+    "Endpoint.PaletteFloorIncomingLargeSumCore"
+  ],
+  "Endpoint.PaletteFloorIncomingLargeSumCore": [
+    "Endpoint.PaletteFloorIncomingLarge",
+    "Endpoint.PaletteFloorIncomingSum"
+  ],
+  "Endpoint.PaletteFloorIncomingLight": [
+    "Endpoint.PaletteFloorIncomingLightDefect"
+  ],
+  "Endpoint.PaletteFloorIncomingLightCount": [
+    "Endpoint.PaletteSwap"
+  ],
+  "Endpoint.PaletteFloorIncomingLightDefect": [
+    "Endpoint.PaletteFloorIncomingLightCount",
+    "Endpoint.PaletteFloorIncomingLightTransfer"
+  ],
+  "Endpoint.PaletteFloorIncomingLightTransfer": [
+    "Endpoint.PaletteFloorNormalization"
+  ],
+  "Endpoint.PaletteFloorIncomingPair": [
+    "Endpoint.PaletteFloorIncomingHeavy",
+    "Endpoint.PaletteFloorIncomingLight",
+    "Endpoint.PaletteFloorIncomingPairCases"
+  ],
+  "Endpoint.PaletteFloorIncomingPairCases": [
+    "Endpoint.PaletteFloorIncomingBadDefs",
+    "Endpoint.PaletteFloorIncomingCheap",
+    "Endpoint.PaletteFloorIncomingHeavyDefs",
+    "Endpoint.PaletteFloorIncomingLargeDefs",
+    "Endpoint.PaletteFloorIncomingSmall"
+  ],
+  "Endpoint.PaletteFloorIncomingRate": [
+    "Endpoint.PaletteFloorGeometry",
+    "Endpoint.PaletteFloorIncomingSum"
+  ],
+  "Endpoint.PaletteFloorIncomingSmall": [
+    "Endpoint.PaletteFloorIncomingSmallVacancies"
+  ],
+  "Endpoint.PaletteFloorIncomingSmallCount": [
+    "Endpoint.PaletteFloorRare"
+  ],
+  "Endpoint.PaletteFloorIncomingSmallVacancies": [
+    "Endpoint.PaletteFloorIncomingSmallCount",
+    "Endpoint.PaletteFloorTotals"
+  ],
+  "Endpoint.PaletteFloorIncomingSum": [
+    "Endpoint.PaletteFloorIncomingEnergy",
+    "Endpoint.PaletteFloorRepeatCount"
+  ],
+  "Endpoint.PaletteFloorLow": [
+    "ColoringFiveQuarters.StarOperators",
+    "Endpoint.PaletteFloorEdge",
+    "Endpoint.PaletteWeights"
+  ],
+  "Endpoint.PaletteFloorMean": [
+    "Endpoint.PaletteFloorNormalization"
+  ],
+  "Endpoint.PaletteFloorNormalization": [
+    "Endpoint.PaletteFloorAbsorbGraph",
+    "Endpoint.PaletteFloorAll",
+    "Endpoint.PaletteFloorEdge",
+    "Endpoint.PaletteWeights"
+  ],
+  "Endpoint.PaletteFloorParameters": [
+    "Endpoint.PaletteFloorPaths"
+  ],
+  "Endpoint.PaletteFloorPaths": [
+    "Endpoint.OrderProjection",
+    "Endpoint.PaletteFloorTotals",
+    "Endpoint.PaletteTwoHopPartition"
+  ],
+  "Endpoint.PaletteFloorRare": [
+    "Endpoint.LinkExterior",
+    "Endpoint.ReleaseRare"
+  ],
+  "Endpoint.PaletteFloorRedrawPair": [
+    "Endpoint.PaletteFloorRedrawTarget",
+    "Endpoint.PaletteFloorTotals",
+    "Endpoint.PaletteTwoHopFlow"
+  ],
+  "Endpoint.PaletteFloorRedrawTarget": [
+    "ColoringFiveQuarters.Consequences",
+    "Endpoint.LinkDefects"
+  ],
+  "Endpoint.PaletteFloorRepeat": [
+    "Endpoint.PaletteFloorRedrawPair",
+    "Endpoint.PaletteFloorRepeatCount"
+  ],
+  "Endpoint.PaletteFloorRepeatCount": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteFloorTotals"
+  ],
+  "Endpoint.PaletteFloorReturn": [
+    "Endpoint.PaletteFloorAttach",
+    "Endpoint.PaletteFloorRepeat"
+  ],
+  "Endpoint.PaletteFloorSplit": [
+    "Endpoint.PaletteFloorCoarse",
+    "Endpoint.PaletteFloorStrong"
+  ],
+  "Endpoint.PaletteFloorSplitAux": [
+    "Endpoint.PaletteFloorAux",
+    "Endpoint.PaletteFloorSplit"
+  ],
+  "Endpoint.PaletteFloorStrong": [
+    "Endpoint.PaletteFloorAttachFlow",
+    "Endpoint.PaletteFloorStrongSum"
+  ],
+  "Endpoint.PaletteFloorStrongSum": [
+    "Endpoint.PaletteFloorAttachSum"
+  ],
+  "Endpoint.PaletteFloorTotals": [
+    "Endpoint.PaletteFloorCover",
+    "Endpoint.PaletteFloorMean"
+  ],
+  "Endpoint.PaletteFloorTwoScales": [
+    "Endpoint.PaletteFloorSplitAux"
+  ],
+  "Endpoint.PaletteFloorWeighted": [
+    "Endpoint.PaletteFloorHigh",
+    "Endpoint.PaletteWeightsPhi"
+  ],
+  "Endpoint.PaletteHeavyChoices": [
+    "Endpoint.SupportReleaseImages"
+  ],
+  "Endpoint.PaletteSum": [
+    "Endpoint.TripleSpare"
+  ],
+  "Endpoint.PaletteSwap": [
+    "Endpoint.ReleaseChoices",
+    "Endpoint.ReleaseSwitch"
+  ],
+  "Endpoint.PaletteTiltAverage": [
+    "Endpoint.ReleaseRare"
+  ],
+  "Endpoint.PaletteTwoHop": [
+    "Endpoint.PaletteTwoHopCancel",
+    "Endpoint.PaletteTwoHopDegree",
+    "Endpoint.PaletteTwoHopDirect",
+    "Endpoint.PaletteTwoHopIndirect"
+  ],
+  "Endpoint.PaletteTwoHopBounds": [
+    "Endpoint.Geometry",
+    "Endpoint.PaletteTwoHopCount"
+  ],
+  "Endpoint.PaletteTwoHopCancel": [
+    "Endpoint.PaletteTwoHopBounds",
+    "Endpoint.PaletteTwoHopSymmetry"
+  ],
+  "Endpoint.PaletteTwoHopCount": [
+    "Endpoint.PaletteTwoHopDefs"
+  ],
+  "Endpoint.PaletteTwoHopDefs": [
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.PaletteTwoHopDegree": [
+    "Endpoint.PaletteTwoHopCount"
+  ],
+  "Endpoint.PaletteTwoHopDirect": [
+    "Endpoint.LinkDefects",
+    "Endpoint.PaletteTwoHopDefs",
+    "Endpoint.PaletteTwoHopFlow"
+  ],
+  "Endpoint.PaletteTwoHopFlow": [
+    "ColoringFiveQuarters.StarOperators",
+    "Endpoint.Pinning"
+  ],
+  "Endpoint.PaletteTwoHopIndirect": [
+    "Endpoint.PaletteTwoHopIndirectLocal",
+    "Endpoint.PaletteTwoHopIndirectSum"
+  ],
+  "Endpoint.PaletteTwoHopIndirectLocal": [
+    "Endpoint.PaletteTwoHopCount",
+    "Endpoint.PaletteTwoHopFlow"
+  ],
+  "Endpoint.PaletteTwoHopIndirectSum": [
+    "Endpoint.PaletteTwoHopDefs"
+  ],
+  "Endpoint.PaletteTwoHopNormalized": [
+    "Endpoint.PaletteFloorAbsorbGraph",
+    "Endpoint.PaletteTwoHop"
+  ],
+  "Endpoint.PaletteTwoHopOutside": [
+    "Endpoint.Geometry",
+    "Endpoint.PaletteTwoHopDegree",
+    "Endpoint.PaletteWeightsGraphBudget"
+  ],
+  "Endpoint.PaletteTwoHopPartition": [
+    "Endpoint.PaletteTwoHopNormalized",
+    "Endpoint.PaletteTwoHopOutside"
+  ],
+  "Endpoint.PaletteTwoHopSymmetry": [
+    "Endpoint.PaletteTwoHopDefs"
+  ],
+  "Endpoint.PaletteWeights": [
+    "Endpoint.PaletteWeightsGraphBudget",
+    "Endpoint.PaletteWeightsMain"
+  ],
+  "Endpoint.PaletteWeightsApplication": [
+    "Endpoint.PaletteWeightsGraphRow",
+    "Endpoint.PaletteWeightsPhi",
+    "Endpoint.PaletteWeightsSensitivity"
+  ],
+  "Endpoint.PaletteWeightsCore": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.PaletteWeightsFixed": [
+    "Endpoint.PaletteWeightsCore"
+  ],
+  "Endpoint.PaletteWeightsGraph": [
+    "Endpoint.PaletteWeightsCore",
+    "Endpoint.PaletteWeightsGraphRow"
+  ],
+  "Endpoint.PaletteWeightsGraphBudget": [
+    "Endpoint.PaletteWeightsApplication",
+    "Endpoint.PaletteWeightsGraphScalar",
+    "Endpoint.PaletteWeightsGraphTotal",
+    "Endpoint.PaletteWeightsSum"
+  ],
+  "Endpoint.PaletteWeightsGraphDefs": [
+    "Endpoint.PaletteFloorBoundary"
+  ],
+  "Endpoint.PaletteWeightsGraphRow": [
+    "Endpoint.PaletteWeightsGraphDefs"
+  ],
+  "Endpoint.PaletteWeightsGraphScalar": [
+    "Endpoint.PaletteWeightsFixed"
+  ],
+  "Endpoint.PaletteWeightsGraphTotal": [
+    "Endpoint.PaletteWeightsGraph"
+  ],
+  "Endpoint.PaletteWeightsMain": [
+    "Endpoint.PaletteWeightsApplication",
+    "Endpoint.PaletteWeightsGraphTotal"
+  ],
+  "Endpoint.PaletteWeightsPhi": [
+    "Endpoint.Hamming"
+  ],
+  "Endpoint.PaletteWeightsSensitivity": [
+    "Endpoint.PaletteWeightsFixed"
+  ],
+  "Endpoint.PaletteWeightsSum": [
+    "Endpoint.PaletteWeightsGraphDefs"
+  ],
+  "Endpoint.Perturb": [
+    "Endpoint.Pair"
+  ],
+  "Endpoint.PinLaw": [
+    "Endpoint.PinLawKernel",
+    "Endpoint.PinLawLists"
+  ],
+  "Endpoint.PinLawDefs": [
+    "Endpoint.TruePin"
+  ],
+  "Endpoint.PinLawKernel": [
+    "Endpoint.PinLawDefs",
+    "Endpoint.PinLawWeight"
+  ],
+  "Endpoint.PinLawLists": [
+    "Endpoint.ForestApplications",
+    "Endpoint.PinLawDefs"
+  ],
+  "Endpoint.PinLawProfile": [
+    "Endpoint.PinLaw",
+    "Endpoint.SpareTailAccepted"
+  ],
+  "Endpoint.PinLawProject": [
+    "Endpoint.HistoryLossAppend"
+  ],
+  "Endpoint.PinLawWeight": [
+    "Endpoint.TruePin"
+  ],
+  "Endpoint.Pinning": [
+    "ColoringFiveQuarters.Consequences",
+    "Endpoint.Potential"
+  ],
+  "Endpoint.Potential": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.Recurrence": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.Reduction": [
+    "Endpoint.Assembly",
+    "Endpoint.Recurrence",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.Release": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ReleaseChoices": [
+    "Endpoint.Release"
+  ],
+  "Endpoint.ReleaseMultiplicity": [
+    "Endpoint.ReleaseChoices"
+  ],
+  "Endpoint.ReleaseRare": [
+    "Endpoint.ReleaseRareInverse"
+  ],
+  "Endpoint.ReleaseRareCount": [
+    "Endpoint.ReleaseSwitch"
+  ],
+  "Endpoint.ReleaseRareInverse": [
+    "Endpoint.ReleaseRareCount"
+  ],
+  "Endpoint.ReleaseSwitch": [
+    "Endpoint.ReleaseChoices"
+  ],
+  "Endpoint.ReportLaw": [
+    "Endpoint.Erasure",
+    "Endpoint.Reports"
+  ],
+  "Endpoint.Reports": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.RevealBudget": [
+    "Endpoint.ScheduleParams"
+  ],
+  "Endpoint.RevealGeometry": [
+    "Endpoint.PaletteFloor",
+    "Endpoint.UniformReveal"
+  ],
+  "Endpoint.RootLists": [
+    "Endpoint.RootListsConnectivity",
+    "Endpoint.SectorInduct",
+    "Endpoint.TreeColors"
+  ],
+  "Endpoint.RootListsConnectivity": [
+    "Endpoint.Tree"
+  ],
+  "Endpoint.RouteAssembler": [
+    "Endpoint.External.RouteConcrete",
+    "Endpoint.RouteLocal"
+  ],
+  "Endpoint.RouteCriterion": [
+    "Endpoint.External.CompressionRelease",
+    "Endpoint.SweepDiscoveryBudget",
+    "Endpoint.SweepFinal",
+    "Endpoint.TerminalPrices",
+    "Endpoint.VisitPrices"
+  ],
+  "Endpoint.RouteLift": [
+    "Endpoint.Routing"
+  ],
+  "Endpoint.RouteLikelihood": [
+    "Endpoint.ReportLaw"
+  ],
+  "Endpoint.RouteLocal": [
+    "Endpoint.External.RouteProbabilitySetup",
+    "Endpoint.RouteTerminal"
+  ],
+  "Endpoint.RoutePreimage": [
+    "Endpoint.RouteLift"
+  ],
+  "Endpoint.RoutePrices": [
+    "Endpoint.External.RouteConcrete",
+    "Endpoint.TerminalMeeting"
+  ],
+  "Endpoint.RouteSizes": [
+    "Endpoint.External.RouteConcrete"
+  ],
+  "Endpoint.RouteTerminal": [
+    "Endpoint.RoutePreimage",
+    "Endpoint.Terminal"
+  ],
+  "Endpoint.Routing": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.ScheduleParams": [
+    "Endpoint.ConcreteLocal",
+    "Endpoint.ScheduleParamsCore"
+  ],
+  "Endpoint.ScheduleParamsCore": [],
+  "Endpoint.ScheduleParamsEmpty": [
+    "Endpoint.SpareTail"
+  ],
+  "Endpoint.ScoreCost": [
+    "Endpoint.Masks"
+  ],
+  "Endpoint.ScoreDiff": [
+    "Endpoint.Insertion",
+    "Endpoint.ScoreCost"
+  ],
+  "Endpoint.ScoreDiffMask": [
+    "Endpoint.JointReportParent",
+    "Endpoint.ScoreDiff"
+  ],
+  "Endpoint.ScoreExceptional": [
+    "Endpoint.Masks"
+  ],
+  "Endpoint.ScoreParent": [
+    "Endpoint.JointReportParent",
+    "Endpoint.ScoreCost"
+  ],
+  "Endpoint.ScoreSlots": [
+    "Endpoint.Thinning",
+    "Endpoint.Tree"
+  ],
+  "Endpoint.ScoreSlotsPair": [
+    "Endpoint.ScoreSlots"
+  ],
+  "Endpoint.Sector": [
+    "Endpoint.PairBasis",
+    "Endpoint.TripleSpare"
+  ],
+  "Endpoint.SectorGraph": [
+    "Endpoint.Extensions"
+  ],
+  "Endpoint.SectorInduct": [
+    "Endpoint.LeafEnergy",
+    "Endpoint.SectorInductCore"
+  ],
+  "Endpoint.SectorInductCore": [
+    "Endpoint.EnergyReduction"
+  ],
+  "Endpoint.SectorLimit": [
+    "Endpoint.Perturb",
+    "Endpoint.Sector"
+  ],
+  "Endpoint.SectorModes": [
+    "Endpoint.SectorGraph",
+    "Endpoint.SimpleModes"
+  ],
+  "Endpoint.SectorStep": [
+    "Endpoint.Deplete",
+    "Endpoint.PairSum",
+    "Endpoint.SectorLimit",
+    "Endpoint.SingleFrame"
+  ],
+  "Endpoint.SectorSum": [
+    "Endpoint.Deplete",
+    "Endpoint.PairSum",
+    "Endpoint.SectorLimit"
+  ],
+  "Endpoint.SeparateInputs": [
+    "Endpoint.LastReduction"
+  ],
+  "Endpoint.SimpleModes": [
+    "Endpoint.MultiWalsh",
+    "Endpoint.Pair"
+  ],
+  "Endpoint.SingleFrame": [
+    "Endpoint.BitProjection",
+    "Endpoint.Sector"
+  ],
+  "Endpoint.SpareLimit": [
+    "Endpoint.Pair",
+    "Endpoint.Perturb"
+  ],
+  "Endpoint.SpareTail": [
+    "Endpoint.SpareTailAcceptedRetention",
+    "Endpoint.SpareTailBound"
+  ],
+  "Endpoint.SpareTailAccepted": [
+    "Endpoint.ForestApplications",
+    "Endpoint.HistoryLossTerminal",
+    "Endpoint.OrderCurvature",
+    "Endpoint.SpareTailCap"
+  ],
+  "Endpoint.SpareTailAcceptedRetention": [
+    "Endpoint.SpareTailAccepted"
+  ],
+  "Endpoint.SpareTailAvail": [
+    "Endpoint.OrderMarkedTail",
+    "Endpoint.SpareTailPool"
+  ],
+  "Endpoint.SpareTailAverage": [
+    "Endpoint.SpareTailDrop"
+  ],
+  "Endpoint.SpareTailBound": [
+    "Endpoint.SpareTailAverage",
+    "Endpoint.SpareTailCombine"
+  ],
+  "Endpoint.SpareTailCap": [
+    "Endpoint.OrderMarkedTail",
+    "Endpoint.SpareTailSuccessStep"
+  ],
+  "Endpoint.SpareTailCombine": [
+    "Endpoint.SpareTailCap",
+    "Endpoint.SpareTailJensen"
+  ],
+  "Endpoint.SpareTailDrop": [
+    "Endpoint.SpareTailAvail",
+    "Endpoint.SpareTailSlot"
+  ],
+  "Endpoint.SpareTailJensen": [
+    "Endpoint.HistoryLossMoment",
+    "Endpoint.OrderProjection"
+  ],
+  "Endpoint.SpareTailPool": [
+    "Endpoint.HistorySpare",
+    "Endpoint.SpareTailStep"
+  ],
+  "Endpoint.SpareTailSlot": [
+    "Endpoint.SpareTailSlotRaw"
+  ],
+  "Endpoint.SpareTailSlotRaw": [
+    "Endpoint.HistoryState"
+  ],
+  "Endpoint.SpareTailStep": [
+    "Endpoint.HistoryLossAppend"
+  ],
+  "Endpoint.SpareTailSuccess": [
+    "Endpoint.HistorySpare"
+  ],
+  "Endpoint.SpareTailSuccessStep": [
+    "Endpoint.SpareTailPool",
+    "Endpoint.SpareTailSuccess"
+  ],
+  "Endpoint.Statement": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "Endpoint.Support": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.SupportBroad": [
+    "Endpoint.SupportMean"
+  ],
+  "Endpoint.SupportMean": [
+    "Endpoint.Support"
+  ],
+  "Endpoint.SupportRelease": [
+    "Endpoint.ReleaseRare",
+    "Endpoint.SupportBroad",
+    "Endpoint.SupportReleaseInverse"
+  ],
+  "Endpoint.SupportReleaseChoices": [
+    "Endpoint.ReleaseSwitch"
+  ],
+  "Endpoint.SupportReleaseExact": [
+    "Endpoint.SupportRelease"
+  ],
+  "Endpoint.SupportReleaseImages": [
+    "Endpoint.SupportReleaseChoices"
+  ],
+  "Endpoint.SupportReleaseInverse": [
+    "Endpoint.SupportReleaseImages"
+  ],
+  "Endpoint.SweepBad": [
+    "Endpoint.External.JointSupportBad",
+    "Endpoint.SweepBadCore"
+  ],
+  "Endpoint.SweepBadBudget": [
+    "Endpoint.FineApplicationBound",
+    "Endpoint.SweepClose",
+    "Endpoint.SweepUnion"
+  ],
+  "Endpoint.SweepBadCore": [
+    "Endpoint.LastInputs",
+    "Endpoint.SweepBadBudget"
+  ],
+  "Endpoint.SweepClose": [
+    "Endpoint.PaletteFloorTwoScales",
+    "Endpoint.SweepCloseBound"
+  ],
+  "Endpoint.SweepCloseBound": [
+    "Endpoint.ForestApplications",
+    "Endpoint.SweepCloseRounds"
+  ],
+  "Endpoint.SweepCloseNumerics": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.SweepCloseRounds": [
+    "Endpoint.SweepCloseNumerics",
+    "Endpoint.SweepContractTime"
+  ],
+  "Endpoint.SweepContractTime": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.SweepDiscovery": [
+    "Endpoint.External.DiscoveryTail",
+    "Endpoint.External.JointSupportFinal",
+    "Endpoint.SweepDiscoveryWeight"
+  ],
+  "Endpoint.SweepDiscoveryBudget": [
+    "Endpoint.ActualExploreSweep",
+    "Endpoint.ActualScales",
+    "Endpoint.SweepBad",
+    "Endpoint.SweepDiscoveryBudgetCut",
+    "Endpoint.SweepFinalTail"
+  ],
+  "Endpoint.SweepDiscoveryBudgetCut": [
+    "Endpoint.ExploreTreeUnionScale",
+    "Endpoint.External.DiscoveryConstants"
+  ],
+  "Endpoint.SweepDiscoveryWeight": [
+    "Endpoint.External.DiscoveryMoment",
+    "Endpoint.External.JointSupportWeight"
+  ],
+  "Endpoint.SweepFinal": [
+    "Endpoint.SweepBad",
+    "Endpoint.SweepFinalCore"
+  ],
+  "Endpoint.SweepFinalCore": [
+    "Endpoint.SeparateInputs",
+    "Endpoint.SweepBadCore"
+  ],
+  "Endpoint.SweepFinalTail": [
+    "Endpoint.SweepFinalCore"
+  ],
+  "Endpoint.SweepFine": [
+    "Endpoint.External.FineGeometry",
+    "Endpoint.PaletteFloor"
+  ],
+  "Endpoint.SweepUnion": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.Terminal": [
+    "Endpoint.Reduction",
+    "Endpoint.Routing"
+  ],
+  "Endpoint.TerminalActual": [
+    "Endpoint.TerminalConditional",
+    "Endpoint.TerminalForestPins",
+    "Endpoint.TerminalOutcome"
+  ],
+  "Endpoint.TerminalConditional": [
+    "Endpoint.TerminalJoint"
+  ],
+  "Endpoint.TerminalDecode": [
+    "Endpoint.External.RouteConcrete",
+    "Endpoint.TerminalDecodeEdge",
+    "Endpoint.TerminalReplace"
+  ],
+  "Endpoint.TerminalDecodeEdge": [
+    "Endpoint.TerminalDecodePair"
+  ],
+  "Endpoint.TerminalDecodePair": [
+    "Endpoint.External.RouteDefs",
+    "Endpoint.TerminalForest"
+  ],
+  "Endpoint.TerminalForest": [
+    "Endpoint.TerminalForestCount",
+    "Endpoint.TerminalForestEdges"
+  ],
+  "Endpoint.TerminalForestCore": [
+    "Endpoint.ForestApplications",
+    "Endpoint.RouteTerminal"
+  ],
+  "Endpoint.TerminalForestCount": [
+    "Endpoint.Tree"
+  ],
+  "Endpoint.TerminalForestEdges": [
+    "Endpoint.TerminalForestCore"
+  ],
+  "Endpoint.TerminalForestPins": [
+    "Endpoint.PinLawLists",
+    "Endpoint.PinLawProfile",
+    "Endpoint.TerminalForest"
+  ],
+  "Endpoint.TerminalIndex": [
+    "Endpoint.Terminal"
+  ],
+  "Endpoint.TerminalJoint": [
+    "Endpoint.FrameEquiv",
+    "Endpoint.PinLawProfile",
+    "Endpoint.PinLawProject",
+    "Endpoint.TerminalSupport"
+  ],
+  "Endpoint.TerminalMeeting": [
+    "Endpoint.External.RouteApplication",
+    "Endpoint.TerminalActual",
+    "Endpoint.TerminalPrices"
+  ],
+  "Endpoint.TerminalOutcome": [
+    "Endpoint.RouteTerminal",
+    "Endpoint.TerminalIndex"
+  ],
+  "Endpoint.TerminalPrices": [
+    "Endpoint.External.Block"
+  ],
+  "Endpoint.TerminalReplace": [
+    "Endpoint.TerminalActual"
+  ],
+  "Endpoint.TerminalSupport": [
+    "Endpoint.TerminalIndex"
+  ],
+  "Endpoint.Thinning": [
+    "Endpoint.ReportLaw"
+  ],
+  "Endpoint.ThinningExpect": [
+    "Endpoint.ThinningExpectCard",
+    "Endpoint.ThinningExpectIntegral",
+    "Endpoint.ThinningMomentPair"
+  ],
+  "Endpoint.ThinningExpectCapped": [
+    "Endpoint.ThinningExpect",
+    "Endpoint.ThinningExpectSurvival"
+  ],
+  "Endpoint.ThinningExpectCard": [
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.ThinningExpectCommon": [
+    "Endpoint.ThinningExpectCapped"
+  ],
+  "Endpoint.ThinningExpectIntegral": [
+    "Endpoint.ThinningMomentPairDefs"
+  ],
+  "Endpoint.ThinningExpectSurvival": [
+    "Endpoint.ThinningExpectCard"
+  ],
+  "Endpoint.ThinningMoment": [
+    "Endpoint.ThinningMomentLip",
+    "Endpoint.ThinningMomentTruncate"
+  ],
+  "Endpoint.ThinningMomentBound": [
+    "Endpoint.ThinningMomentStep"
+  ],
+  "Endpoint.ThinningMomentLip": [
+    "Endpoint.ThinningMomentLipBound",
+    "Endpoint.ThinningMomentPair"
+  ],
+  "Endpoint.ThinningMomentLipBound": [
+    "Endpoint.ThinningMomentLipIntegral"
+  ],
+  "Endpoint.ThinningMomentLipIntegral": [
+    "Endpoint.ThinningMomentPairDefs"
+  ],
+  "Endpoint.ThinningMomentPair": [
+    "Endpoint.ThinningMomentPairDefs"
+  ],
+  "Endpoint.ThinningMomentPairDefs": [
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.ThinningMomentStep": [
+    "Endpoint.Thinning"
+  ],
+  "Endpoint.ThinningMomentTruncate": [
+    "Endpoint.ThinningMomentBound"
+  ],
+  "Endpoint.Transport": [
+    "Endpoint.Forest"
+  ],
+  "Endpoint.Tree": [
+    "Endpoint.Diagonal",
+    "Endpoint.Forest"
+  ],
+  "Endpoint.TreeBudget": [
+    "Endpoint.TreeBudgetEight",
+    "Endpoint.TreeBudgetEstSlope"
+  ],
+  "Endpoint.TreeBudgetConstants": [
+    "Endpoint.TreeBudgetEstScalar",
+    "Endpoint.TreeBudgetParent",
+    "Endpoint.TreeBudgetResidual"
+  ],
+  "Endpoint.TreeBudgetCost": [
+    "Endpoint.TreeBudgetPoint"
+  ],
+  "Endpoint.TreeBudgetDelta": [
+    "Endpoint.ScoreParent"
+  ],
+  "Endpoint.TreeBudgetEight": [
+    "Endpoint.TreeBudgetConstants"
+  ],
+  "Endpoint.TreeBudgetEst": [
+    "Endpoint.TreeBudgetEstCore"
+  ],
+  "Endpoint.TreeBudgetEstCore": [
+    "Endpoint.HistoryCovMaskLocal",
+    "Endpoint.ScoreSlotsPair",
+    "Endpoint.TreeBudgetMoves"
+  ],
+  "Endpoint.TreeBudgetEstRestricted": [
+    "Endpoint.ThinningMomentLip"
+  ],
+  "Endpoint.TreeBudgetEstScalar": [
+    "Endpoint.ScoreCost"
+  ],
+  "Endpoint.TreeBudgetEstSlope": [
+    "Endpoint.DrawEstimateRaw",
+    "Endpoint.TreeBudgetEst",
+    "Endpoint.TreeBudgetEstRestricted",
+    "Endpoint.TreeBudgetEstScalar"
+  ],
+  "Endpoint.TreeBudgetEvent": [
+    "Endpoint.HistoryCov",
+    "Endpoint.ScoreSlots",
+    "Endpoint.TreeBudgetCost",
+    "Endpoint.TreeBudgetLift",
+    "Endpoint.TreeBudgetMoves"
+  ],
+  "Endpoint.TreeBudgetLift": [
+    "Endpoint.HistoryLossAppend",
+    "Endpoint.HistoryLossStep"
+  ],
+  "Endpoint.TreeBudgetMoves": [
+    "Endpoint.TreeBudgetMovesCount",
+    "Endpoint.TreeBudgetMovesLaw"
+  ],
+  "Endpoint.TreeBudgetMovesCount": [
+    "Endpoint.OrderForest"
+  ],
+  "Endpoint.TreeBudgetMovesLaw": [
+    "Endpoint.HistoryCovTree",
+    "Endpoint.ScoreDiffMask"
+  ],
+  "Endpoint.TreeBudgetParent": [
+    "Endpoint.TreeBudgetEvent"
+  ],
+  "Endpoint.TreeBudgetPoint": [
+    "Endpoint.TreeBudgetDelta",
+    "Endpoint.TreeBudgetRawBridge"
+  ],
+  "Endpoint.TreeBudgetRaw": [
+    "Endpoint.ScoreDiffMask"
+  ],
+  "Endpoint.TreeBudgetRawBridge": [
+    "Endpoint.TreeBudgetRaw"
+  ],
+  "Endpoint.TreeBudgetResidual": [
+    "Endpoint.DrawEstimate"
+  ],
+  "Endpoint.TreeColors": [
+    "Endpoint.Tree"
+  ],
+  "Endpoint.TripleReduction": [
+    "Endpoint.Concrete",
+    "Endpoint.Disjoint",
+    "Endpoint.SectorStep",
+    "Endpoint.SectorSum",
+    "Endpoint.SpareLimit"
+  ],
+  "Endpoint.TripleSpare": [
+    "Endpoint.Cubes"
+  ],
+  "Endpoint.TruePin": [
+    "Endpoint.Recurrence",
+    "Endpoint.TreeColors"
+  ],
+  "Endpoint.TwoLeaf": [
+    "Endpoint.LeafEnergyTransfer",
+    "Endpoint.SectorInductCore",
+    "Endpoint.TwoLeafCharge",
+    "Endpoint.TwoLeafOperator",
+    "Endpoint.TwoLeafPin"
+  ],
+  "Endpoint.TwoLeafActions": [
+    "Endpoint.LeafEnergyOperator",
+    "Endpoint.TwoLeafGraph"
+  ],
+  "Endpoint.TwoLeafActive": [
+    "Endpoint.TwoLeafGraph"
+  ],
+  "Endpoint.TwoLeafCharge": [
+    "Endpoint.TwoLeafChargeLocal",
+    "Endpoint.TwoLeafChargeSum",
+    "Endpoint.TwoLeafProject",
+    "Endpoint.TwoLeafSum"
+  ],
+  "Endpoint.TwoLeafChargeDef": [
+    "Endpoint.LeafEnergySpectrum"
+  ],
+  "Endpoint.TwoLeafChargeLocal": [
+    "Endpoint.LeafEnergyCharge",
+    "Endpoint.TwoLeafActive"
+  ],
+  "Endpoint.TwoLeafChargeSum": [
+    "Endpoint.LeafEnergyTransfer",
+    "Endpoint.TwoLeafChargeDef"
+  ],
+  "Endpoint.TwoLeafFiber": [
+    "Endpoint.FiberEnergy"
+  ],
+  "Endpoint.TwoLeafGraph": [
+    "Endpoint.LeafEnergyGraph",
+    "Endpoint.LeafEnergyProject"
+  ],
+  "Endpoint.TwoLeafOperator": [
+    "Endpoint.TwoLeafActions",
+    "Endpoint.TwoLeafFiber",
+    "Endpoint.TwoLeafProject"
+  ],
+  "Endpoint.TwoLeafPin": [
+    "Endpoint.TwoLeafActions",
+    "Endpoint.TwoLeafPinAction",
+    "Endpoint.TwoLeafPinRows"
+  ],
+  "Endpoint.TwoLeafPinAction": [
+    "Endpoint.LeafEnergyOperator",
+    "Endpoint.TwoLeafGraph"
+  ],
+  "Endpoint.TwoLeafPinRows": [
+    "Endpoint.LeafEnergyOperator",
+    "Endpoint.TwoLeafChargeDef"
+  ],
+  "Endpoint.TwoLeafProject": [
+    "Endpoint.LeafEnergyOperator",
+    "Endpoint.TwoLeafActive"
+  ],
+  "Endpoint.TwoLeafSum": [
+    "Endpoint.TwoLeafActive"
+  ],
+  "Endpoint.UniformLine": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "Endpoint.UniformReveal": [
+    "Endpoint.RevealBudget",
+    "Endpoint.TerminalActual"
+  ],
+  "Endpoint.Upgrade": [
+    "Endpoint.OneStep",
+    "Endpoint.Reduction",
+    "Endpoint.Terminal"
+  ],
+  "Endpoint.VisitPrices": [],
+  "Endpoint.Walsh": [
+    "Endpoint.Cubes"
+  ],
+  "ExternalFields": [
+    "Bit.Corollary"
+  ],
+  "FactorCosts": [
+    "FactorSums"
+  ],
+  "FactorForest": [],
+  "FactorRadius": [
+    "FactorWalk",
+    "WeakResolvent"
+  ],
+  "FactorSums": [
+    "FactorForest"
+  ],
+  "FactorWalk": [
+    "FactorCosts"
+  ],
+  "FieldAmplifier": [],
+  "FieldMixing": [
+    "RareSites"
+  ],
+  "FieldPath": [
+    "FieldAmplifier"
+  ],
+  "FieldReduction": [
+    "FieldSuppression"
+  ],
+  "FieldSuppression": [
+    "FieldPath"
+  ],
+  "FieldVariance": [
+    "HeatedPins"
+  ],
+  "FormalLoop": [],
+  "GroupLift": [],
+  "GroupObstruction": [
+    "GroupLift"
+  ],
+  "HeatedPins": [
+    "Potts.Mixing.HeatBath"
+  ],
+  "IndependentScore": [],
+  "JointIntervals": [
+    "BoundaryTilt"
+  ],
+  "LinearFraction": [
+    "JointIntervals"
+  ],
+  "LogWindow": [],
+  "MatrixContraction": [
+    "MatrixHeating"
+  ],
+  "MatrixHeating": [],
+  "MatrixLoss": [
+    "ReportLoss"
+  ],
+  "MatrixTerminal": [
+    "MatrixWalk"
+  ],
+  "MatrixWalk": [],
+  "NoSpare.Averaged": [
+    "NoSpare.FlagEmbed"
+  ],
+  "NoSpare.Basic": [
+    "ColoringFiveQuarters.Consequences",
+    "SpareOne.Nonempty"
+  ],
+  "NoSpare.BlankGap": [
+    "NoSpare.Compare",
+    "NoSpare.Poincare"
+  ],
+  "NoSpare.BrooksDefs": [
+    "NoSpare.Basic"
+  ],
+  "NoSpare.BrooksDegree": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "NoSpare.BrooksOps": [
+    "ColoringFiveQuarters.Consequences",
+    "NoSpare.Basic"
+  ],
+  "NoSpare.BrooksPath": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "NoSpare.BrooksRecord": [
+    "NoSpare.BrooksSwap",
+    "NoSpare.Partition"
+  ],
+  "NoSpare.BrooksRigid": [
+    "NoSpare.BrooksDefs",
+    "NoSpare.BrooksDegree",
+    "NoSpare.BrooksOps",
+    "NoSpare.BrooksPath"
+  ],
+  "NoSpare.BrooksSwap": [
+    "NoSpare.BrooksRigid"
+  ],
+  "NoSpare.Chain": [
+    "NoSpare.BlankGap",
+    "NoSpare.Mixing",
+    "SpareOne.KernelProposal"
+  ],
+  "NoSpare.Compare": [
+    "NoSpare.Averaged"
+  ],
+  "NoSpare.Cost": [
+    "NoSpare.Tape"
+  ],
+  "NoSpare.CountList": [
+    "NoSpare.Estimate"
+  ],
+  "NoSpare.EdgeBlank": [
+    "NoSpare.Partition",
+    "SpareOne.EdgeProduct"
+  ],
+  "NoSpare.Estimate": [
+    "NoSpare.Chain",
+    "NoSpare.EdgeBlank",
+    "SpareOne.Concentration",
+    "SpareOne.ConcentrationBoost"
+  ],
+  "NoSpare.FlagCubes": [
+    "Endpoint.SimpleModes",
+    "NoSpare.FlagsProb",
+    "SpareOne.Coercivity",
+    "SpareOne.Connectivity"
+  ],
+  "NoSpare.FlagEmbed": [
+    "NoSpare.FlagCubes"
+  ],
+  "NoSpare.FlagsProb": [
+    "NoSpare.Basic"
+  ],
+  "NoSpare.Mixing": [
+    "NoSpare.SpectralExp",
+    "NoSpare.SpectralMarkov"
+  ],
+  "NoSpare.Ordinary": [
+    "NoSpare.BrooksRecord",
+    "NoSpare.CountList"
+  ],
+  "NoSpare.Partition": [
+    "NoSpare.Basic"
+  ],
+  "NoSpare.Poincare": [
+    "NoSpare.Averaged"
+  ],
+  "NoSpare.SpectralExp": [
+    "NoSpare.Basic"
+  ],
+  "NoSpare.SpectralMarkov": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "NoSpare.Tape": [
+    "NoSpare.Ordinary",
+    "SpareOne.TapeMedian",
+    "SpareOne.TapeProduct"
+  ],
+  "Optimal": [
+    "Optimal.Mixing",
+    "Optimal.Tensor"
+  ],
+  "Optimal.Ball": [
+    "Optimal.Cut"
+  ],
+  "Optimal.BallDrop": [
+    "Optimal.Ball"
+  ],
+  "Optimal.Base": [
+    "Endpoint.Pinning"
+  ],
+  "Optimal.Clip": [
+    "Optimal.Base",
+    "Optimal.ClipScalar"
+  ],
+  "Optimal.ClipScalar": [
+    "Optimal.Base"
+  ],
+  "Optimal.Contract": [
+    "Optimal.Base",
+    "Optimal.ContractCompare",
+    "Optimal.StepJensen",
+    "Potts.Jerrum.HardMixing"
+  ],
+  "Optimal.ContractCompare": [
+    "Optimal.Base",
+    "Potts.Jerrum.HardMixing"
+  ],
+  "Optimal.Cut": [
+    "Optimal.Structure"
+  ],
+  "Optimal.Dom": [
+    "Optimal.DomAvoid"
+  ],
+  "Optimal.DomAvoid": [
+    "Optimal.DomStationary"
+  ],
+  "Optimal.DomStationary": [
+    "Optimal.Base"
+  ],
+  "Optimal.Dual": [
+    "Optimal.Base"
+  ],
+  "Optimal.Field": [
+    "Optimal.Field.Leaf",
+    "Optimal.Field.Pinned",
+    "Optimal.Field.Projected",
+    "Optimal.Field.Support"
+  ],
+  "Optimal.Field.Active": [
+    "Optimal.Field.Defs"
+  ],
+  "Optimal.Field.Cost": [
+    "Optimal.Field.Defs",
+    "Optimal.Field.Kernel"
+  ],
+  "Optimal.Field.Defs": [
+    "Optimal.Base",
+    "Potts.Sampling.Gap"
+  ],
+  "Optimal.Field.Defs2": [
+    "Optimal.Base"
+  ],
+  "Optimal.Field.Energy": [
+    "Optimal.Field.Defs",
+    "Optimal.Field.EnergyHat"
+  ],
+  "Optimal.Field.EnergyAvg": [
+    "Optimal.Field.Energy"
+  ],
+  "Optimal.Field.EnergyHat": [
+    "Potts.Forest.Energy"
+  ],
+  "Optimal.Field.Gap": [
+    "Potts.Sampling.Gap",
+    "SpareOne.Connectivity"
+  ],
+  "Optimal.Field.Kernel": [
+    "Optimal.Base"
+  ],
+  "Optimal.Field.Leaf": [
+    "Optimal.Field.LeafDefs",
+    "Potts.Counting.Basic"
+  ],
+  "Optimal.Field.LeafDefs": [
+    "Optimal.Field.Defs"
+  ],
+  "Optimal.Field.Pinned": [
+    "Endpoint.Diagonal",
+    "Optimal.Field.Defs2"
+  ],
+  "Optimal.Field.Projected": [
+    "Optimal.Field.Active",
+    "Optimal.Field.Cost",
+    "Optimal.Field.EnergyAvg",
+    "Optimal.Field.Gap"
+  ],
+  "Optimal.Field.Support": [
+    "Optimal.Field.LeafDefs"
+  ],
+  "Optimal.Induction": [
+    "Optimal.Local",
+    "Optimal.Split",
+    "Optimal.Step"
+  ],
+  "Optimal.Large": [
+    "Optimal.LargeTV",
+    "Potts.Jerrum.HardMixing"
+  ],
+  "Optimal.LargeTV": [
+    "Endpoint.Dobrushin"
+  ],
+  "Optimal.Local": [
+    "Optimal.Cut"
+  ],
+  "Optimal.Mixing": [
+    "Optimal.Contract",
+    "Optimal.Large",
+    "Optimal.MixingAux",
+    "Optimal.TV",
+    "Optimal.Time"
+  ],
+  "Optimal.MixingAux": [
+    "Optimal.Time",
+    "Potts.Jerrum.HardMixing"
+  ],
+  "Optimal.Params": [
+    "Optimal.Base"
+  ],
+  "Optimal.Projection": [
+    "Optimal.Clip",
+    "Optimal.Dom",
+    "Optimal.Dual",
+    "Optimal.Field",
+    "Optimal.Local",
+    "Optimal.Params",
+    "Optimal.Restricted"
+  ],
+  "Optimal.Restricted": [
+    "Optimal.Base",
+    "Optimal.RestrictedDeriv",
+    "Optimal.RestrictedScale"
+  ],
+  "Optimal.RestrictedDeriv": [
+    "Optimal.Base"
+  ],
+  "Optimal.RestrictedScale": [
+    "Optimal.Base"
+  ],
+  "Optimal.Small": [
+    "Optimal.SmallPath",
+    "Optimal.SmallScalar",
+    "Optimal.SmallSupport",
+    "Optimal.Structure"
+  ],
+  "Optimal.SmallPath": [
+    "Optimal.Base"
+  ],
+  "Optimal.SmallScalar": [
+    "Optimal.Base"
+  ],
+  "Optimal.SmallSupport": [
+    "Optimal.DomStationary"
+  ],
+  "Optimal.Split": [
+    "Optimal.SplitEntropy",
+    "Optimal.SplitPair",
+    "Optimal.Structure"
+  ],
+  "Optimal.SplitEntropy": [
+    "Optimal.Dual"
+  ],
+  "Optimal.SplitPair": [
+    "Optimal.Base"
+  ],
+  "Optimal.SqrtDrop": [
+    "Optimal.Cut"
+  ],
+  "Optimal.Step": [
+    "Optimal.DomStationary",
+    "Optimal.StepJensen",
+    "Optimal.Structure"
+  ],
+  "Optimal.StepJensen": [
+    "Optimal.Base"
+  ],
+  "Optimal.Structure": [
+    "Optimal.Base"
+  ],
+  "Optimal.TV": [
+    "Optimal.Base",
+    "Potts.Jerrum.HardMixing"
+  ],
+  "Optimal.Tensor": [
+    "Optimal.BallDrop",
+    "Optimal.Induction",
+    "Optimal.Projection",
+    "Optimal.Small",
+    "Optimal.SqrtDrop"
+  ],
+  "Optimal.Time": [
+    "Optimal.Base"
+  ],
+  "OverlapTilt": [
+    "Rising"
+  ],
+  "PenaltyPrune": [],
+  "PenaltyTrace": [
+    "SoftPenalty"
+  ],
+  "PositiveSpread": [
+    "BinaryGram"
+  ],
+  "Potts.Counting.Arith": [
+    "Potts.Counting.Basic"
+  ],
+  "Potts.Counting.Average": [
+    "Potts.Counting.Repair",
+    "Potts.Model.Weight"
+  ],
+  "Potts.Counting.Basic": [
+    "Potts.Mixing.Defs"
+  ],
+  "Potts.Counting.Decompose": [
+    "Potts.Counting.Basic"
+  ],
+  "Potts.Counting.Factor": [
+    "Potts.Counting.Remainder"
+  ],
+  "Potts.Counting.Final": [
+    "Potts.Counting.FinalBound",
+    "Potts.Counting.FinalParts"
+  ],
+  "Potts.Counting.FinalAlgo": [
+    "Potts.Counting.Factor",
+    "Potts.Counting.FinalEstimator",
+    "Potts.Counting.FinalFiber",
+    "Potts.Counting.FinalPeel",
+    "Potts.Counting.FinalTape",
+    "Potts.Counting.FinalZero"
+  ],
+  "Potts.Counting.FinalBound": [
+    "Potts.Counting.FinalAlgo"
+  ],
+  "Potts.Counting.FinalEstimator": [
+    "Potts.Counting.FinalLog",
+    "Potts.Counting.FinalTape",
+    "Potts.Sampling.EstimateChain"
+  ],
+  "Potts.Counting.FinalFiber": [
+    "Potts.Mixing.Defs"
+  ],
+  "Potts.Counting.FinalLog": [
+    "Potts.Counting.Arith"
+  ],
+  "Potts.Counting.FinalParts": [
+    "Potts.Counting.FinalAlgo"
+  ],
+  "Potts.Counting.FinalPeel": [
+    "Potts.Counting.FinalSoft",
+    "Potts.Rotor.Uncolorable"
+  ],
+  "Potts.Counting.FinalRelabel": [
+    "Potts.Counting.Final"
+  ],
+  "Potts.Counting.FinalSoft": [
+    "Potts.Counting.Average",
+    "Potts.Rotor.Bridge",
+    "Potts.Sampling.EstimatePin"
+  ],
+  "Potts.Counting.FinalTape": [
+    "Potts.Counting.Decompose",
+    "Potts.Sampling.EstimateTape"
+  ],
+  "Potts.Counting.FinalZero": [
+    "Potts.Counting.Basic",
+    "Potts.Rotor.Bridge"
+  ],
+  "Potts.Counting.Remainder": [
+    "Potts.Counting.Average",
+    "Potts.Counting.Decompose"
+  ],
+  "Potts.Counting.Repair": [
+    "Potts.Counting.RepairStep"
+  ],
+  "Potts.Counting.RepairStep": [
+    "Potts.Counting.Basic"
+  ],
+  "Potts.Forest.Basic": [
+    "Potts.Forest.Cube"
+  ],
+  "Potts.Forest.Blank": [
+    "Potts.Forest.BlankAux",
+    "Potts.Forest.Energy"
+  ],
+  "Potts.Forest.BlankAux": [
+    "Potts.Forest.Defs"
+  ],
+  "Potts.Forest.BridgeFC": [
+    "Potts.Forest.BridgeSum"
+  ],
+  "Potts.Forest.BridgeModes": [
+    "Potts.Forest.Energy"
+  ],
+  "Potts.Forest.BridgeSum": [
+    "Potts.Forest.BridgeModes"
+  ],
+  "Potts.Forest.Cube": [
+    "Potts.Forest.Defs"
+  ],
+  "Potts.Forest.CubeEnergy": [
+    "Potts.Forest.Basic"
+  ],
+  "Potts.Forest.Defs": [
+    "Endpoint.ForestTheorem"
+  ],
+  "Potts.Forest.Energy": [
+    "Potts.Forest.CubeEnergy"
+  ],
+  "Potts.Forest.FC": [
+    "Potts.Forest.BridgeFC",
+    "Potts.Probe"
+  ],
+  "Potts.Freeze.Algebra": [],
+  "Potts.Jerrum.Hard": [
+    "Potts.Jerrum.Reversible"
+  ],
+  "Potts.Jerrum.HardMixing": [
+    "Endpoint.Conclusion",
+    "Potts.Jerrum.Hard"
+  ],
+  "Potts.Jerrum.Reversible": [
+    "ColoringFiveQuarters.Consequences",
+    "Potts.Freeze.Algebra"
+  ],
+  "Potts.Mixing.Chain": [
+    "Potts.Mixing.Spectral"
+  ],
+  "Potts.Mixing.CondVar": [
+    "Potts.Mixing.Defs"
+  ],
+  "Potts.Mixing.Defs": [
+    "Potts.Model.Defs"
+  ],
+  "Potts.Mixing.EdgeBridge": [
+    "Potts.Mixing.EdgeEnergy",
+    "Potts.Model.Weight"
+  ],
+  "Potts.Mixing.EdgeCond": [
+    "Potts.Mixing.EdgeLocal"
+  ],
+  "Potts.Mixing.EdgeEnergy": [
+    "Potts.Mixing.EdgeLocal"
+  ],
+  "Potts.Mixing.EdgeLocal": [
+    "Potts.Forest.Energy",
+    "Potts.Mixing.Defs"
+  ],
+  "Potts.Mixing.EdgePoincare": [
+    "Potts.Mixing.EdgeBridge",
+    "Potts.Model.Gap",
+    "Potts.Prob.Poincare"
+  ],
+  "Potts.Mixing.EdgeProjection": [
+    "Potts.Mixing.Defs",
+    "Potts.Mixing.EdgeCond",
+    "Potts.Mixing.EdgePoincare",
+    "Potts.Model.Gap",
+    "Potts.Prob.Poincare"
+  ],
+  "Potts.Mixing.Family": [
+    "Potts.Mixing.CondVar",
+    "Potts.Mixing.EdgeProjection"
+  ],
+  "Potts.Mixing.HeatBath": [
+    "Potts.Mixing.Chain",
+    "Potts.Mixing.SiteVariance"
+  ],
+  "Potts.Mixing.Localization": [
+    "Potts.Mixing.ProductES",
+    "Potts.Mixing.RoundLoss",
+    "Potts.Mixing.Schedule"
+  ],
+  "Potts.Mixing.ProductES": [
+    "Potts.Mixing.Family"
+  ],
+  "Potts.Mixing.Round": [
+    "Potts.Mixing.Family",
+    "Potts.Prob.EfronStein"
+  ],
+  "Potts.Mixing.RoundLoss": [
+    "Potts.Mixing.Round"
+  ],
+  "Potts.Mixing.Schedule": [],
+  "Potts.Mixing.SiteVariance": [
+    "Potts.Mixing.Localization"
+  ],
+  "Potts.Mixing.Spectral": [
+    "Potts.Mixing.CondVar"
+  ],
+  "Potts.Model.Averaged": [
+    "Potts.Forest.Blank",
+    "Potts.Forest.FC",
+    "Potts.Model.AvgEdge",
+    "Potts.Model.AvgSite",
+    "Potts.Model.Weight",
+    "Potts.Prob.EfronStein",
+    "Potts.Toggle.Main"
+  ],
+  "Potts.Model.AvgEdge": [
+    "Potts.Model.AvgSpare",
+    "Potts.Toggle.Main"
+  ],
+  "Potts.Model.AvgLaw": [
+    "Potts.Model.Weight",
+    "Potts.Prob.EfronStein"
+  ],
+  "Potts.Model.AvgSite": [
+    "Potts.Forest.Blank",
+    "Potts.Model.AvgSpare"
+  ],
+  "Potts.Model.AvgSpare": [
+    "Potts.Model.AvgLaw"
+  ],
+  "Potts.Model.Defs": [
+    "Potts.Forest.Defs"
+  ],
+  "Potts.Model.Gap": [
+    "Potts.Model.Averaged",
+    "Potts.Model.GapAux"
+  ],
+  "Potts.Model.GapAux": [
+    "Potts.Forest.BlankAux",
+    "Potts.Forest.Energy",
+    "Potts.Model.Weight"
+  ],
+  "Potts.Model.Weight": [
+    "Potts.Forest.Basic",
+    "Potts.Model.Defs"
+  ],
+  "Potts.Prob.EfronStein": [],
+  "Potts.Prob.Poincare": [],
+  "Potts.Probe": [
+    "Endpoint.ForestTheorem"
+  ],
+  "Potts.Rotor.Basic": [],
+  "Potts.Rotor.Bridge": [
+    "Potts.Model.Defs",
+    "Potts.Rotor.Count",
+    "Potts.Rotor.Test"
+  ],
+  "Potts.Rotor.Count": [
+    "Potts.Rotor.Repair"
+  ],
+  "Potts.Rotor.Cycle": [
+    "Potts.Rotor.Walk"
+  ],
+  "Potts.Rotor.Family": [
+    "Potts.Rotor.Gallai"
+  ],
+  "Potts.Rotor.Gallai": [
+    "Potts.Rotor.Split"
+  ],
+  "Potts.Rotor.Greedy": [
+    "Potts.Rotor.Repair"
+  ],
+  "Potts.Rotor.Repair": [
+    "Potts.Rotor.Family"
+  ],
+  "Potts.Rotor.Split": [
+    "Potts.Rotor.Structure"
+  ],
+  "Potts.Rotor.Structure": [
+    "Potts.Rotor.Witness"
+  ],
+  "Potts.Rotor.Test": [
+    "Potts.Rotor.Greedy"
+  ],
+  "Potts.Rotor.Uncolorable": [
+    "Potts.Rotor.Count",
+    "Potts.Rotor.Greedy"
+  ],
+  "Potts.Rotor.Walk": [
+    "Potts.Rotor.Basic"
+  ],
+  "Potts.Rotor.Witness": [
+    "Potts.Rotor.Cycle"
+  ],
+  "Potts.Sampling.Bernoulli": [
+    "Potts.Sampling.Defs"
+  ],
+  "Potts.Sampling.Defs": [
+    "Potts.Model.Defs"
+  ],
+  "Potts.Sampling.Estimate": [
+    "Potts.Sampling.EstimateBatch",
+    "Potts.Sampling.EstimatePin"
+  ],
+  "Potts.Sampling.EstimateBatch": [
+    "Potts.Sampling.EstimateProduct",
+    "Potts.Sampling.EstimateTape"
+  ],
+  "Potts.Sampling.EstimateChain": [
+    "Potts.Sampling.Estimate",
+    "Potts.Sampling.Main"
+  ],
+  "Potts.Sampling.EstimatePin": [
+    "Potts.Model.Weight",
+    "Potts.Sampling.EstimatePotts",
+    "Potts.Sampling.EstimateTape",
+    "SpareOne.Product"
+  ],
+  "Potts.Sampling.EstimatePotts": [
+    "Potts.Model.Defs"
+  ],
+  "Potts.Sampling.EstimateProduct": [
+    "SpareOne.Product"
+  ],
+  "Potts.Sampling.EstimateTape": [
+    "SpareOne.Concentration",
+    "SpareOne.ConcentrationBoost",
+    "SpareOne.TapeBatchLaw"
+  ],
+  "Potts.Sampling.Gap": [
+    "Potts.Model.Gap",
+    "Potts.Prob.Poincare",
+    "Potts.Sampling.Kernel"
+  ],
+  "Potts.Sampling.Kernel": [
+    "Potts.Model.Weight",
+    "Potts.Sampling.Bernoulli",
+    "Potts.Sampling.Lazy",
+    "Potts.Sampling.Walsh"
+  ],
+  "Potts.Sampling.Lazy": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "Potts.Sampling.Main": [
+    "Potts.Sampling.Mixing",
+    "Potts.Sampling.Tape"
+  ],
+  "Potts.Sampling.Mixing": [
+    "Potts.Sampling.Gap"
+  ],
+  "Potts.Sampling.Run": [
+    "Potts.Sampling.Lazy"
+  ],
+  "Potts.Sampling.Tape": [
+    "Potts.Sampling.Kernel",
+    "Potts.Sampling.Run"
+  ],
+  "Potts.Sampling.Walsh": [
+    "Potts.Forest.Basic",
+    "Potts.Sampling.Defs"
+  ],
+  "Potts.Toggle.CubeCases": [
+    "Potts.Toggle.Scalar"
+  ],
+  "Potts.Toggle.CubeLe": [
+    "Potts.Toggle.CubeState"
+  ],
+  "Potts.Toggle.CubeMerge": [
+    "Potts.Toggle.CubeCases"
+  ],
+  "Potts.Toggle.CubeState": [
+    "Potts.Toggle.State"
+  ],
+  "Potts.Toggle.Graph": [
+    "Potts.Forest.Defs"
+  ],
+  "Potts.Toggle.Local": [
+    "Potts.Toggle.CubeLe"
+  ],
+  "Potts.Toggle.Main": [
+    "Potts.Forest.Energy",
+    "Potts.Toggle.Local"
+  ],
+  "Potts.Toggle.Scalar": [
+    "Potts.Probe",
+    "Potts.Toggle.Walsh"
+  ],
+  "Potts.Toggle.State": [
+    "Potts.Forest.Basic",
+    "Potts.Toggle.CubeMerge",
+    "Potts.Toggle.Trees"
+  ],
+  "Potts.Toggle.Trees": [
+    "Potts.Toggle.Graph"
+  ],
+  "Potts.Toggle.Walsh": [
+    "Potts.Forest.Defs"
+  ],
+  "Potts.WSK.Compare": [
+    "Potts.Forest.Energy",
+    "Potts.WSK.Kernel"
+  ],
+  "Potts.WSK.Cube": [
+    "Potts.WSK.Defs"
+  ],
+  "Potts.WSK.Defs": [
+    "ColoringFiveQuarters.Consequences",
+    "Potts.Forest.Basic"
+  ],
+  "Potts.WSK.Fiber": [
+    "Potts.WSK.Cube"
+  ],
+  "Potts.WSK.Gap": [
+    "Potts.Forest.FC",
+    "Potts.Model.GapAux",
+    "Potts.Prob.Poincare",
+    "Potts.WSK.Compare",
+    "SpareOne.Connectivity",
+    "SpareOne.Nonempty"
+  ],
+  "Potts.WSK.Kernel": [
+    "Potts.WSK.Cube"
+  ],
+  "Potts.WSK.Main": [
+    "Potts.Jerrum.Hard",
+    "Potts.WSK.Fiber",
+    "Potts.WSK.Gap"
+  ],
+  "RankCut": [],
+  "RankDeletion": [
+    "ClassBounds"
+  ],
+  "RankMarked": [
+    "BalancedCompare"
+  ],
+  "RankProduct": [
+    "RankDeletion"
+  ],
+  "RankSeries": [
+    "RankProduct"
+  ],
+  "RareSites": [
+    "WarmUp",
+    "WeightedPins"
+  ],
+  "RatioTuning": [],
+  "ReportComparison": [
+    "ReportKernel"
+  ],
+  "ReportFlow": [],
+  "ReportGap": [
+    "ReportFlow"
+  ],
+  "ReportKernel": [
+    "ReportGap"
+  ],
+  "ReportLoss": [],
+  "Rising": [
+    "ColoringFiveQuarters.StarOperators",
+    "Endpoint.Diagonal",
+    "Endpoint.Leaf",
+    "Optimal.Ball",
+    "Optimal.BallDrop",
+    "Optimal.Base",
+    "Optimal.Dom",
+    "Optimal.Field",
+    "Optimal.Induction",
+    "Optimal.LargeTV",
+    "Optimal.Projection",
+    "Optimal.Small",
+    "Optimal.SqrtDrop",
+    "Optimal.Step",
+    "Optimal.StepJensen",
+    "Optimal.TV",
+    "Potts.Counting.Basic",
+    "Potts.WSK.Main",
+    "SpareOne.ConnAvail",
+    "SpareOne.ConnLeaf",
+    "SpareOne.Kernel",
+    "SpareOne.KernelKempe",
+    "Thermal.Uniform"
+  ],
+  "RowConditioning": [
+    "RowPowers"
+  ],
+  "RowPowers": [],
+  "RowProjection": [
+    "RowConditioning"
+  ],
+  "SoftPenalty": [
+    "ClassTrace"
+  ],
+  "SpareOne": [
+    "SpareOne.ConcentrationBoost",
+    "SpareOne.Schedule",
+    "SpareOne.TapeMedian",
+    "SpareOne.TapeProduct"
+  ],
+  "SpareOne.Bias": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "SpareOne.Coercivity": [
+    "Endpoint.ForestTheorem"
+  ],
+  "SpareOne.Concentration": [
+    "SpareOne.ConcentrationMoment"
+  ],
+  "SpareOne.ConcentrationBoost": [
+    "SpareOne.ConcentrationMedian"
+  ],
+  "SpareOne.ConcentrationMedian": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "SpareOne.ConcentrationMoment": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "SpareOne.ConnAttach": [
+    "SpareOne.ConnLeaf"
+  ],
+  "SpareOne.ConnAvail": [
+    "Endpoint.Tree"
+  ],
+  "SpareOne.ConnConflict": [
+    "SpareOne.ConnAvail"
+  ],
+  "SpareOne.ConnLeaf": [
+    "Endpoint.Leaf",
+    "Endpoint.Tree"
+  ],
+  "SpareOne.ConnReach": [
+    "SpareOne.Connectivity"
+  ],
+  "SpareOne.Connectivity": [
+    "SpareOne.ConnAttach",
+    "SpareOne.ConnConflict"
+  ],
+  "SpareOne.Cost": [
+    "SpareOne.Schedule"
+  ],
+  "SpareOne.Counting": [
+    "SpareOne.Bias",
+    "SpareOne.Concentration",
+    "SpareOne.ConnReach",
+    "SpareOne.EdgeProduct",
+    "SpareOne.KernelProposal",
+    "SpareOne.Mixing"
+  ],
+  "SpareOne.Edge": [
+    "ColoringFiveQuarters.Consequences",
+    "SpareOne.Nonempty"
+  ],
+  "SpareOne.EdgeProduct": [
+    "SpareOne.EdgeSequence",
+    "SpareOne.Product"
+  ],
+  "SpareOne.EdgeSequence": [
+    "SpareOne.Edge"
+  ],
+  "SpareOne.Gap": [
+    "SpareOne.Coercivity",
+    "SpareOne.GapComparison",
+    "SpareOne.Kernel",
+    "SpareOne.Nonempty"
+  ],
+  "SpareOne.GapComparison": [
+    "Endpoint.Tree"
+  ],
+  "SpareOne.Kernel": [
+    "SpareOne.KernelDegree"
+  ],
+  "SpareOne.KernelDegree": [
+    "Endpoint.Tree"
+  ],
+  "SpareOne.KernelKempe": [
+    "SpareOne.KernelDegree"
+  ],
+  "SpareOne.KernelProposal": [
+    "SpareOne.Kernel",
+    "SpareOne.KernelKempe"
+  ],
+  "SpareOne.Mixing": [
+    "SpareOne.Connectivity",
+    "SpareOne.Gap"
+  ],
+  "SpareOne.Nonempty": [
+    "ColoringFiveQuarters.Defs"
+  ],
+  "SpareOne.Product": [],
+  "SpareOne.Schedule": [
+    "SpareOne.Counting"
+  ],
+  "SpareOne.TapeBatchLaw": [
+    "SpareOne.TapeBatchSplit"
+  ],
+  "SpareOne.TapeBatchSplit": [
+    "SpareOne.Tickets"
+  ],
+  "SpareOne.TapeMedian": [
+    "SpareOne.ConcentrationBoost",
+    "SpareOne.TapeProduct"
+  ],
+  "SpareOne.TapeProduct": [
+    "SpareOne.Cost",
+    "SpareOne.TapeBatchLaw",
+    "SpareOne.WalkTape"
+  ],
+  "SpareOne.Tickets": [
+    "ColoringFiveQuarters.Consequences"
+  ],
+  "SpareOne.WalkStep": [
+    "SpareOne.KernelProposal"
+  ],
+  "SpareOne.WalkTape": [
+    "SpareOne.WalkStep"
+  ],
+  "SplitLevel": [],
+  "Thermal.Anchor": [
+    "Thermal.Ratio"
+  ],
+  "Thermal.Avoid": [
+    "Thermal.Fiber"
+  ],
+  "Thermal.Branches": [
+    "Potts.Counting.FinalRelabel",
+    "Thermal.Partition",
+    "Thermal.SumTape"
+  ],
+  "Thermal.Clip": [
+    "Optimal.ClipScalar",
+    "Thermal.Dual"
+  ],
+  "Thermal.Clock": [
+    "Thermal.Evolution"
+  ],
+  "Thermal.Cold": [
+    "Optimal",
+    "Thermal.Explicit"
+  ],
+  "Thermal.Contraction": [
+    "Thermal.Evolution",
+    "Thermal.SmallEnergy"
+  ],
+  "Thermal.Coupon": [
+    "Thermal.Contraction",
+    "Thermal.Cover"
+  ],
+  "Thermal.Cover": [
+    "Thermal.Evolution"
+  ],
+  "Thermal.Dom": [
+    "Thermal.Avoid"
+  ],
+  "Thermal.Dual": [
+    "Thermal.Mean"
+  ],
+  "Thermal.Evolution": [
+    "Thermal.Fiber"
+  ],
+  "Thermal.Exceptions": [
+    "Thermal.Branches"
+  ],
+  "Thermal.Explicit": [
+    "Thermal.Evolution"
+  ],
+  "Thermal.Factors": [
+    "Thermal.Model"
+  ],
+  "Thermal.Fiber": [
+    "Thermal.Factors"
+  ],
+  "Thermal.Field": [
+    "Thermal.Support"
+  ],
+  "Thermal.Hot": [
+    "Thermal.Clock",
+    "Thermal.Coupon",
+    "Thermal.Reversible",
+    "Thermal.Tensor"
+  ],
+  "Thermal.Induction": [
+    "Thermal.SplitPair"
+  ],
+  "Thermal.Leaf": [
+    "Optimal.Field",
+    "Potts.Counting.Basic"
+  ],
+  "Thermal.Mean": [
+    "Optimal.Dual",
+    "Optimal.StepJensen"
+  ],
+  "Thermal.Model": [
+    "Optimal.Cut",
+    "Optimal.SplitPair",
+    "Potts.Counting.Decompose",
+    "Thermal.Dual"
+  ],
+  "Thermal.Parameters": [
+    "Thermal.Avoid"
+  ],
+  "Thermal.Partition": [
+    "Thermal.Ports"
+  ],
+  "Thermal.Paths": [
+    "Thermal.SmallEnergy"
+  ],
+  "Thermal.Pinned": [
+    "Thermal.Factors",
+    "Thermal.Field"
+  ],
+  "Thermal.Ports": [
+    "Potts.Counting.Basic"
+  ],
+  "Thermal.Projection": [
+    "Optimal.BallDrop",
+    "Optimal.Params",
+    "Optimal.SqrtDrop",
+    "Thermal.Clip",
+    "Thermal.Dom",
+    "Thermal.Induction",
+    "Thermal.Pinned",
+    "Thermal.Restricted"
+  ],
+  "Thermal.Ratio": [
+    "Thermal.Paths"
+  ],
+  "Thermal.Restricted": [
+    "Optimal.RestrictedDeriv",
+    "Thermal.Dual"
+  ],
+  "Thermal.Reversible": [
+    "Thermal.Explicit"
+  ],
+  "Thermal.Small": [
+    "Thermal.Anchor"
+  ],
+  "Thermal.SmallEnergy": [
+    "Thermal.Fiber",
+    "Thermal.SmallScalar"
+  ],
+  "Thermal.SmallScalar": [
+    "Optimal.SmallScalar",
+    "Thermal.Mean"
+  ],
+  "Thermal.SplitEntropy": [
+    "Thermal.Dual"
+  ],
+  "Thermal.SplitPair": [
+    "Thermal.Model",
+    "Thermal.SplitEntropy"
+  ],
+  "Thermal.SumTape": [
+    "Potts.Counting.FinalTape"
+  ],
+  "Thermal.Support": [
+    "Thermal.Leaf"
+  ],
+  "Thermal.Tensor": [
+    "Thermal.Parameters",
+    "Thermal.Projection",
+    "Thermal.Small"
+  ],
+  "Thermal.Uniform": [
+    "Thermal.Cold",
+    "Thermal.Hot"
+  ],
+  "ThreeState": [],
+  "TreeClasses": [],
+  "WalkTrace": [
+    "SoftPenalty"
+  ],
+  "WarmUp": [
+    "Potts.Mixing.HeatBath"
+  ],
+  "WeakResolvent": [],
+  "WeightedClass": [
+    "SoftPenalty"
+  ],
+  "WeightedPins": [
+    "ExternalFields",
+    "FieldVariance"
+  ],
+  "Window": []
+}

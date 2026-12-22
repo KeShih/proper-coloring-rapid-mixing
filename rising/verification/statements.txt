@@ -1,0 +1,1653 @@
+def ColoringFiveQuarters.unifList.{u_1} : {V : Type u_1} → ℕ → V → Finset ℕ :=
+fun {V} q x => Finset.range q
+def ColoringFiveQuarters.Ω.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [Fintype V] →
+      [DecidableEq V] →
+        [DecidableEq C] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset C) → Finset (V → C) :=
+fun {V} {C} [Fintype V] [DecidableEq V] [DecidableEq C] G [DecidableRel G.Adj] L =>
+  {σ ∈ Fintype.piFinset L | ∀ (u v : V), G.Adj u v → σ u ≠ σ v}
+def ColoringFiveQuarters.heatBathKernel.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [Fintype V] →
+      [DecidableEq V] →
+        [DecidableEq C] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset C) → (V → C) → (V → C) → ℝ :=
+fun {V} {C} [Fintype V] [DecidableEq V] [DecidableEq C] G [DecidableRel G.Adj] L σ τ =>
+  (∑ v, ColoringFiveQuarters.siteHeatBathKernel G L v σ τ) / ↑(Fintype.card V)
+def ColoringFiveQuarters.markovPow.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset α → (α → α → ℝ) → ℕ → α → α → ℝ :=
+fun {α} [DecidableEq α] Ω₀ M x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => α → α → ℝ) x (ColoringFiveQuarters.markovPow._f Ω₀ M) x_1 x_2
+def ColoringFiveQuarters.tvDist.{u_1} : {α : Type u_1} → Finset α → (α → ℝ) → ℝ :=
+fun {α} Ω₀ p => 1 / 2 * ∑ y ∈ Ω₀, |p y - 1 / ↑Ω₀.card|
+def Endpoint.distance.{u} : {V : Type u} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℕ → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q t x =>
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) fun y =>
+    ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+      (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) t x y
+def Endpoint.guarantee.{u} : {V : Type u} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B =>
+  ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+      (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) ∧
+    ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+        (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) (1 / B) ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ε < 1 →
+            ∀ x ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q),
+              ∀ (t : ℕ), B * (1 + Real.log (1 / ε)) ≤ ↑t → Endpoint.distance G q t x ≤ ε
+def Endpoint.Statement.{u} : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+      [inst_3 : DecidableRel F.Adj] (k : ℕ),
+      (∀ (v : W), F.degree v + 2 ≤ k) → Endpoint.guarantee F k ((↑(Fintype.card W) + 1) ^ C)
+def Endpoint.worstDistance.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → (q : ℕ) → G.maxDegree + 2 ≤ q → ℕ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q hq t =>
+  (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).sup' ⋯ (Endpoint.distance G q t)
+def Endpoint.mixingTime.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] →
+          (q : ℕ) → (hq : G.maxDegree + 2 ≤ q) → (ε : ℝ) → (∃ t, Endpoint.worstDistance G q hq t ≤ ε) → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q hq ε hex => Nat.find hex
+def Endpoint.TheoremA.{u} : Prop :=
+∃ C,
+  2 ≤ C ∧
+    ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+      [inst_3 : DecidableRel F.Adj] (k : ℕ) (hk : F.maxDegree + 2 ≤ k),
+      have B := (↑(Fintype.card W) + 1) ^ C;
+      ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+          (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) ∧
+        ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+            (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) (1 / B) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ε < 1 →
+                ∃ (hex : ∃ t, Endpoint.worstDistance F k hk t ≤ ε),
+                  IsLeast {t | Endpoint.worstDistance F k hk t ≤ ε} (Endpoint.mixingTime F k hk ε hex) ∧
+                    ↑(Endpoint.mixingTime F k hk ε hex) ≤ 2 * B * (1 + Real.log (1 / ε)) ∧
+                      ↑(Endpoint.mixingTime F k hk ε hex) ≤ ↑C * B * (1 + Real.log (1 / ε))
+def Potts.Jerrum.jerrumStep.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → (V → ℕ) → V → ℕ → V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k σ v c =>
+  if ColoringFiveQuarters.recolor σ v c ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList k) then
+    ColoringFiveQuarters.recolor σ v c
+  else σ
+def Potts.Jerrum.siteJerrumKernel.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → V → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k v σ τ =>
+  ↑{c ∈ Finset.range k | Potts.Jerrum.jerrumStep G k σ v c = τ}.card / ↑k
+def Potts.Jerrum.jerrumKernel.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k σ τ =>
+  (∑ v, Potts.Jerrum.siteJerrumKernel G k v σ τ) / ↑(Fintype.card V)
+def Potts.Jerrum.jerrumWorstDistance.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → (k : ℕ) → G.maxDegree + 2 ≤ k → ℕ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k hk t =>
+  (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList k)).sup' ⋯ fun x =>
+    ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList k)) fun y =>
+      ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList k))
+        (Potts.Jerrum.jerrumKernel G k) t x y
+def Potts.Jerrum.jerrumMixingTime.{u} : {V : Type u} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] →
+          (k : ℕ) → (hk : G.maxDegree + 2 ≤ k) → (ε : ℝ) → (∃ t, Potts.Jerrum.jerrumWorstDistance G k hk t ≤ ε) → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k hk ε hex => Nat.find hex
+def Optimal.phi : ℝ → ℝ :=
+fun a => a * Real.log a
+def Optimal.ent.{u_1} : {α : Type u_1} → Finset α → (α → ℝ) → ℝ :=
+fun {α} T f => (ColoringFiveQuarters.finE T fun x => Optimal.phi (f x)) - Optimal.phi (ColoringFiveQuarters.finE T f)
+def Optimal.site : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → Finset (V → ℕ) → V → ((V → ℕ) → ℝ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q T i f =>
+  ColoringFiveQuarters.finE T fun x =>
+    Optimal.phi (f x) - Optimal.phi (ColoringFiveQuarters.Pv G (ColoringFiveQuarters.unifList q) i f x)
+def Optimal.AT : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q C =>
+  ∀ (f : (V → ℕ) → ℝ),
+    (∀ x ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q), 0 ≤ f x) →
+      Optimal.ent (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f ≤
+        C * ∑ i, Optimal.site G q (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) i f
+def Thermal.Allowed : ℝ → ℕ → ℕ → ℝ → Prop :=
+fun ε d q B => 2 ≤ q ∧ 0 ≤ B ∧ B ≤ 1 ∧ (1 + ε) * (1 - B) * ↑d ≤ ↑q ∧ ¬(q = d + 1 ∧ ε * ↑d ≤ 1)
+def Thermal.states : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → Finset (V → ℕ) :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B =>
+  if B = 0 then ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q) else Thermal.space V q
+def Thermal.weight : {V : Type} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℝ → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] G [DecidableRel G.Adj] B x => B ^ (Potts.mono G x).card
+def Thermal.gibbs : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B x =>
+  Thermal.weight G B x / ∑ y ∈ Thermal.states G q B, Thermal.weight G B y
+def Thermal.resample : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → V → ((V → ℕ) → ℝ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B i f x =>
+  (∑ a ∈ Finset.range q, Thermal.score B (G.neighborFinset i) x a * f (Function.update x i a)) / Thermal.norm G q B x i
+def Thermal.heat : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B x y =>
+  (∑ i, Thermal.resample G q B i (fun z => if z = y then 1 else 0) x) / ↑(Fintype.card V)
+def Thermal.distance : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℕ → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B t x =>
+  1 / 2 *
+    ∑ y ∈ Thermal.states G q B,
+      |ColoringFiveQuarters.markovPow (Thermal.states G q B) (Thermal.heat G q B) t x y - Thermal.gibbs G q B y|
+def Thermal.EntropyBound : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B C =>
+  ∀ (f : (V → ℕ) → ℝ),
+    (∀ x ∈ Thermal.states G q B, 0 ≤ f x) →
+      (Thermal.expect G q B fun x => Optimal.phi (f x)) - Optimal.phi (Thermal.expect G q B f) ≤
+        C * ∑ i, Thermal.expect G q B fun x => Optimal.phi (f x) - Optimal.phi (Thermal.resample G q B i f x)
+def Thermal.Near : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℝ → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B δ t =>
+  ∀ x ∈ Thermal.states G q B, Thermal.distance G q B t x ≤ δ
+def Thermal.MixingBound : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B C =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      δ ≤ 1 / 2 →
+        ∃ τ,
+          IsLeast {t | Thermal.Near G q B δ t} τ ∧
+            ↑τ ≤ C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ∧
+              ∀ (t : ℕ), C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ≤ ↑t → Thermal.Near G q B δ t
+def Rising.Low.kernel : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℝ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B η x y =>
+  Rising.Low.draw G η fun e =>
+    have T := Rising.Low.fiber G q B (Rising.Low.block e) x;
+    if y ∈ T then Thermal.weight G B y / ∑ z ∈ T, Thermal.weight G B z else 0
+def Rising.Low.near : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ → ℝ → ℝ → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q B η δ t =>
+  ∀ x ∈ Thermal.states G q B, Rising.Low.distance G q B η t x ≤ δ
+def NoSpare.Ordinary.ordSuccess.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [DecidableEq V] →
+      {G : SimpleGraph V} → [inst_2 : DecidableRel G.Adj] → SpareOne.EdgeOrder G → (V → ℕ) → ℕ → ℝ → ℕ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {G} [DecidableRel G.Adj] O rank q ε r =>
+  NoSpare.Estimate.countSuccess O (ColoringFiveQuarters.unifList q) q rank (NoSpare.Ordinary.ordK (Fintype.card V) q) ε
+    r
+def SpareOne.kernel.{u_1} : {V : Type u_1} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q x y =>
+  1 / 2 * ((if x = y then 1 else 0) + SpareOne.proposal G L q x y)
+def ColoringFiveQuarters.HasChainGap.{u_1} : {α : Type u_1} → Finset α → (α → α → ℝ) → ℝ → Prop :=
+fun {α} Ω₀ M γ =>
+  ∀ (f : α → ℝ),
+    γ * ColoringFiveQuarters.finVar Ω₀ f ≤
+      ColoringFiveQuarters.finInner Ω₀ f fun x => f x - ColoringFiveQuarters.markovApply Ω₀ M f x
+def Potts.Final.finalAlgNames.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] →
+          (A : V → Finset ℕ) → (β : Sym2 V → ℚ) → (ε δ : ℚ) → (Fin (Potts.Final.finalLenNames G A β ε δ) → Bool) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] A β ε δ w =>
+  Potts.Final.finalAlg G (Potts.Final.namesList A) (Potts.Final.nameSet A).card β ε δ w
+def Potts.tapeProb : {L : ℕ} → ((Fin L → Bool) → Prop) → ℝ :=
+fun {L} E => ↑(Finset.filter E Finset.univ).card / 2 ^ L
+def Bit.Work.Certified : Bit.Work.Machine → ℝ → ℚ → ℚ → ℕ → ℕ → Prop :=
+fun P z ε δ m B => (Bit.Work.decideSupport P = Bool.true ↔ 0 < z) ∧ Bit.Work.Scheme P z ε δ m B
+def Rising.Fields.partition : {V : Type} →
+  (G : SimpleGraph V) →
+    (V → Finset ℕ) → (Sym2 V → ℚ) → (V → ℕ → ℚ) → [Fintype V] → [DecidableEq V] → [DecidableRel G.Adj] → ℝ :=
+fun {V} G L β h [Fintype V] [DecidableEq V] [DecidableRel G.Adj] =>
+  ∑ x ∈ Fintype.piFinset L, (∏ e ∈ Potts.mono G x, ↑(β e)) * ∏ i, ↑(h i (x i))
+def Rising.Serial.kernel : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → (Finset V → ℝ) → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q w x y =>
+  (∑ i, ∑ c ∈ Finset.range q, Rising.Serial.trial G L w x i c y) / (↑(Fintype.card V) * ↑q)
+def Rising.Parallel.kernel : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → Bool → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q short =>
+  Rising.Rev.uniform (Potts.WSK.wskPairs q) (Rising.Parallel.update G L short)
+def PaperClaims.proper : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → Finset (V → ℕ) :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q =>
+  {x ∈ Fintype.piFinset fun x => Finset.range q | ∀ (i j : V), G.Adj i j → x i ≠ x j}
+def PaperClaims.choices : {V : Type} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → (V → ℕ) → V → Finset ℕ :=
+fun {V} [Fintype V] G [DecidableRel G.Adj] q x v => {c ∈ Finset.range q | ∀ (w : V), G.Adj v w → x w ≠ c}
+def PaperClaims.P : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q x y =>
+  (∑ v,
+      if y v ∈ PaperClaims.choices G q x v ∧ Function.update x v (y v) = y then 1 / ↑(PaperClaims.choices G q x v).card
+      else 0) /
+    ↑(Fintype.card V)
+def PaperClaims.M : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q x y =>
+  (∑ v,
+      ↑{c ∈ Finset.range q |
+              (if Function.update x v c ∈ PaperClaims.proper G q then Function.update x v c else x) = y}.card /
+        ↑q) /
+    ↑(Fintype.card V)
+def PaperClaims.step : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ((V → ℕ) → (V → ℕ) → ℝ) → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q K x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => (V → ℕ) → (V → ℕ) → ℝ) x (PaperClaims.step._f G q K) x_1 x_2
+def PaperClaims.succeeds : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ((V → ℕ) → (V → ℕ) → ℝ) → ℝ → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q K δ t =>
+  ∀ (x : V → ℕ),
+    (∀ (v : V), x v < q) →
+      (∀ (v w : V), G.Adj v w → x v ≠ x w) →
+        1 / 2 * ∑ y ∈ PaperClaims.proper G q, |PaperClaims.step G q K t x y - 1 / ↑(PaperClaims.proper G q).card| ≤ δ
+def PaperClaims.mixesBy : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ((V → ℕ) → (V → ℕ) → ℝ) → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q K δ T => ∃ t, ↑t ≤ T ∧ PaperClaims.succeeds G q K δ t
+def PaperClaims.avg : {V : Type} → Finset (V → ℕ) → ((V → ℕ) → ℝ) → ℝ :=
+fun {V} T f => (∑ x ∈ T, f x) / ↑T.card
+def PaperClaims.phi : ℝ → ℝ :=
+fun x => x * Real.log x
+def PaperClaims.entropy : {V : Type} → Finset (V → ℕ) → ((V → ℕ) → ℝ) → ℝ :=
+fun {V} T f => (PaperClaims.avg T fun x => PaperClaims.phi (f x)) - PaperClaims.phi (PaperClaims.avg T f)
+def PaperClaims.resampleMean : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → V → ((V → ℕ) → ℝ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q v f x =>
+  (∑ c ∈ PaperClaims.choices G q x v, f (Function.update x v c)) / ↑(PaperClaims.choices G q x v).card
+def PaperClaims.conditionalEntropy : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → V → ((V → ℕ) → ℝ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q v f x =>
+  PaperClaims.resampleMean G q v (fun y => PaperClaims.phi (f y)) x -
+    PaperClaims.phi (PaperClaims.resampleMean G q v f x)
+def TreeClaims.states : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → Finset (V → ℕ) :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L =>
+  {x ∈ Fintype.piFinset L | ∀ (v w : V), G.Adj v w → x v ≠ x w}
+def TreeClaims.changeSet : {V : Type} → [Fintype V] → (V → ℕ) → (V → ℕ) → Finset V :=
+fun {V} [Fintype V] x y => {i | x i ≠ y i}
+def TreeClaims.exchange : {V : Type} → [Fintype V] → SimpleGraph V → (V → ℕ) → (V → ℕ) → Prop :=
+fun {V} [Fintype V] G x y =>
+  (SimpleGraph.induce (↑(TreeClaims.changeSet x y)) G).IsTree ∧
+    ∀ i ∈ TreeClaims.changeSet x y, ∀ j ∈ TreeClaims.changeSet x y, x j = x i ∧ y j = y i ∨ x j = y i ∧ y j = x i
+def TreeClaims.K : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q x y =>
+  have n := ↑(Fintype.card V);
+  have neighbors := Finset.filter (TreeClaims.exchange G x) (TreeClaims.states G L);
+  1 / 2 *
+    ((if x = y then 1 else 0) +
+      ((if TreeClaims.exchange G x y then 1 / (n * ↑q) else 0) + if x = y then 1 - ↑neighbors.card / (n * ↑q) else 0))
+def TreeClaims.step : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => (V → ℕ) → (V → ℕ) → ℝ) x (TreeClaims.step._f G L q) x_1 x_2
+def TreeClaims.mean : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ((V → ℕ) → ℝ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L f =>
+  (∑ x ∈ TreeClaims.states G L, f x) / ↑(TreeClaims.states G L).card
+def TreeClaims.gap : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → ℕ → ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L q γ =>
+  ∀ (f : (V → ℕ) → ℝ),
+    (γ * TreeClaims.mean G L fun x => (f x - TreeClaims.mean G L f) * (f x - TreeClaims.mean G L f)) ≤
+      TreeClaims.mean G L fun x => f x * (f x - ∑ y ∈ TreeClaims.states G L, TreeClaims.K G L q x y * f y)
+def PottsClaims.weight : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → (Sym2 V → ℝ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L B x =>
+  (if x ∈ Fintype.piFinset L then 1 else 0) *
+    ∏ e ∈ G.edgeFinset with Sym2.lift ⟨fun u v => Decidable.decide (x u = x v), ⋯⟩ e = Bool.true, B e
+def PottsClaims.heat : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → (Sym2 V → ℝ) → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L B x y =>
+  (↑(Fintype.card V))⁻¹ *
+    ∑ v,
+      ∑ c ∈ L v,
+        if y = Function.update x v c then
+          PottsClaims.weight G L B (Function.update x v c) / ∑ d ∈ L v, PottsClaims.weight G L B (Function.update x v d)
+        else 0
+def PottsClaims.steps : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → (Sym2 V → ℝ) → ℕ → (V → ℕ) → (V → ℕ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L B x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => (V → ℕ) → (V → ℕ) → ℝ) x (PottsClaims.steps._f G L B) x_1 x_2
+def PottsClaims.degreeExp : ℕ → ℝ → ℝ :=
+fun q b => 4 * (↑q - 1) / b
+def PottsClaims.timeBound : ℕ → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun n m q b δ =>
+  have k := PottsClaims.degreeExp q b;
+  ↑n * (Real.exp k * (↑m + 1) ^ k) * ((↑m * Real.log (1 / b) + ↑n * Real.log ↑q) / 2 + Real.log (1 / δ))
+def CountClaims.succeeds : CountClaims.Procedure → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun proc Z ε δ bound =>
+  (Z = 0 → ∀ (w : Fin proc.bits → Bool), proc.run w = 0) ∧
+    (0 < Z → ∀ (w : Fin proc.bits → Bool), 0 < proc.run w) ∧
+      1 - δ ≤ ↑{w | |proc.run w - Z| ≤ ε * Z}.card / 2 ^ proc.bits ∧ ↑proc.bits ≤ bound
+def CountClaims.budget : ℝ → ℝ → ℝ → ℝ :=
+fun N ε δ => 2 ^ 256 * N ^ 80 * (1 / ε) ^ 32 * (Real.log (1 / δ) + 1)
+def CountClaims.mono : {V : Type} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → ℕ) → Finset (Sym2 V) :=
+fun {V} [Fintype V] G [DecidableRel G.Adj] x =>
+  {e ∈ G.edgeFinset | Sym2.lift ⟨fun u v => Decidable.decide (x u = x v), ⋯⟩ e = Bool.true}
+def CountClaims.partition : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → (Sym2 V → ℚ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L β =>
+  ∑ x ∈ Fintype.piFinset L, ∏ e ∈ CountClaims.mono G x, ↑(β e)
+def CountClaims.pottsProc : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → Finset ℕ) → (Sym2 V → ℚ) → ℚ → ℚ → CountClaims.Procedure :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] L β ε δ =>
+  { bits := Potts.Final.finalLenNames G L β ε δ, run := Potts.Final.finalAlgNames G L β ε δ }
+def CountClaims.count : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] q =>
+  ↑{x ∈ Fintype.piFinset fun x => Finset.range q | ∀ (i j : V), G.Adj i j → x i ≠ x j}.card
+def CountClaims.colorProc : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℚ → ℚ → ℕ → CountClaims.Procedure :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] ε δ q =>
+  if 2 * ↑G.edgeFinset.card < ε * ↑q then { bits := 0, run := fun x => ↑q ^ Fintype.card V }
+  else CountClaims.pottsProc G (fun x => Finset.range q) (fun x => 0) ε δ
+Endpoint.External.island_gap.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (L : V → Finset ℕ),
+        (∀ (v : V), L v ⊆ Finset.range q) →
+          (∀ (v : V), G.degree v + 2 ≤ (L v).card) →
+            999 * q ≤ 1000 * Fintype.card V →
+              1000 * Fintype.card V ≤ 1001 * q →
+                (∀ (v : V), 1000 * (Fintype.card V - 1 - G.degree v) ≤ q) →
+                  Endpoint.Pinning.TreeBound G L → ColoringFiveQuarters.HasUnitRateGap G L (c / ↑q ^ 80)
+Endpoint.External.exists_block_move.{u} {W : Type u} [Fintype W] [DecidableEq W] {G : SimpleGraph W}
+  [DecidableRel G.Adj] {q : ℕ} (P : Endpoint.External.BlockPartition G q) (hc : P.Covers) (f : (W → ℕ) → ℝ) (v : W) :
+  ∃ b,
+    ∀ (x y : ↥(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))),
+      (∀ (w : W), w ≠ v → ↑x w = ↑y w) → Endpoint.External.blockMean P f b x = Endpoint.External.blockMean P f b y
+Endpoint.External.nested_blocks_scales.{u} {W : Type u} [Fintype W] [DecidableEq W] {G : SimpleGraph W}
+  [DecidableRel G.Adj] {q : ℕ} (hdeg : ∀ (v : W), G.degree v + 2 ≤ q) (hq : 0 < q)
+  (hT : Endpoint.Pinning.TreeBound G (ColoringFiveQuarters.unifList q)) {t a b : ℝ} (ht : 0 < t) (hta : t ≤ a / 100)
+  (hab : a ≤ b) (ha : a ≤ 1 / 2000) (hb : b ≤ 1 / 2000) :
+  ∃ I,
+    ∃ (hPa : Endpoint.Geometry.Partition G (↑q) t a I) (hPb : Endpoint.Geometry.Partition G (↑q) t b I),
+      (∀ v ∈ I, Endpoint.Geometry.island G (↑q) t a v ⊆ Endpoint.Geometry.island G (↑q) t b v) ∧
+        Endpoint.Geometry.leftover G (↑q) t b I ⊆ Endpoint.Geometry.leftover G (↑q) t a I ∧
+          Endpoint.Geometry.weak G (↑q) t a I ⊆ Endpoint.Geometry.leftover G (↑q) t b I ∧
+            (∀ v ∈ I,
+                Endpoint.Geometry.edges G (Endpoint.Geometry.island G (↑q) t a v)
+                    (Endpoint.Geometry.weak G (↑q) t a I) ≤
+                  5 * t ^ 2 * ↑q ^ 2) ∧
+              (Endpoint.External.ofPartition t a I hPa ha).Covers ∧
+                (Endpoint.External.ofPartition t b I hPb hb).Covers ∧
+                  ∀ (f : (W → ℕ) → ℝ),
+                    ∑ x,
+                          1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card *
+                            Endpoint.Routing.departure (fun y => f ↑y)
+                              (Endpoint.External.blockMean (Endpoint.External.ofPartition t a I hPa ha) f) x ≤
+                        Endpoint.External.blockC * ↑q ^ 80 *
+                          ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                            (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f) ∧
+                      ∑ x,
+                          1 / ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card *
+                            Endpoint.Routing.departure (fun y => f ↑y)
+                              (Endpoint.External.blockMean (Endpoint.External.ofPartition t b I hPb hb) f) x ≤
+                        Endpoint.External.blockC * ↑q ^ 80 *
+                          ColoringFiveQuarters.finInner (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) f
+                            (ColoringFiveQuarters.Lop G (ColoringFiveQuarters.unifList q) f)
+Endpoint.polynomial_mixing.{u} : Endpoint.Statement
+Endpoint.theoremA.{u} : Endpoint.TheoremA
+Potts.Jerrum.jerrum_polynomial_mixing.{u} :
+  ∃ C,
+    2 ≤ C ∧
+      ∀ (W : Type u) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (F : SimpleGraph W)
+        [inst_3 : DecidableRel F.Adj] (k : ℕ) (hk : F.maxDegree + 2 ≤ k),
+        have n := ↑(Fintype.card W);
+        have B := (n + 1) ^ C;
+        have γ := (↑k - ↑F.maxDegree) / ↑k * (1 / B);
+        ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+            (ColoringFiveQuarters.heatBathKernel F (ColoringFiveQuarters.unifList k)) (1 / B) ∧
+          ColoringFiveQuarters.IsRevPSDChain (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+              (Potts.Jerrum.jerrumKernel F k) ∧
+            ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+                (Potts.Jerrum.jerrumKernel F k) γ ∧
+              1 / ((1 + ↑F.maxDegree / 2) * B) ≤ γ ∧
+                (∀ σ ∈ ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k),
+                    ∀ (t : ℕ),
+                      (ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k)) fun y =>
+                          ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω F (ColoringFiveQuarters.unifList k))
+                            (Potts.Jerrum.jerrumKernel F k) t σ y) ≤
+                        1 / 2 * √(↑k ^ Fintype.card W - 1) * Real.exp (-γ * ↑t)) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ε < 1 →
+                        ∃ (hex : ∃ t, Potts.Jerrum.jerrumWorstDistance F k hk t ≤ ε),
+                          IsLeast {t | Potts.Jerrum.jerrumWorstDistance F k hk t ≤ ε}
+                              (Potts.Jerrum.jerrumMixingTime F k hk ε hex) ∧
+                            Potts.Jerrum.jerrumMixingTime F k hk ε hex ≤
+                                ⌈(1 + ↑F.maxDegree / 2) * B * (n * Real.log ↑k / 2 + Real.log (1 / (2 * ε)))⌉₊ ∧
+                              ↑(Potts.Jerrum.jerrumMixingTime F k hk ε hex) ≤
+                                (n + 1) ^ (C + 1) * (n * Real.log ↑k + Real.log (1 / ε)) + 1
+Optimal.polynomial_mixing :
+  ∃ A,
+    0 < A ∧
+      ∃ C,
+        2 ≤ C ∧
+          ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q) (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∀ (t : ℕ),
+                  A * ↑(Fintype.card V) ^ C * Real.log (1 / δ) ≤ ↑t →
+                    Endpoint.worstDistance G q hq t ≤ δ ∧ Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ
+Optimal.polynomial_mixing_time :
+  ∃ A,
+    0 < A ∧
+      ∃ C,
+        2 ≤ C ∧
+          ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+            [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q) (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∃ (hH : ∃ t, Endpoint.worstDistance G q hq t ≤ δ) (hJ :
+                  ∃ t, Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ),
+                  ↑(Endpoint.mixingTime G q hq δ hH) ≤ A * ↑(Fintype.card V) ^ C * Real.log (1 / δ) ∧
+                    ↑(Potts.Jerrum.jerrumMixingTime G q hq δ hJ) ≤ A * ↑(Fintype.card V) ^ C * Real.log (1 / δ)
+Optimal.optimal_mixing_time (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (hq : G.maxDegree + 2 ≤ q),
+        (1 + ε) * ↑G.maxDegree ≤ ↑q →
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 / 2 →
+                ∃ (hH : ∃ t, Endpoint.worstDistance G q hq t ≤ δ) (hJ :
+                  ∃ t, Potts.Jerrum.jerrumWorstDistance G q hq t ≤ δ),
+                  ↑(Endpoint.mixingTime G q hq δ hH) ≤ C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ∧
+                    ↑(Potts.Jerrum.jerrumMixingTime G q hq δ hJ) ≤
+                      C * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ)
+Optimal.uniform_tensorization (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]
+        (q : ℕ), G.maxDegree + 2 ≤ q → (1 + ε) * ↑G.maxDegree ≤ ↑q → Optimal.AT G q B
+NoSpare.Ordinary.ordinary_target.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] [Nonempty V] (O : SpareOne.EdgeOrder G) {rank : V → ℕ} (hr : Function.Injective rank) {q : ℕ}
+  (hΔ : G.maxDegree ≤ q) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) {r : ℕ} (hrδ : 4 * Real.log (1 / δ) ≤ ↑r) :
+  (q = 0 → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = 0) ∧
+    (q = 1 → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = if G.edgeFinset = ∅ then 1 else 0) ∧
+      (q = 2 →
+          (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card =
+            if G.Colorable 2 then 2 ^ Fintype.card G.ConnectedComponent else 0) ∧
+        (¬G.CliqueFree (q + 1) → (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card = 0) ∧
+          (2 * ↑G.edgeFinset.card < ε * ↑q →
+              |↑q ^ Fintype.card V - ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card| ≤
+                ε * ↑(ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).card) ∧
+            (3 ≤ q → G.CliqueFree (q + 1) → 1 - δ ≤ NoSpare.Ordinary.ordSuccess O rank q ε r)
+NoSpare.Tape.fair_bits.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {O : SpareOne.EdgeOrder G} {A : V → Finset ℕ} {p : ℕ} {rank : V → ℕ} [Nonempty V]
+  (hA : ∀ (v : V), A v ⊆ Finset.range p) (hd : ∀ (v : V), G.degree v ≤ (A v).card) (hr : Function.Injective rank)
+  {K : ℝ} (hK : NoSpare.Proliferation G A p K) (hK1 : 1 ≤ K) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) {r : ℕ}
+  (hrδ : 4 * Real.log (1 / δ) ≤ ↑r) (B : ℕ) :
+  have Ma := NoSpare.Estimate.activity K ε;
+  let T := (2 * r + 1) * NoSpare.Tape.batchLength p Ma (ε / 2);
+  ∃ (hD : 0 < NoSpare.Tape.D V p Ma),
+    1 - δ - ↑T * ↑(NoSpare.Tape.D V p Ma) / ↑(2 ^ B) ≤
+      SpareOne.ticketProb
+        (SpareOne.ticketSuccess hD fun w =>
+          |NoSpare.Tape.tapeMedian O A p rank Ma (ε / 2) r w - ↑(ColoringFiveQuarters.Ω G A).card| ≤
+            ε * ↑(ColoringFiveQuarters.Ω G A).card)
+NoSpare.Cost.graph_tickets_le.{u_1} {q : ℕ} {ε : ℝ} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V]
+  (G : SimpleGraph V) [DecidableRel G.Adj] (hq : 3 ≤ q) (hεq : ε * ↑q ≤ 2 * ↑G.edgeFinset.card) (hε : 0 < ε)
+  (hε1 : ε < 1) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+  ↑(NoSpare.Cost.ordTickets (Fintype.card V) q G.edgeFinset.card ⌈4 * Real.log (1 / δ)⌉₊ ε) ≤
+    10 ^ 17 * (8 * Real.log (1 / δ) + 3) * ↑(Fintype.card V) ^ 54 * (1 / ε) ^ 20
+SpareOne.sampler_gap.{u_3} {V : Type u_3} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ) (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q) :
+  ColoringFiveQuarters.HasChainGap (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q)
+    (1 / (2 * ↑(Fintype.card V) * ↑q))
+SpareOne.sampler_mixing.{u_3} {V : Type u_3} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ) (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hs : ∀ (i : V), L i ⊆ Finset.range q) (hq : 0 < q) {η : ℝ} (hη : 0 < η) {σ : V → ℕ}
+  (hσ : σ ∈ ColoringFiveQuarters.Ω G L) {t : ℕ}
+  (ht : 2 * ↑(Fintype.card V) * ↑q * (↑(Fintype.card V) * Real.log ↑q + Real.log (1 / η)) ≤ ↑t) :
+  (ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L) fun y =>
+      ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q) t σ y) ≤
+    η
+SpareOne.delta_plus_one_fpras.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] (O : SpareOne.EdgeOrder G) (rank : V → ℕ) (hrank : Function.Injective rank) {ε δ : ℝ}
+  (he : 0 < ε) (he' : ε < 1) (hd : 0 < δ) (hd' : δ < 1) :
+  let n := Fintype.card V;
+  let q := G.maxDegree + 1;
+  have L := ColoringFiveQuarters.unifList q;
+  have r := ⌈4 * Real.log (1 / (δ / 2))⌉₊;
+  have T := SpareOne.totalSteps n q G.edgeFinset.card r ε;
+  let D := 2 * n * q;
+  have B := SpareOne.blockBits T D δ;
+  (ColoringFiveQuarters.Ω G L).Nonempty ∧
+    ↑T ≤ 274499 * (8 * Real.log (1 / (δ / 2)) + 3) * ↑n ^ 12 * (1 / ε) ^ 3 ∧
+      ∀ σ ∈ ColoringFiveQuarters.Ω G L,
+        1 - δ ≤
+          SpareOne.ticketProb
+            (SpareOne.ticketSuccess ⋯ fun w =>
+              |SpareOne.tapeMedian O L q rank σ ε r w - ↑(ColoringFiveQuarters.Ω G L).card| ≤
+                ε * ↑(ColoringFiveQuarters.Ω G L).card)
+Potts.Final.list_potts_fpras_names.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (A : V → Finset ℕ) (β : Sym2 V → ℚ) (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+  (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(A v).card) (ε δ : ℚ) (hε : 0 < ε) (hε1 : ε < 1)
+  (hδ : 0 < δ) (hδ1 : δ < 1) (Z : ℝ) (hZdef : Z = ∑ x ∈ Fintype.piFinset A, ∏ e ∈ Potts.mono G x, ↑(β e)) :
+  (Potts.Rotor.rotorTest (Potts.Final.zeroGraph G β) A = Bool.true ↔ 0 < Z) ∧
+    (Z = 0 → ∀ (w : Fin (Potts.Final.finalLenNames G A β ε δ) → Bool), Potts.Final.finalAlgNames G A β ε δ w = 0) ∧
+      (0 < Z → ∀ (w : Fin (Potts.Final.finalLenNames G A β ε δ) → Bool), 0 < Potts.Final.finalAlgNames G A β ε δ w) ∧
+        (1 - ↑δ ≤ Potts.tapeProb fun w => |Potts.Final.finalAlgNames G A β ε δ w - Z| ≤ ↑ε * Z) ∧
+          ↑(Potts.Final.finalLenNames G A β ε δ) ≤
+            2 ^ 256 * (↑(Fintype.card V) + ↑G.edgeFinset.card + ↑(Finset.univ.biUnion A).card + 2) ^ 80 *
+                (1 / ↑ε) ^ 32 *
+              (Real.log (1 / ↑δ) + 1)
+Potts.list_potts_mixing.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] {L : V → Finset ℕ} {B : Sym2 V → ℝ} {q : ℕ} (hL : ∀ (v : V), L v ⊆ Finset.range q)
+  (hLne : ∀ (v : V), (L v).Nonempty) {b : ℝ} (hb : 0 < b) (hB : ∀ e ∈ G.edgeFinset, b ≤ B e ∧ B e ≤ 1)
+  (hspare : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - B e) ≤ ↑(L v).card) {ε : ℝ} (hε : 0 < ε) {x₀ : V → ℕ}
+  (hx₀ : x₀ ∈ Fintype.piFinset L) {t : ℕ}
+  (ht : Potts.Loc.mixTime (Fintype.card V) G.edgeFinset.card q b ε (Potts.Loc.critD q b G.edgeFinset.card) ≤ t) :
+  Potts.Loc.tvDist (Fintype.piFinset L) (Potts.Loc.heatPow L (Potts.pw G B L) t x₀)
+      (Potts.Loc.normLaw (Fintype.piFinset L) (Potts.pw G B L)) ≤
+    ε
+Thermal.theoremG (ε : ℝ) (he : 0 < ε) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (q : ℕ)
+        (B : ℝ),
+        Thermal.Allowed ε G.maxDegree q B →
+          (Thermal.states G q B).Nonempty ∧ Thermal.EntropyBound G q B C ∧ (Nonempty V → Thermal.MixingBound G q B C)
+Thermal.Exceptions.corollary_1_1 {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (L : V → Finset ℕ) (β : Sym2 V → ℚ) (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1) (η δ : ℚ) (hη : 0 < η) (hη1 : η < 1)
+  (hd : 0 < δ) (hd1 : δ < 1) :
+  have S := Thermal.Exceptions.exceptional G L β;
+  have R := ∏ i ∈ S, (L i).card;
+  (Thermal.Exceptions.test G S L β = Bool.true ↔ 0 < Thermal.Exceptions.Z G L β) ∧
+    Thermal.Exceptions.Estimate (Thermal.Exceptions.bits G S L β η δ) (Thermal.Exceptions.estimate G S L β η δ)
+        (Thermal.Exceptions.Z G L β) ↑η ↑δ ∧
+      ↑(Thermal.Exceptions.bits G S L β η δ) ≤ Thermal.Exceptions.bitBound G L η δ R
+Rising.relative_entropy {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {s : Finset V} {σ : V → ℕ} {f : (V → ℕ) → ℝ} {κ : ℝ} {q S : ℕ} (hk : 0 < κ) (hk1 : κ < 1)
+  (hS : 0 < S) (hD : ↑G.maxDegree / ↑S ≤ 1 / κ - 1) (hq : ∀ (i : V), L i ⊆ Finset.range q)
+  (hL : ∀ (i : V), G.degree i + S ≤ (L i).card) (hσ : σ ∈ ColoringFiveQuarters.Ω G L)
+  (hf : ∀ x ∈ Endpoint.Pinning.pinned G L s σ, 0 ≤ f x) :
+  have T := Endpoint.Pinning.pinned G L s σ;
+  Optimal.ent T f ≤
+    Rising.relativeCost κ *
+      (∑ i ∈ s, Rising.lossAt T (Rising.siteView i) f +
+        ∑ i ∈ s, ∑ j ∈ Rising.tightEdges G L s i, Rising.lossAt T (Rising.pairView i j) f)
+Rising.serial_chains (r α : ℝ) (hr : 1 ≤ r) (hα : 0 < α) :
+  ∃ C,
+    0 < C ∧
+      ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (L : V → Finset ℕ) (q S : ℕ),
+        (∀ (i : V), L i ⊆ Finset.range q) →
+          (∀ (i : V), G.degree i + S ≤ (L i).card) →
+            0 < S →
+              1 + ↑G.maxDegree / ↑S ≤ r →
+                ∀ (P : ℕ → ℝ),
+                  (∀ (k : ℕ), 0 ≤ P k ∧ P k ≤ 1) →
+                    α ≤ P 1 →
+                      α ≤ P 2 →
+                        ∀ (δ : ℝ),
+                          0 < δ →
+                            δ ≤ 1 / 2 →
+                              ∀ (N : ℕ),
+                                C * ↑(Fintype.card V) * (↑q / ↑S) * Real.log (↑(Fintype.card V) / δ) ≤ ↑N →
+                                  ∀ x ∈ ColoringFiveQuarters.Ω G L,
+                                    ∀ (w : Finset V → ℝ),
+                                      w = Rising.Serial.tree G ∨
+                                          w = Rising.Serial.truncate (Rising.Serial.tree G) ∨
+                                            w = Rising.Serial.flip P ∨
+                                              w = Rising.Serial.truncate (Rising.Serial.flip P) →
+                                        ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+                                            (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L)
+                                              (Rising.Serial.kernel G L q w) N x) ≤
+                                          δ
+Rising.Serial.tree_mixing {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {x : V → ℕ} {q : ℕ} [Nonempty V] {S N : ℕ} {κ δ : ℝ} (hq : ∀ (i : V), L i ⊆ Finset.range q)
+  (hL : ∀ (i : V), G.degree i + S ≤ (L i).card) (hS : 0 < S) (hk : 0 < κ) (hk1 : κ < 1)
+  (hD : ↑G.maxDegree / ↑S ≤ 1 / κ - 1) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2)
+  (hN : Rising.Serial.cost κ (1 / 2) * ↑(Fintype.card V) * (↑q / ↑S) * Real.log (↑(Fintype.card V) / δ) ≤ ↑N)
+  (hx : x ∈ ColoringFiveQuarters.Ω G L) :
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+      (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (SpareOne.kernel G L q) N x) ≤
+    δ
+Rising.Nearby.mixing {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset ℕ}
+  {σ : V → ℕ} {q d : ℕ} [Nonempty V] (hq : ∀ (i : V), L i ⊆ Finset.range q)
+  (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hd : ∀ (i : V), (L i).card = G.degree i + 1 → ∃ j, G.Reachable i j ∧ G.dist i j ≤ d ∧ G.degree j + 2 ≤ (L j).card)
+  {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) {N : ℕ}
+  (hN : Rising.Nearby.cost q d * ↑(Fintype.card V) * Real.log (↑(Fintype.card V) / δ) ≤ ↑N)
+  (hσ : σ ∈ ColoringFiveQuarters.Ω G L) :
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+        (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (ColoringFiveQuarters.heatBathKernel G L) N σ) ≤
+      δ ∧
+    ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+        (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (Rising.Nearby.proposal G L q) N σ) ≤
+      δ
+Rising.Parallel.colorwise {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {f : (V → ℕ) → ℝ} {q : ℕ} (hq : ∀ (i : V), L i ⊆ Finset.range q) (hq' : 2 ≤ q)
+  (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card) (hT : (ColoringFiveQuarters.Ω G L).Nonempty)
+  (hf : ∀ x ∈ ColoringFiveQuarters.Ω G L, 0 ≤ f x) :
+  Optimal.ent (ColoringFiveQuarters.Ω G L) f ≤
+    Rising.Parallel.constant q *
+      ∑ p ∈ Potts.WSK.wskPairs q,
+        (Optimal.ent (ColoringFiveQuarters.Ω G L) f -
+          Optimal.ent (ColoringFiveQuarters.Ω G L)
+            (Rising.Bits.sweep (Rising.Switch.step G L p) (Rising.Charge.atoms G Finset.univ) f))
+Rising.Parallel.colorwise_full {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {f : (V → ℕ) → ℝ} {q : ℕ} (hq : ∀ (i : V), L i ⊆ Finset.range q) (hq' : 2 ≤ q)
+  (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card) (hT : (ColoringFiveQuarters.Ω G L).Nonempty)
+  (hf : ∀ x ∈ ColoringFiveQuarters.Ω G L, 0 ≤ f x) :
+  Optimal.ent (ColoringFiveQuarters.Ω G L) f ≤
+    Rising.Parallel.constant q *
+      ∑ p ∈ Potts.WSK.wskPairs q, Rising.lossAt (ColoringFiveQuarters.Ω G L) (Rising.Switch.tag p) f
+Rising.Parallel.mixing {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {x : V → ℕ} {q : ℕ} [Nonempty V] (hq : ∀ (i : V), L i ⊆ Finset.range q) (hq' : 2 ≤ q)
+  (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) {N : ℕ}
+  (hN : Rising.Parallel.rounds q * Real.log (↑(Fintype.card V) / δ) ≤ ↑N) (hx : x ∈ ColoringFiveQuarters.Ω G L)
+  (short : Bool) :
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+      (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L) (Rising.Parallel.kernel G L q short) N x) ≤
+    δ
+Rising.Parallel.wsk_logarithmic {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {x : V → ℕ} {q : ℕ} [Nonempty V] (hq : G.maxDegree + 1 ≤ q) (hq' : 2 ≤ q) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2)
+  {N : ℕ} (hN : Rising.Parallel.rounds q * Real.log (↑(Fintype.card V) / δ) ≤ ↑N)
+  (hx : x ∈ ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) :
+  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+      (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+        (Potts.WSK.wskKernel G q) N x) ≤
+    δ
+Rising.Low.upper {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {q : ℕ} {B η : ℝ}
+  [Nonempty V] (hB : 0 ≤ B) (h1 : B ≤ 1) (hη : 0 ≤ η) (hu : η ≤ 1) (hp : 0 < B + η) (hq : G.maxDegree + 1 ≤ q) :
+  Rising.Low.Fast G q B η (Rising.Low.hotCost q / (B + η))
+Rising.Low.uniform (ε η : ℝ) (he : 0 < ε) (hη : 0 < η) (hu : η ≤ 1) :
+  ∃ M,
+    0 < M ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (B : ℝ),
+        2 ≤ q → 0 ≤ B → B ≤ 1 → (1 + ε) * (1 - B) * ↑G.maxDegree ≤ ↑q → Rising.Low.Fast G q B η M
+Rising.Low.slack (ε : ℝ) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (B η : ℝ),
+        Thermal.Allowed ε G.maxDegree q B → 0 ≤ η → η ≤ 1 → Rising.Low.Fast G q B η M
+Rising.Low.lower {q : ℕ} {B η δ : ℝ} {n t : ℕ} (hq : 2 ≤ q) (hn : Rising.Low.minimum q ≤ n) (hB : 0 ≤ B) (h1 : B ≤ 1)
+  (hη : 0 ≤ η) (hu : η ≤ 1) (hp : 0 < B + η) (hd : 0 < δ) (hd1 : δ ≤ 1 / 4)
+  (ht : ∀ x ∈ Thermal.states (Rising.Low.cliques q n) q B, Rising.Low.distance (Rising.Low.cliques q n) q B η t x ≤ δ) :
+  ↑n * Real.log (↑n / δ) / (20 * ↑q ^ 2 * (B + η)) ≤ ↑t
+Rising.Low.theoremJ (q : ℕ) (hq : 2 ≤ q) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        1024 * q ^ 2 ≤ n →
+          ∀ (B η δ : ℝ),
+            0 ≤ B →
+              B ≤ 1 →
+                0 ≤ η →
+                  η ≤ 1 →
+                    0 < B + η →
+                      0 < δ →
+                        δ ≤ 1 / 4 →
+                          (∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+                              [inst_2 : DecidableRel G.Adj],
+                              Fintype.card V = n →
+                                G.maxDegree ≤ q - 1 →
+                                  ∃ t,
+                                    IsLeast {t | Rising.Low.near G q B η δ t} t ∧
+                                      ↑t ≤ C / (B + η) * ↑n * Real.log (↑n / δ)) ∧
+                            Fintype.card (Rising.Low.Nodes q n) = n ∧
+                              (Rising.Low.cliques q n).maxDegree = q - 1 ∧
+                                ∃ t,
+                                  IsLeast {t | Rising.Low.near (Rising.Low.cliques q n) q B η δ t} t ∧
+                                    ↑n * Real.log (↑n / δ) / (20 * ↑q ^ 2 * (B + η)) ≤ ↑t
+Rising.Matching.lower {m q t : ℕ} (hq : 3 ≤ q) (ht : 32 * (q * (q - 1)) ^ 2 * 4 ^ t ≤ m) (short : Bool) :
+  Rising.Matching.start m (0, 1) ∈ Rising.Matching.space m q ∧
+    3 / 8 ≤
+      ColoringFiveQuarters.tvDist (Rising.Matching.space m q)
+        (ColoringFiveQuarters.markovPow (Rising.Matching.space m q)
+          (Rising.Parallel.kernel (Rising.Matching.graph m) (ColoringFiveQuarters.unifList q) q short) t
+          (Rising.Matching.start m (0, 1)))
+Rising.Matching.wsk_lower {m q t : ℕ} (hq : 3 ≤ q) (ht : 32 * (q * (q - 1)) ^ 2 * 4 ^ t ≤ m) :
+  3 / 8 ≤
+    ColoringFiveQuarters.tvDist (Rising.Matching.space m q)
+      (ColoringFiveQuarters.markovPow (Rising.Matching.space m q) (Potts.WSK.wskKernel (Rising.Matching.graph m) q) t
+        (Rising.Matching.start m (0, 1)))
+Rising.Matching.clock {m q t : ℕ} (hq : 3 ≤ q) (hm : 0 < m) (short : Bool)
+  (ht :
+    ∀ x ∈ Rising.Matching.space m q,
+      ColoringFiveQuarters.tvDist (Rising.Matching.space m q)
+          (ColoringFiveQuarters.markovPow (Rising.Matching.space m q)
+            (Rising.Parallel.kernel (Rising.Matching.graph m) (ColoringFiveQuarters.unifList q) q short) t x) ≤
+        1 / 4) :
+  Real.log (↑m / (32 * ↑(q * (q - 1)) ^ 2)) < ↑t * Real.log 4
+Rising.Parallel.one_round {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {x y : V → ℕ} (hq : ∀ (i : V), L i ⊆ Finset.range 2) (hL : ∀ (i : V), G.degree i + 1 ≤ (L i).card)
+  (hx : x ∈ ColoringFiveQuarters.Ω G L) (hy : y ∈ ColoringFiveQuarters.Ω G L) (short : Bool) :
+  Rising.Parallel.kernel G L 2 short x y = 1 / ↑(ColoringFiveQuarters.Ω G L).card
+Rising.Soft.unequal_temperatures {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r η t : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) (ht : 0 < t)
+  (ht' : t ≤ 1 / 2) (hq : Rising.Soft.Spare (Rising.Soft.cold G B t) L) (hη : 0 ≤ η) (hu : η ≤ 1)
+  (hp : 0 < Rising.Soft.edgeMinimum (Rising.Soft.exchanges G L B t) B + η) :
+  Rising.Soft.Fast G L B (Rising.Soft.pairKernel G L B t η)
+    (Rising.Soft.pairTime ⋯ t / (Rising.Soft.edgeMinimum (Rising.Soft.exchanges G L B t) B + η))
+Rising.Soft.default_pair {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r η : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) (hη : 0 ≤ η)
+  (hu : η ≤ 1) (hp : 0 < Rising.Soft.edgeMinimum (Rising.Soft.exchanges G L B (Rising.Soft.coldLevel r)) B + η) :
+  Rising.Soft.Fast G L B (Rising.Soft.pairKernel G L B (Rising.Soft.coldLevel r) η)
+    (Rising.Soft.pairTime ⋯ (Rising.Soft.coldLevel r) /
+      (Rising.Soft.edgeMinimum (Rising.Soft.exchanges G L B (Rising.Soft.coldLevel r)) B + η))
+Rising.Soft.proposal_mixing {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r t : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) (ht : 0 < t)
+  (hq : Rising.Soft.Spare (Rising.Soft.cold G B t) L) (hem : ∀ (i j : V), ¬(Rising.Soft.exchanges G L B t).Adj i j) :
+  Rising.Soft.Fast G L B (Rising.Soft.proposalKernel G L B) (Rising.Soft.proposalTime ⋯ t)
+Rising.Soft.proposal_law {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {x : V → ℕ} (hb : ∀ (e : Sym2 V), 0 ≤ B e) (hx : x ∈ Rising.Soft.support G L B)
+  (y : V → ℕ) : Rising.Soft.proposalKernel G L B x y = (∑ i, Rising.Soft.proposeAt G L B i x y) / ↑(Fintype.card V)
+Rising.Soft.two_slack_proposals {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) (hs : 2 ≤ S) :
+  Rising.Soft.Fast G L B (Rising.Soft.proposalKernel G L B) (Rising.Soft.proposalTime ⋯ (Rising.Soft.coldLevel r))
+Rising.Soft.support_ne {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r t : ℝ} (h : Rising.Soft.Fits G L B S r) (ht : 0 < t)
+  (hq : Rising.Soft.Spare (Rising.Soft.cold G B t) L) : (Rising.Soft.support G L B).Nonempty
+Rising.Soft.entropy_with_exchanges {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {σ : V → ℕ} {S r : ℝ} {f : (V → ℕ) → ℝ} {t : ℝ} (h : Rising.Soft.Fits G L B S r)
+  (ht : 0 < t) (hq : Rising.Soft.Spare (Rising.Soft.cold G B t) L) (hf : ∀ x ∈ Rising.Soft.space L, 0 ≤ f x)
+  (s : Finset V) (hσ : σ ∈ Rising.Soft.space L) (hn : (Rising.Soft.supported G B (Rising.Soft.pin L s σ)).Nonempty) :
+  have μ := Rising.Soft.onSupport G B;
+  have T := Rising.Soft.supported G B (Rising.Soft.pin L s σ);
+  let H := Rising.Soft.exchanges G L B t;
+  Thermal.ent μ T f ≤
+    Rising.Soft.exchangeCost ⋯ t *
+      ∑ i ∈ s,
+        (Rising.Soft.expected μ T f (Optimal.Split.outside {i}) +
+          ∑ j ∈ s with (H.Adj i) j, Rising.Soft.expected μ T f (Rising.Soft.swapTag i j))
+Rising.Soft.pinned_one_site {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {σ : V → ℕ} {S r : ℝ} {f : (V → ℕ) → ℝ} {t : ℝ} (h : Rising.Soft.Fits G L B S r)
+  (ht : 0 < t) (hq : Rising.Soft.Spare (Rising.Soft.cold G B t) L)
+  (hem : ∀ (i j : V), ¬(Rising.Soft.exchanges G L B t).Adj i j) (hf : ∀ x ∈ Rising.Soft.space L, 0 ≤ f x) (s : Finset V)
+  (hσ : σ ∈ Rising.Soft.space L) (hn : (Rising.Soft.supported G B (Rising.Soft.pin L s σ)).Nonempty) :
+  have μ := Rising.Soft.onSupport G B;
+  have T := Rising.Soft.supported G B (Rising.Soft.pin L s σ);
+  Thermal.ent μ T f ≤ Rising.Soft.exchangeCost ⋯ t * ∑ i ∈ s, Rising.Soft.expected μ T f (Optimal.Split.outside {i})
+Rising.Soft.pair_reversible {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r η : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) (t : ℝ) (hη : 0 ≤ η)
+  (hu : η ≤ 1) : Rising.Soft.Reversible G L B (Rising.Soft.pairKernel G L B t η)
+Rising.Soft.proposal_reversible {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {S r : ℝ} [Nonempty V] (h : Rising.Soft.Fits G L B S r) :
+  Rising.Soft.Reversible G L B (Rising.Soft.proposalKernel G L B)
+Rising.Soft.expected_edge {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {L : V → Finset ℕ} {B : Sym2 V → ℝ} {s : Finset V} {σ : V → ℕ} {i j : V} {f : (V → ℕ) → ℝ}
+  (hb : ∀ (e : Sym2 V), 0 ≤ B e) (h1 : ∀ (e : Sym2 V), B e ≤ 1) (hi : i ∈ s) (hj : j ∈ s)
+  (hf : ∀ x ∈ Rising.Soft.pin L s σ, 0 ≤ f x) (hn : (Rising.Soft.supported G B (Rising.Soft.pin L s σ)).Nonempty) :
+  have T := Rising.Soft.supported G B (Rising.Soft.pin L s σ);
+  have μ := Rising.Soft.onSupport G B;
+  Rising.Soft.expected μ T f (Rising.Soft.swapTag i j) ≤ Rising.Soft.expected μ T f (Optimal.Split.outside {i, j}) ∧
+    B s(i, j) * Rising.Soft.expected μ T f (Optimal.Split.outside {i, j}) ≤
+      Rising.Soft.expected μ T f (Optimal.Split.outside {i}) + Rising.Soft.expected μ T f (Optimal.Split.outside {j})
+Rising.Sharp.sharp_variance {q d : ℕ} (hd : 2 ≤ d) (hq : d < q) (R : ℝ) :
+  (∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+      G.IsBipartite → (∀ (i : V), G.degree i = d) → Rising.Sharp.VarianceBound G q R) ↔
+    Rising.Sharp.surplus d q ≤ R
+Rising.Sharp.cost_of_size_limit {q d : ℕ} (hd : 2 ≤ d) (hq : d < q) :
+  ∃ k,
+    ∀ (n : ℕ),
+      ∃ m,
+        n ≤ Fintype.card (Rising.Sharp.Family d k m) ∧
+          (Rising.Sharp.sample d k m).IsBipartite ∧
+            (∀ (i : Fin m × Rising.Sharp.Node d k), (Rising.Sharp.sample d k m).degree i = d) ∧
+              Rising.Sharp.SizedLower (Rising.Sharp.sample d k m) q (Rising.Sharp.surplus d q)
+Rising.Sharp.serial_lower {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {q m l : ℕ}
+  {R : ℝ} {p : V → Bool} {w : Finset V → ℝ} {W : Finset (Fin m × V) → ℝ} [Nonempty V] (hp : Rising.Sharp.Sides G p)
+  (hq : 2 ≤ q) (hw : Rising.Sharp.Witness G p q R) (hR : 0 < R) (hm : 256 * Fintype.card V ≤ m) (hl : 0 < l)
+  (ha : Rising.Sharp.Cap w l) (hb : Rising.Sharp.Cap W l) (he : Rising.Sharp.SameWeight w W) :
+  Rising.Sharp.Needs (ColoringFiveQuarters.Ω (Rising.Sharp.copies G m) (ColoringFiveQuarters.unifList q))
+    (Rising.Serial.kernel (Rising.Sharp.copies G m) (ColoringFiveQuarters.unifList q) q W) (Fintype.card (Fin m × V))
+    (R / (40 * ↑l))
+Rising.Sharp.capped_lower {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {q m : ℕ}
+  {R : ℝ} {p : V → Bool} [Nonempty V] (hp : Rising.Sharp.Sides G p) (hq : 2 ≤ q)
+  (hw : Rising.Sharp.Witness G p q (R / 2)) (hR : 0 < R) (hm : 256 * Fintype.card V ≤ m) :
+  Rising.Sharp.SizedLower (Rising.Sharp.copies G m) q R
+Rising.Sharp.Cap.limited {V : Type} [Fintype V] [DecidableEq V] {q l : ℕ} {w : Finset V → ℝ} [Nonempty V]
+  (hw : Rising.Sharp.Cap w l) (G : SimpleGraph V) [DecidableRel G.Adj] (hq : 2 ≤ q) (p : V → Bool) :
+  Rising.Sharp.Limited G q p (Rising.Serial.kernel G (ColoringFiveQuarters.unifList q) q w) (4 * ↑l)
+Rising.Sharp.Linked.factors {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {q m : ℕ}
+  {D : V → (V → ℕ) → (V → ℕ) → ℝ} {E : Fin m × V → (Fin m × V → ℕ) → (Fin m × V → ℕ) → ℝ} [Nonempty V] [NeZero m]
+  (h : Rising.Sharp.Linked G q D E) :
+  Rising.Slow.Factors (ColoringFiveQuarters.Ω (Rising.Sharp.copies G m) (ColoringFiveQuarters.unifList q))
+    (Rising.Sharp.scan E) (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)) (Rising.Sharp.scan D) (1 / ↑m)
+    Rising.Sharp.view
+Rising.Sharp.sharp_mixing {q d : ℕ} (hd : 2 ≤ d) (hq : d + 2 ≤ q) :
+  ∃ k,
+    ∀ (n : ℕ),
+      ∃ m,
+        n ≤ Fintype.card (Rising.Sharp.Family d k m) ∧
+          (Rising.Sharp.sample d k m).IsBipartite ∧
+            (∀ (i : Fin m × Rising.Sharp.Node d k), (Rising.Sharp.sample d k m).degree i = d) ∧
+              Rising.Sharp.BothLower (Rising.Sharp.sample d k m) q (Rising.Sharp.surplus d q) ∧
+                Rising.Sharp.SizedLower (Rising.Sharp.sample d k m) q (Rising.Sharp.surplus d q)
+Rising.Comparison.colorings (ε : ℝ) (he : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ),
+        1 < ε * ↑G.maxDegree →
+          (1 + ε) * ↑G.maxDegree ≤ ↑q →
+            (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q)).Nonempty ∧
+              Rising.Comparison.Mix (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                (fun t x =>
+                  ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                    (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G (ColoringFiveQuarters.unifList q))
+                      (ColoringFiveQuarters.heatBathKernel G (ColoringFiveQuarters.unifList q)) t x))
+                (Fintype.card V) C
+Rising.Comparison.list_heat_bath (r : ℝ) (hr : 1 ≤ r) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ) (s : ℝ),
+        2 ≤ s →
+          ↑q / r ≤ s →
+            (∀ (v : V), L v ⊆ Finset.range q) →
+              (∀ (v : V), ↑(G.degree v) + s ≤ ↑(L v).card) →
+                (ColoringFiveQuarters.Ω G L).Nonempty ∧
+                  Rising.Comparison.Mix (ColoringFiveQuarters.Ω G L)
+                    (fun t x =>
+                      ColoringFiveQuarters.tvDist (ColoringFiveQuarters.Ω G L)
+                        (ColoringFiveQuarters.markovPow (ColoringFiveQuarters.Ω G L)
+                          (ColoringFiveQuarters.heatBathKernel G L) t x))
+                    (Fintype.card V) C
+Rising.Comparison.potts (ε : ℝ) (he : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+        [inst_3 : DecidableRel G.Adj] (q : ℕ) (β : ℝ),
+        1 ≤ q →
+          0 ≤ β →
+            β ≤ 1 →
+              1 < ε * ↑G.maxDegree →
+                (1 + ε) * (1 - β) * ↑G.maxDegree ≤ ↑q →
+                  (Thermal.states G q β).Nonempty ∧
+                    Rising.Comparison.Mix (Thermal.states G q β) (Thermal.distance G q β) (Fintype.card V) C
+Rising.Comparison.weighted_parameters (ε : ℝ) (he : 0 < ε) :
+  ∃ ξ,
+    0 < ξ ∧
+      ξ < 1 ∧
+        ∀ (d q : ℕ) (β : ℝ),
+          Thermal.Allowed ε d q β →
+            have D := (1 - β) * ↑d;
+            have S := ↑q - D;
+            0 < S ∧ D + S ≤ ↑q ∧ ε * D ≤ S ∧ 1 - β ≤ (1 - ξ) * Max.max 1 S
+Rising.Fields.partition_eq {V : Type} (G : SimpleGraph V) (L : V → Finset ℕ) (β : Sym2 V → ℚ) (h : V → ℕ → ℚ)
+  [Fintype V] [DecidableEq V] [DecidableRel G.Adj] :
+  Potts.Final.trueZ (Rising.Fields.graph G L) (Rising.Fields.factor L β h) (Rising.Fields.lists L) =
+    Rising.Fields.partition G L β h
+Rising.Fields.linear_size {V : Type} (G : SimpleGraph V) (L : V → Finset ℕ) (β : Sym2 V → ℚ) (h : V → ℕ → ℚ) [Fintype V]
+  [DecidableEq V] [DecidableRel G.Adj] (ε δ : ℚ) :
+  Bit.Work.listMass (Rising.Fields.graph G L) (Rising.Fields.lists L) (Rising.Fields.factor L β h) ε δ ≤
+    4 * Rising.Fields.mass G L β h ε δ
+Rising.Fields.exceptional_product {V : Type} (G : SimpleGraph V) (L : V → Finset ℕ) (β : Sym2 V → ℚ) (h : V → ℕ → ℚ)
+  [Fintype V] [DecidableEq V] [DecidableRel G.Adj] (hh : ∀ (i : V), ∀ a ∈ L i, 0 ≤ h i a ∧ h i a ≤ 1) :
+  ∏ z ∈ Thermal.Exceptions.exceptional (Rising.Fields.graph G L) (Rising.Fields.lists L) (Rising.Fields.factor L β h),
+      (Rising.Fields.lists L z).card =
+    ∏ i ∈ Rising.Fields.deficient G L β h, (L i).card
+Rising.Fields.polynomial_exceptions {f : ℕ → ℕ} (hf : Bit.Work.Poly f) :
+  ∃ a d,
+    ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj]
+      (A : W → Finset ℕ) (b : Sym2 W → ℚ) (g : W → ℕ → ℚ) (ε δ : ℚ),
+      (∀ e ∈ H.edgeFinset, 0 ≤ b e ∧ b e ≤ 1) →
+        (∀ (i : W), ∀ c ∈ A i, 0 ≤ g i c ∧ g i c ≤ 1) →
+          0 < ε →
+            ε < 1 →
+              0 < δ →
+                δ < 1 →
+                  have m := Rising.Fields.mass H A b g ε δ;
+                  ∏ i ∈ Rising.Fields.deficient H A b g, (A i).card ≤ f m →
+                    Bit.Work.Certified (Rising.Fields.machine H A b g ε δ) (Rising.Fields.partition H A b g) ε δ m
+                      (a * (m + 1) ^ d)
+Rising.Fields.field_fpras :
+  ∃ a d,
+    ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj]
+      (A : W → Finset ℕ) (b : Sym2 W → ℚ) (g : W → ℕ → ℚ) (ε δ : ℚ),
+      (∀ e ∈ H.edgeFinset, 0 ≤ b e ∧ b e ≤ 1) →
+        (∀ (i : W), ∀ c ∈ A i, 0 ≤ g i c ∧ g i c ≤ 1) →
+          (∀ (i : W), ∑ e ∈ H.incidenceFinset i, (1 - b e) ≤ ∑ c ∈ A i, g i c) →
+            0 < ε →
+              ε < 1 →
+                0 < δ →
+                  δ < 1 →
+                    have m := Rising.Fields.mass H A b g ε δ;
+                    Bit.Work.Certified (Rising.Fields.machine H A b g ε δ) (Rising.Fields.partition H A b g) ε δ m
+                      (a * (m + 1) ^ d)
+Rising.Fields.Warm.field_variance {V : Type} (G : SimpleGraph V) (L : V → Finset ℕ) (β : Sym2 V → ℝ) (h : V → ℕ → ℝ)
+  [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {q : ℕ} (hL : ∀ (v : V), L v ⊆ Finset.range q)
+  (hne : ∀ (v : V), (L v).Nonempty) {b : ℝ} (hb : 0 < b) (hb1 : b < 1) (hB : ∀ e ∈ G.edgeFinset, b ≤ β e ∧ β e ≤ 1)
+  (hh : ∀ (i : V), ∀ a ∈ L i, 0 < h i a ∧ h i a ≤ 1)
+  (hs : ∀ (i : V), ∑ e ∈ G.incidenceFinset i, (1 - β e) ≤ ∑ a ∈ L i, h i a) (f : (V → ℕ) → ℝ) :
+  Potts.Loc.cvar (Fintype.piFinset L) (Rising.Fields.Warm.weight G β h) f ∅ ≤
+    Potts.Loc.critD (q + 1) b (G.edgeFinset.card + ∑ i, (L i).card) * Real.exp 1 *
+      ∑ i, Potts.Loc.cvar (Fintype.piFinset L) (Rising.Fields.Warm.weight G β h) f (Finset.univ.erase i)
+Rising.Fields.Warm.field_mixing {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {L : V → Finset ℕ} {β : Sym2 V → ℝ} {h : V → ℕ → ℝ} {b : ℝ} {q : ℕ} (hq : 0 < q)
+  (hL : ∀ (v : V), L v ⊆ Finset.range q) (hne : ∀ (v : V), (L v).Nonempty) (hb : 0 < b) (hb1 : b < 1)
+  (hB : ∀ e ∈ G.edgeFinset, b ≤ β e ∧ β e ≤ 1) (hh : ∀ (i : V), ∀ a ∈ L i, 0 < h i a ∧ h i a ≤ 1)
+  (hs : ∀ (i : V), ∑ e ∈ G.incidenceFinset i, (1 - β e) ≤ ∑ a ∈ L i, h i a) {ε : ℝ} (hε : 0 < ε) {u t : ℕ}
+  (hu : ↑(Fintype.card V) * Real.log (4 * ↑(Fintype.card V) / ε) ≤ ↑u)
+  (ht : Rising.Fields.Warm.fieldTime (Fintype.card V) G.edgeFinset.card q b ε (Rising.Fields.Warm.fieldD G L q b) ≤ ↑t)
+  {x : V → ℕ} (hx : x ∈ Fintype.piFinset L) :
+  Potts.Loc.tvDist (Fintype.piFinset L) (Potts.Loc.heatPow L (Rising.Fields.Warm.weight G β h) (u + t) x)
+      (Potts.Loc.normLaw (Fintype.piFinset L) (Rising.Fields.Warm.weight G β h)) ≤
+    ε
+Rising.Fields.Warm.fieldD_bound {V : Type} [Fintype V] {b : ℝ} (G : SimpleGraph V) [DecidableRel G.Adj]
+  (L : V → Finset ℕ) (q : ℕ) (hb : 0 < b) (hb1 : b ≤ 1) :
+  Rising.Fields.Warm.fieldD G L q b ≤
+    Real.exp (4 * ↑q / b) * (↑(G.edgeFinset.card + ∑ i, (L i).card) + 1) ^ (4 * ↑q / b) * Real.exp 1
+Rising.Shift.Hereditary.perturb {X I : Type} [DecidableEq I] {μ : Thermal.Mass X} {T : Finset X} {A : I → X → ℕ}
+  {s b : Finset I} {k α : I → ℝ} (h : Rising.Shift.Hereditary μ T A s k) {w : I → ℕ → ℝ}
+  (hp : ∀ (i : I) (j : ℕ), 0 < w i j) (hb : b ⊆ s) (hk : ∀ i ∈ b, 1 < k i) (ha : ∀ i ∈ b, α i < 1 ∧ α i * k i < 1)
+  (hw : ∀ i ∈ b, ∀ x ∈ T, 1 - α i ≤ w i (A i x) ∧ w i (A i x) ≤ 1) :
+  Rising.Shift.Hereditary (Rising.Shift.tilted μ A b w hp) T A s fun i =>
+    if i ∈ b then Rising.Shift.price (k i) (α i) else k i
+Rising.Shift.perturb_visible {X I : Type} [DecidableEq I] {μ : Thermal.Mass X} {T : Finset X} {A : I → X → ℕ}
+  {s b : Finset I} {k α : I → ℝ} (h : Rising.Shift.Hereditary μ T A s k) {w : I → ℕ → ℝ}
+  (hp : ∀ (i : I) (j : ℕ), 0 < w i j) (hb : b ⊆ s) (hk : ∀ i ∈ b, 1 < k i) (ha : ∀ i ∈ b, α i < 1 ∧ α i * k i < 1)
+  (hw : ∀ i ∈ b, ∀ x ∈ T, 1 - α i ≤ w i (A i x) ∧ w i (A i x) ≤ 1) {v : Finset I} (hv : v ⊆ s) (hd : Disjoint v b)
+  {p : Finset I} (hp' : p ⊆ s) {x : X} (hx : x ∈ T) (u : I → ℕ → ℝ) :
+  have ν := Rising.Shift.tilted μ A b w hp;
+  have U := Rising.Shift.restrict T A p x;
+  (Rising.Shift.V ν U fun y => ∑ i ∈ v, u i (A i y)) ≤ ∑ i ∈ v, k i * Rising.Shift.V ν U fun y => u i (A i y)
+Rising.Groups.extension_count (P : Finset ℕ) {r a b : ℕ} (hr : 2 ≤ r) (hP : P.card = r) (hab : a ≠ b) :
+  Rising.Groups.extensions P r a b =
+    if a ∈ P ∧ b ∈ P then 0 else if a ∈ P ∨ b ∈ P then (r - 1).factorial else r.factorial
+Rising.Groups.extension_cancel (P : Finset ℕ) {r a b : ℕ} (hr : 2 ≤ r) (hP : P.card = r) (hab : a ≠ b) :
+  ↑(Rising.Groups.extensions P r a b) * (Rising.Groups.credit P r a * Rising.Groups.credit P r b) =
+    if a ∈ P ∧ b ∈ P then 0 else ↑r.factorial
+Rising.Groups.activity_sum.{u_1} {I : Type u_1} (S : Finset I) (P : I → Finset ℕ) {r q : ℕ} (hr : 0 < r)
+  (hd : (↑S).PairwiseDisjoint P) (hP : ∀ i ∈ S, (P i).card = r) (hq : ∀ i ∈ S, P i ⊆ Finset.range q) :
+  ∑ a ∈ Finset.range q, Rising.Groups.activity S P r a = ↑q / ↑r + (↑r - 1) * ↑S.card
+Rising.Groups.visible_weight.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V] [Fintype V] (S : Finset I)
+  (u v : I → V) (P : I → Finset ℕ) {r : ℕ} (hr : 2 ≤ r) (hP : ∀ i ∈ S, (P i).card = r) (huv : ∀ i ∈ S, u i ≠ v i)
+  (x : V → ℕ) (hx : ∀ i ∈ S, x (u i) ≠ x (v i)) :
+  (∏ j, Rising.Groups.activity (Rising.Groups.incidents S u v j) P r (x j)) *
+      ∏ i ∈ S, ↑(Rising.Groups.extensions (P i) r (x (u i)) (x (v i))) =
+    if ∀ i ∈ S, ¬(x (u i) ∈ P i ∧ x (v i) ∈ P i) then ↑r.factorial ^ S.card / ↑r ^ Fintype.card V else 0
+Rising.Groups.endpoint_obstruction :
+  ¬Relation.ReflTransGen Rising.Groups.step (Bool.false, Bool.true) (Bool.true, Bool.false)
+Rising.Groups.pinned_obstruction (t r : ℕ) (hr : 2 ≤ r) :
+  Fintype.card (Rising.Groups.Palette t r) = r * (t + 1 + 1) ∧
+    ∃ x y, Rising.Groups.legal x ∧ Rising.Groups.legal y ∧ ¬Relation.ReflTransGen Rising.Groups.updateOne x y
+Rising.MatrixHeat.affine_log {x y c t : ℝ} (hy : 0 < y) (hyx : y ≤ x) (hx : x ≤ 1) (hc : 0 < c) (hc1 : c ≤ 1)
+  (ht : 0 ≤ t) (ht1 : t ≤ 1) : Real.log (((1 - t) * x + t * c) / ((1 - t) * y + t * c)) ≤ (1 - c * t) * Real.log (x / y)
+Rising.MatrixHeat.diameter_warm.{u_1, u_2} {I : Type u_1} {J : Type u_2} (M : I → J → ℝ) (j₀ : J)
+  (h0 : ∀ (i k : I), M i j₀ = M k j₀) (hM : ∀ (i : I) (j : J), 0 < M i j ∧ M i j ≤ 1) {t c D : ℝ} (hc : 0 < c)
+  (hc1 : c ≤ 1) (ht : 0 ≤ t) (ht1 : t ≤ 1) (hD : Rising.MatrixHeat.diameter M D) :
+  Rising.MatrixHeat.diameter (Rising.MatrixHeat.warm M t c) ((1 - c * t) * D)
+Rising.MatrixHeat.cross_ratio_contract.{u_1, u_2} {I : Type u_1} {J : Type u_2} (M : I → J → ℝ) (j₀ : J)
+  (h0 : ∀ (i k : I), M i j₀ = M k j₀) (hM : ∀ (i : I) (j : J), 0 < M i j ∧ M i j ≤ 1) {t c D Θ : ℝ} (hc : 0 < c)
+  (hc1 : c ≤ 1) (ht : 0 ≤ t) (ht1 : t ≤ 1) (hD : Rising.MatrixHeat.diameter M D) (hD0 : 0 ≤ D)
+  (hΘ : Real.tanh (D / 4) ≤ Θ) (hΘ1 : Θ ≤ 1) (i k : I) (j l : J) :
+  Real.tanh
+      ((Rising.MatrixHeat.logRatio (Rising.MatrixHeat.warm M t c) i k j -
+          Rising.MatrixHeat.logRatio (Rising.MatrixHeat.warm M t c) i k l) /
+        4) ≤
+    (1 - (1 - Θ ^ 2) * (c * t)) * Real.tanh (D / 4)
+Rising.MatrixHeat.report_fiber.{u_1} {I : Type u_1} (s : Finset I) (p f r : I → ℝ) {d h : ℝ} (hd : 0 < d) (hh : 0 ≤ h)
+  (hp : ∀ i ∈ s, 0 ≤ p i) (hr : ∀ i ∈ s, d ≤ r i ∧ r i ≤ d + h) :
+  (∑ i ∈ s, p i * r i * f i) ^ 2 / ∑ i ∈ s, p i * r i ≤
+    2 * d * ((∑ i ∈ s, p i * f i) ^ 2 / ∑ i ∈ s, p i) + 2 * h ^ 2 / d * ∑ i ∈ s, p i * f i ^ 2
+Rising.MatrixHeat.hazard_difference {t c v m : ℝ} (ht : t ≤ 1) (hc : 0 < c) (hm : c ≤ m) (hv : m ≤ v) :
+  0 ≤ Rising.MatrixHeat.hazard t c v - Rising.MatrixHeat.hazard t c m ∧
+    Rising.MatrixHeat.hazard t c v - Rising.MatrixHeat.hazard t c m ≤ (v - m) / c
+Rising.MatrixHeat.hazard_scale {t p m : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (hp : 0 < p) (hp2 : p ≤ 2) (hm : 0 < m) :
+  p / 3 ≤ Rising.MatrixHeat.hazard t (m / (1 + p)) m ∧ Rising.MatrixHeat.hazard t (m / (1 + p)) m ≤ p
+Rising.MatrixHeat.report_loss.{u_1} {I : Type u_1} (S : Finset I) (w f V : I → ℝ) {t m b C a p : ℝ} (ht : 0 ≤ t)
+  (ht1 : t ≤ 1) (hp : 0 < p) (hp2 : p ≤ 2) (hm : 0 < m) (hb : 0 < b) (hc : b ≤ m / (1 + p)) (hC : 0 ≤ C) (ha : 0 ≤ a)
+  (hw : ∀ i ∈ S, 0 ≤ w i) (hV : ∀ i ∈ S, m ≤ V i ∧ V i - m ≤ C * a) :
+  have r := fun i => Rising.MatrixHeat.hazard t (m / (1 + p)) (V i);
+  (∑ i ∈ S, w i * r i * f i) ^ 2 / ∑ i ∈ S, w i * r i ≤
+    2 * p * ((∑ i ∈ S, w i * f i) ^ 2 / ∑ i ∈ S, w i) + 6 * (C / b) ^ 2 * (a ^ 2 / p) * ∑ i ∈ S, w i * f i ^ 2
+Rising.MatrixHeat.Heights.forest.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq E] [DecidableEq V]
+  {tail : E → V} {rev : E → E} {a x : E → ℝ} {s : V → ℝ} (h : Rising.MatrixHeat.Heights tail rev a x s) (C : Finset E)
+  (hC : ∀ e ∈ C, Rising.MatrixHeat.keep rev a x e ∨ Rising.MatrixHeat.keep rev a x (rev e))
+  (hp : ∀ e ∈ C, ∃ f ∈ C, tail (rev f) = tail e ∧ rev f ≠ e) (hs : ∀ e ∈ C, ∃ g ∈ C, tail g = tail (rev e)) : C = ∅
+Rising.MatrixHeat.Heights.report_cost.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq V]
+  {tail : E → V} {rev : E → E} {a x : E → ℝ} {s : V → ℝ} (h : Rising.MatrixHeat.Heights tail rev a x s) {e : E}
+  (hf : ¬Rising.MatrixHeat.keep rev a x (rev e)) (ho : s (tail e) ≤ s (tail (rev e))) :
+  have p := a e * s (tail (rev e)) / s (tail e);
+  a e ≤ p ∧
+    p ≤ 2 ∧
+      p * s (tail e) = a e * s (tail (rev e)) ∧ a e ^ 2 / p * (s (tail e) + s (tail (rev e))) ≤ 2 * a e * s (tail e)
+Rising.MatrixHeat.Heights.walk_envelope.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {tail : E → V} {rev : E → E} {a x : E → ℝ} {s : V → ℝ} {R : E → Prop} [DecidablePred R] {T : V → ℝ}
+  {z : ℝ} (h : Rising.MatrixHeat.Heights tail rev a x s) (hT : Rising.MatrixHeat.Terminal tail rev a x R T) (hz : 0 < z)
+  (hz1 : z ≤ 1) (k : ℕ) (e : E) :
+  Rising.MatrixHeat.walk tail rev a R z T k e ≤ (12 / z + Rising.MatrixHeat.fee R e) * x e
+Rising.MatrixHeat.Heights.report_envelope.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {tail : E → V} {rev : E → E} {a x : E → ℝ} {s : V → ℝ} {R report : E → Prop} [DecidablePred R]
+  [DecidablePred report] (h : Rising.MatrixHeat.Heights tail rev a x s)
+  (hr : Rising.MatrixHeat.Ports tail rev a x s R report) {z : ℝ} (hz : 0 < z) (hz1 : z ≤ 1) (k : ℕ) (v : V) :
+  have T := Rising.MatrixHeat.totalCost tail rev a s R report;
+  T v +
+      ∑ f ∈ Rising.MatrixHeat.outgoing tail v,
+        a f * Rising.MatrixHeat.decay R z f * Rising.MatrixHeat.walk tail rev a R z T k f ≤
+    12 / z * s v
+Rising.Factors.Data.Valid.forest.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E] [DecidableEq V]
+  {D : Rising.Factors.Data E V} (h : D.Valid) (C : Finset E) (hk : ∀ e ∈ C, D.kept e)
+  (hf : ∀ e ∈ C, ∃ q ∈ C, q ∈ D.rest e) (hv : ∀ e ∈ C, ∃ p ∈ C, D.site p = D.site e ∧ p ≠ e) : C = ∅
+Rising.Factors.Data.Valid.future.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E] [DecidableEq V]
+  {D : Rising.Factors.Data E V} (h : D.Valid) {e : E} (he : ¬D.kept e) :
+  D.a e * ∑ f ∈ D.rest e, D.Y f ≤ (2 * D.k - 3) * D.Y e
+Rising.Factors.Data.Valid.plan.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E] [DecidableEq V]
+  {D : Rising.Factors.Data E V} (h : D.Valid) : ∃ head, D.Plan head
+Rising.Factors.Data.Valid.lambda_bounds.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {D : Rising.Factors.Data E V} (h : D.Valid) {p : E} (hp : D.high p) (hr : ¬D.kept p) :
+  D.a p / (D.k - 1) ≤ D.lambda p ∧ D.lambda p ≤ 2
+Rising.Factors.Data.Valid.charge_bound.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {D : Rising.Factors.Data E V} (h : D.Valid) {p e : E} (hr : ¬D.kept p) (hp : D.high p)
+  (hm : e ∈ D.ports p) : D.charge p e ≤ D.C * (D.a e * D.Y e)
+Rising.Factors.Data.Valid.one_step.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E] [DecidableEq V]
+  {D : Rising.Factors.Data E V} {head : E → E} {z : ℝ} (h : D.Valid) (hp : D.Plan head) (hz : 0 < z) (hz1 : z ≤ 1)
+  {u : E → ℝ} (hu : ∀ (f : E), u f ≤ D.K z * D.x f + D.extra f) (e : E) :
+  D.toll head e + D.step z u e ≤ D.K z * (D.a e * D.Y e)
+Rising.Factors.Data.Valid.walk_envelope.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {D : Rising.Factors.Data E V} {head : E → E} {z : ℝ} (h : D.Valid) (hp : D.Plan head) (hz : 0 < z)
+  (hz1 : z ≤ 1) (n : ℕ) (e : E) : D.walk z head n e ≤ D.K z * D.x e + D.extra e
+Rising.Factors.Data.Valid.start_envelope.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {D : Rising.Factors.Data E V} {head : E → E} {z : ℝ} (h : D.Valid) (hp : D.Plan head) (hz : 0 < z)
+  (hz1 : z ≤ 1) (n : ℕ) (i : V) : D.stop head i + ∑ f ∈ D.near i, D.step z (D.walk z head n) f ≤ D.K z * D.s i
+Rising.Resolvent.heights.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A B : Matrix I I ℝ} {c : ℝ}
+  (ha : ∀ (i j : I), 0 ≤ A i j) (hb : ∀ (i j : I), 0 ≤ B i j) (hc : 0 < c) (hc1 : c < 1)
+  (hab : ∀ (i j : I), A i j ≤ c * B i j) (hρ : spectralRadius ℂ (Rising.Resolvent.complexify B) ≤ 1) :
+  ∃ x, (∀ (i : I), 1 ≤ x i) ∧ ∀ (i : I), x i = 1 + ∑ j, A i j * x j
+Rising.Factors.Data.Geometry.walk_bound.{u_1, u_2} {E : Type u_1} {V : Type u_2} [Fintype E] [DecidableEq E]
+  [DecidableEq V] {D : Rising.Factors.Data E V} {u : E → ℝ} {c : ℝ} (h : D.Geometry) (hu : ∀ (e : E), 0 ≤ u e)
+  (hc : 0 < c) (hc1 : c < 1) (ha : ∀ (e : E), D.a e ≤ c * u e)
+  (hr : spectralRadius ℂ (Rising.Resolvent.complexify (D.nb u)) ≤ 1) :
+  ∃ x head,
+    have A := D.reheight x;
+    A.Valid ∧
+      A.Plan head ∧
+        ∀ (z : ℝ),
+          0 < z →
+            z ≤ 1 → ∀ (n : ℕ) (i : V), A.stop head i + ∑ f ∈ A.near i, A.step z (A.walk z head n) f ≤ A.K z * A.s i
+Rising.Amplifier.tree_amplifies {r : ℕ} {p η ε : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) (hη : 0 < η) (hne : η ≠ 1)
+  (hε : 0 < ε) :
+  ∃ t s c b,
+    0 < c ∧
+      0 < b ∧ b < ε ∧ ∀ (i : Rising.Amplifier.Color r), Rising.Amplifier.root p η t s i = c * Rising.Amplifier.field b i
+Rising.Amplifier.subdivision {D theta : ℝ} (ht : 0 < theta) (ht1 : theta ≤ 1) (hD : 1 < D * theta) :
+  ∃ n d, 2 ≤ n ∧ Odd (n + 1) ∧ 2 ≤ d ∧ ↑d ≤ D ^ (n + 1) ∧ 1 < ↑d * theta ^ (n + 1)
+Rising.Amplifier.transfer_pos {r : ℕ} {p u : ℝ} (hr : 1 ≤ r) (hp : p ≤ 1) (hu : 0 < u) (n : ℕ)
+  (i j : Rising.Amplifier.Color r) : 0 < Rising.Amplifier.transfer p u (n + 1) i j
+Rising.Amplifier.transfer_symm {r : ℕ} (p u : ℝ) (n : ℕ) (i j : Rising.Amplifier.Color r) :
+  Rising.Amplifier.transfer p u n (Rising.Amplifier.flip i) (Rising.Amplifier.flip j) =
+    Rising.Amplifier.transfer p u n i j
+Rising.Amplifier.transfer_limit {r : ℕ} (p : ℝ) (n : ℕ) (i j : Bool) :
+  Rising.Amplifier.transfer p 0 n (Sum.inl i) (Sum.inl j) =
+    ((2 - p) ^ (n + 1) + (if i = j then 1 else -1) * (-p) ^ (n + 1)) / 2
+Rising.Amplifier.attainable {r : ℕ} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) {η d : ℝ} (hη : 0 < η) (hne : η ≠ 1)
+  {n : ℕ} (hodd : Odd (n + 1)) (hd : 1 < d * (p / (2 - p)) ^ (n + 1)) :
+  ∃ t s c u,
+    0 < c ∧
+      0 < u ∧
+        0 < Rising.Amplifier.contrast r n p d u ∧
+          ∀ (i : Rising.Amplifier.Color r), Rising.Amplifier.root p η t s i = c * Rising.Amplifier.field u i
+Rising.Amplifier.suppression.{u_1, u_2} {r d : ℕ} {u R : ℝ} {E : Type u_1} {V : Type u_2} [Fintype V] [Fintype E]
+  [DecidableEq V] (a b : E → V) (W : Rising.Amplifier.Color r → Rising.Amplifier.Color r → ℝ)
+  (hw : ∀ (i j : Rising.Amplifier.Color r), 0 ≤ W i j) (hW : ∀ (i j k l : Rising.Amplifier.Color r), W i j ≤ W k l * R)
+  (hR : 1 ≤ R) (hu : 0 < u) (hd : ∀ (v : V), (Rising.Amplifier.incidence a b v).card ≤ d) :
+  have Z := ∑ y, Rising.Amplifier.factorWeight a b W (Rising.Amplifier.liftBool ∘ y);
+  Z ≤ ∑ x, Rising.Amplifier.endpointWeight a b W u x ∧
+    ∑ x, Rising.Amplifier.endpointWeight a b W u x ≤ Z * (1 + ↑r * (u * R ^ d)) ^ Fintype.card V
+Rising.Amplifier.two_fields {r : ℕ} {p η : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) (hη : 0 < η) (hne : η ≠ 1) {D : ℝ}
+  (hs : 1 < D * (p / (2 - p))) :
+  ∃ n d u,
+    2 ≤ n ∧
+      Odd (n + 1) ∧
+        2 ≤ d ∧
+          ↑d ≤ D ^ (n + 1) ∧
+            Rising.Amplifier.realizable r p η u ∧
+              0 < Rising.Amplifier.contrast r n p (↑d) u ∧
+                (∀ (i j : Rising.Amplifier.Color r), 0 < Rising.Amplifier.transfer p u n i j) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ v,
+                        Rising.Amplifier.realizable r p η v ∧
+                          Rising.Amplifier.accurate (Rising.Amplifier.transfer p u n) (d + 1) v ε
+Rising.Rows.power_bound.{u_1} {X : Type u_1} [Fintype X] (μ : X → ℝ) (hm : ∀ (x : X), 0 < μ x) (L : (X → ℝ) → X → ℝ)
+  (hs : ∀ (f g : X → ℝ), Rising.Rows.dot μ f (L g) = Rising.Rows.dot μ (L f) g) (f : X → ℝ) {D : ℝ} (hD : 0 < D)
+  (hg : ∃ C, ∀ (n : ℕ), Rising.Rows.dot μ f (L^[n + 1] f) ≤ C * D ^ n) :
+  Rising.Rows.dot μ f (L f) ≤ D * Rising.Rows.dot μ f f
+Rising.Rows.Law.projection.{u_1, u_2, u_3} {X : Type u_1} {I : Type u_2} {Y : Type u_3} [Fintype X] [Fintype I]
+  [DecidableEq Y] {μ : X → ℝ} {A : I → X → Y} {d w : I → ℝ} {B : I → I → ℝ} {D : ℝ} (h : Rising.Rows.Law μ)
+  (hp : Rising.Rows.pathBound μ A B) (hr : Rising.Rows.rowBound d w B D) (hD : 0 < D) (hd : ∀ (i : I), 0 ≤ d i)
+  (hw : ∀ (i : I), 0 < w i) (f : X → ℝ) :
+  ∑ i, d i * Rising.Rows.variance μ (Rising.Rows.cond μ (A i) f) ≤ D * Rising.Rows.variance μ f
+Rising.Flow.derivative.{u_1, u_2} {Y : Type u_1} {E : Type u_2} [Fintype Y] [Fintype E] [DecidableEq Y] (a b : E → Y)
+  (w : E → ℝ) (P M : ℝ → Y → ℝ) (B t : ℝ) (hpos : ∀ (y : Y), 0 < P t y)
+  (hp : ∀ (y : Y), HasDerivAt (fun s => P s y) (Rising.Flow.divg a b w y) t)
+  (hm :
+    ∀ (y : Y),
+      HasDerivAt (fun s => M s y) (Rising.Flow.divg a b (fun e => w e * Rising.Flow.ratio (P t) (M t) (b e)) y) t) :
+  HasDerivAt (Rising.Flow.residual B P M) (-Rising.Flow.loss a b w (Rising.Flow.ratio (P t) (M t))) t
+Rising.Flow.polynomial_bound {V L : ℝ → ℝ} {m C : ℝ} {k : ℕ} (hm : 0 ≤ m) (hk : 2 * C ≤ ↑k + 1)
+  (hc : ContinuousOn V (Set.Icc 0 1)) (hv : ∀ t ∈ Set.Ioo 0 1, 0 ≤ V t) (hd : ∀ t ∈ Set.Ioo 0 1, HasDerivAt V (-L t) t)
+  (h₁ : ∀ t ∈ Set.Ioo 0 1, L t ≤ C * m * V t) (h₂ : ∀ t ∈ Set.Ioo 0 1, t * L t ≤ C * V t) :
+  V 0 ≤ (1 + m) ^ (k + 1) * V 1
+Rising.Flow.Channel.stochastic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] {μ : X → ℝ}
+  {Q : X → Y → ℝ} (h : Rising.Flow.Channel μ Q) (x : X) : ∑ v, Rising.Flow.chain μ Q x v = 1
+Rising.Flow.reversible.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] (μ : X → ℝ) (Q : X → Y → ℝ)
+  (x v : X) : μ x * Rising.Flow.chain μ Q x v = μ v * Rising.Flow.chain μ Q v x
+Rising.Flow.Channel.psd.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] {μ : X → ℝ} {Q : X → Y → ℝ}
+  (h : Rising.Flow.Channel μ Q) (f : X → ℝ) : 0 ≤ Rising.Flow.quadratic μ (Rising.Flow.chain μ Q) f
+Rising.Flow.Channel.energy_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] {μ : X → ℝ}
+  {Q : X → Y → ℝ} (h : Rising.Flow.Channel μ Q) (f : X → ℝ) :
+  Rising.Flow.energy μ (Rising.Flow.chain μ Q) f =
+    Rising.Flow.second μ f - ∑ y, Rising.Flow.moment μ Q f y ^ 2 / Rising.Flow.mass μ Q y
+Rising.Flow.Channel.comparison.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype E] [DecidableEq Y] {μ : X → ℝ} {Q : X → Y → ℝ} (h : Rising.Flow.Channel μ Q) (a b : E → Y) (w : ℝ → E → ℝ)
+  (P M : ℝ → Y → ℝ) (f : X → ℝ) {m C : ℝ} {k : ℕ} (hm : 0 ≤ m) (hk : 2 * C ≤ ↑k + 1) (hp₀ : ∑ y, P 0 y = 1)
+  (hm₀ : ∀ (y : Y), M 0 y = P 0 y * ∑ x, μ x * f x) (hp₁ : P 1 = Rising.Flow.mass μ Q)
+  (hm₁ : M 1 = Rising.Flow.moment μ Q f)
+  (hc : ContinuousOn (Rising.Flow.residual (Rising.Flow.second μ f) P M) (Set.Icc 0 1))
+  (hv : ∀ t ∈ Set.Ioo 0 1, 0 ≤ Rising.Flow.residual (Rising.Flow.second μ f) P M t)
+  (hpos : ∀ t ∈ Set.Ioo 0 1, ∀ (y : Y), 0 < P t y)
+  (hp : ∀ t ∈ Set.Ioo 0 1, ∀ (y : Y), HasDerivAt (fun s => P s y) (Rising.Flow.divg a b (w t) y) t)
+  (hM :
+    ∀ t ∈ Set.Ioo 0 1,
+      ∀ (y : Y),
+        HasDerivAt (fun s => M s y) (Rising.Flow.divg a b (fun e => w t e * Rising.Flow.ratio (P t) (M t) (b e)) y) t)
+  (h₁ :
+    ∀ t ∈ Set.Ioo 0 1,
+      Rising.Flow.loss a b (w t) (Rising.Flow.ratio (P t) (M t)) ≤
+        C * m * Rising.Flow.residual (Rising.Flow.second μ f) P M t)
+  (h₂ :
+    ∀ t ∈ Set.Ioo 0 1,
+      t * Rising.Flow.loss a b (w t) (Rising.Flow.ratio (P t) (M t)) ≤
+        C * Rising.Flow.residual (Rising.Flow.second μ f) P M t) :
+  Rising.Flow.variance μ f ≤ (1 + m) ^ (k + 1) * Rising.Flow.energy μ (Rising.Flow.chain μ Q) f
+Rising.Rows.Law.variation.{u_1} {X : Type u_1} [Fintype X] {μ W : X → ℝ} {l r : ℝ} (h : Rising.Rows.Law μ) (hl : 0 < l)
+  (hr : l ≤ r) (hb : ∀ (x : X), l ^ 2 ≤ W x ∧ W x ≤ r ^ 2) :
+  Rising.Rows.rise μ W / Rising.Rows.mean μ W ≤ (r - l) / (r + l)
+Rising.Rows.Law.change_osc.{u_1} {X : Type u_1} [Fintype X] {μ W : X → ℝ} {l r : ℝ} (h : Rising.Rows.Law μ) (hl : 0 < l)
+  (hr : l ≤ r) (hb : ∀ (x : X), l ^ 2 ≤ W x ∧ W x ≤ r ^ 2) (g : X → ℝ) {u : ℝ} (hu : 0 ≤ u) (hg : Rising.Rows.osc g u) :
+  Rising.Rows.mean (Rising.Rows.changed μ W) g - Rising.Rows.mean μ g ≤ (r - l) / (r + l) * u
+Rising.Intervals.telescope.{u_1, u_2} {I : Type u_1} {D : I → Type u_2} (g : ((i : I) → D i) → ℝ) (w : I → ℝ)
+  (local_bound : ∀ (i : I) (x y : (j : I) → D j), (∀ (j : I), j ≠ i → x j = y j) → g x - g y ≤ w i) (S : Finset I)
+  (x y : (i : I) → D i) (he : ∀ i ∉ S, x i = y i) : g x - g y ≤ ∑ i ∈ S, w i
+Rising.Intervals.joint.{u_1, u_2} {I : Type u_1} {D : I → Type u_2} [Fintype I] (p q : ((i : I) → D i) → ℝ) (w : I → ℝ)
+  (hp : ∀ (x : (i : I) → D i), 0 < p x) (hq : ∀ (x : (i : I) → D i), 0 < q x)
+  (hint :
+    ∀ (i : I) (x y : (j : I) → D j),
+      (∀ (j : I), j ≠ i → x j = y j) →
+        ∃ l u, 0 < l ∧ l ≤ p x / p y ∧ p x / p y ≤ u ∧ l ≤ q x / q y ∧ q x / q y ≤ u ∧ Real.log u - Real.log l ≤ w i) :
+  Rising.Rows.osc (fun x => Real.log (q x / p x)) (∑ i, w i)
+Rising.Intervals.log_deriv.{u_1} {X : Type u_1} [Fintype X] [Nonempty X] {p : X → ℝ} (hp : ∀ (x : X), 0 < p x)
+  (g : X → ℝ) (t : ℝ) :
+  HasDerivAt (fun s => Real.log (Rising.Intervals.total p g s)) (Rising.Rows.mean (Rising.Intervals.law p g t) g) t
+Rising.Intervals.contraction.{u_1} {X : Type u_1} [Fintype X] [Nonempty X] {p q A B : X → ℝ} (hp : ∀ (x : X), 0 < p x)
+  (hq : ∀ (x : X), 0 < q x) (ha : ∀ (x : X), 0 < A x) (hb : ∀ (x : X), 0 < B x) {l r u : ℝ} (hl : 0 < l) (hr : l ≤ r)
+  (hc : ∀ (x : X), l ^ 2 ≤ A x / B x ∧ A x / B x ≤ r ^ 2) (hu : 0 ≤ u)
+  (hg : Rising.Rows.osc (fun x => Real.log (q x / p x)) u) :
+  Real.log (Rising.Intervals.rowRatio A B q) - Real.log (Rising.Intervals.rowRatio A B p) ≤ (r - l) / (r + l) * u
+Rising.Balanced.Edge.contract.{u} {A B : Type u} [Fintype A] [Fintype B] {p : A → ℝ} {q : B → ℝ} {M : A → B → ℝ}
+  (h : Rising.Balanced.Edge p q M) {g : B → ℝ} {C : ℝ} (hz : ∑ j, q j * g j = 0) (hb : ∀ (j : B), |g j| ≤ C) (i : A) :
+  |Rising.Balanced.push q M g i| ≤ C / 2
+Rising.Balanced.Path.bound.{u} {A : Type u} [Fintype A] {p g : A → ℝ} {k : ℕ} (hp : Rising.Balanced.Path p k g) :
+  ∑ i, p i * g i = 0 ∧ ∀ (i : A), |g i| ≤ (1 / 2) ^ k
+Rising.Polymer.delete_set.{u_1} {V : Type u_1} [DecidableEq V] {Z : Finset V → ℂ} {A T : Finset V} {c : ℝ} (hc : 0 ≤ c)
+  (ht : T ⊆ A) (h : ∀ B ⊆ A, ∀ j ∈ T, j ∈ B → c * ‖Z (B.erase j)‖ ≤ ‖Z B‖) : c ^ T.card * ‖Z (A \ T)‖ ≤ ‖Z A‖
+Rising.Polymer.Gas.Rules.ratios.{u_1, u_2} {V : Type u_1} {P : Type u_2} [DecidableEq V] {G : Rising.Polymer.Gas V P}
+  (h : G.Rules) (A : Finset V) : G.Good A
+Rising.Polymer.Gas.Bounds.zero_free.{u_1, u_2} {V : Type u_1} {P : Type u_2} {G : Rising.Polymer.Gas V P}
+  [DecidableEq V] {edges : P → ℕ} (h : G.Bounds edges) (A : Finset V) :
+  G.Z A ≠ 0 ∧ ∀ T ⊆ A, (7 / 10) ^ T.card * ‖G.Z (A \ T)‖ ≤ ‖G.Z A‖
+Rising.PositiveProbe.marked_moment (d : ℕ) :
+  ∑ b, Rising.PositiveProbe.prob b * Rising.PositiveProbe.mark b * Rising.PositiveProbe.value b ^ d = 2 ^ d
+Rising.PositiveProbe.moments (d : ℕ) (hd : 2 ≤ d) :
+  1 ≤ Rising.PositiveProbe.moment d ∧ Rising.PositiveProbe.moment d ≤ 2 ^ (d - 2)
+Rising.PositiveProbe.short_count {h k m z : ℕ} (he : z ≤ m + 30 * h) (hr : 61 * h ≤ z + 61 * k) : 31 * h ≤ m + 62 * k
+Rising.PositiveProbe.positive_edge {m v : ℕ} (hv : 61 * (m - v) ≤ m) :
+  Rising.Polymer.growth ^ m * ((2 / 3) ^ m * 2 ^ (2 * (m - v))) ≤ (3 / 4) ^ m
+Rising.PositiveProbe.positive_series (n : ℕ) : ∑ j ∈ Finset.range n, (3 / 4) ^ (j + 31) ≤ 1 / 100
+Rising.PositiveProbe.dominated {c q : ℂ} {P : ℝ} {m k v h : ℕ} (hp : 0 < P) (hv : v ≤ m + k) (hh : 31 * h ≤ m + 62 * k)
+  (hc : ‖c‖ ^ 20 * (2 ^ 19) ^ m ≤ (4 ^ k * Rising.Polymer.disk ^ m) ^ 20)
+  (hr : ‖q‖ / P ≤ (102 / 100) ^ (2 * v) * 4 ^ h) : ‖c * q‖ ≤ 80 ^ k * ((2 / 3) ^ m * P)
+Rising.PositiveProbe.marked.{u_1} {I : Type u_1} (S : Finset I) (c q : I → ℂ) (P : I → ℝ) (m v h : I → ℕ) (k : ℕ)
+  (hp : ∀ i ∈ S, 0 < P i) (hv : ∀ i ∈ S, v i ≤ m i + k) (hh : ∀ i ∈ S, 31 * h i ≤ m i + 62 * k)
+  (hc : ∀ i ∈ S, ‖c i‖ ^ 20 * (2 ^ 19) ^ m i ≤ (4 ^ k * Rising.Polymer.disk ^ m i) ^ 20)
+  (hr : ∀ i ∈ S, ‖q i‖ / P i ≤ (102 / 100) ^ (2 * v i) * 4 ^ h i) (hy : ∑ i ∈ S, (2 / 3) ^ m i * P i ≤ 5 ^ k) :
+  ‖∑ i ∈ S, c i * q i‖ ≤ 400 ^ k
+Rising.FormalLoop.normalized.{u_1, u_2, u_3} {R : Type u_1} {X : Type u_2} {Y : Type u_3} [CommRing R] [Fintype X]
+  [Fintype Y] (p : X → R) (q : Y → R) (T : X → Y → R) (b : X → R) {l : R} (hl : l * Rising.FormalLoop.edgeSum p q T = 1)
+  (hb : ∀ (x : X), b x = p x * Rising.FormalLoop.incoming q (Function.swap T) x * l) : ∑ x, b x = 1
+Rising.FormalLoop.centered.{u_1, u_2, u_3} {R : Type u_1} {X : Type u_2} {Y : Type u_3} [CommRing R] [Fintype X]
+  [Fintype Y] (p : X → R) (q : Y → R) (T : X → Y → R) (b r : X → R) (s : Y → R) (l : R)
+  (hl : l * Rising.FormalLoop.edgeSum p q T = 1)
+  (hr : ∀ (x : X), Rising.FormalLoop.incoming q (Function.swap T) x * r x = 1)
+  (hs : ∀ (y : Y), Rising.FormalLoop.incoming p T y * s y = 1)
+  (hb : ∀ (x : X), b x = p x * Rising.FormalLoop.incoming q (Function.swap T) x * l) (y : Y) :
+  ∑ x, b x * (Rising.FormalLoop.edgeSum p q T * T x y * r x * s y - 1) = 0
+Rising.FormalLoop.first_order.{u_1, u_2, u_3} {R : Type u_1} {X : Type u_2} {Y : Type u_3} [CommRing R] [Fintype X]
+  (p : X → R) (U : X → Y → R) (z : R) (hp : ∑ x, p x = 1) (y : Y) :
+  Rising.FormalLoop.incoming p (fun x y => 1 + z * U x y) y = 1 + z * Rising.FormalLoop.incoming p U y
+Rising.FormalLoop.cancellation.{u_1, u_4, u_5} {R : Type u_1} [CommRing R] {V : Type u_4} {E : Type u_5} [Fintype V]
+  [Fintype E] [DecidableEq V] (src dst : E → V) (a b Z : V → R) (T W L m n : E → R)
+  (hb : ∀ (i : V), Z i * b i = (a i * ∏ e with src e = i, m e) * ∏ e with dst e = i, n e)
+  (hw : ∀ (e : E), W e * m e * n e = L e * T e) :
+  ((∏ i, Z i) * ∏ i, b i) * ∏ e, W e = ((∏ e, L e) * ∏ i, a i) * ∏ e, T e
+Rising.Classes.by_class.{u_1} {X : Type u_1} [Fintype X] {u : X → ℝ} (nn : ∀ (i : X), 0 ≤ u i) (su : ∑ i, u i = 1)
+  (cl : ∀ (i : X), ∃ s, 3 ≤ s.card ∧ ∀ j ∈ s, u j = u i) : Rising.Classes.Law3 u
+Rising.Classes.Channel.contract.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.Classes.Channel X)
+  {g : X → ℝ} {d : ℝ} (hd : 0 ≤ d) (hg : Rising.Rows.osc g d) : Rising.Rows.osc (C.act g) (1 / 2 * d)
+Rising.Classes.Channel.path_contract.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X]
+  (t : List (Rising.Classes.Channel X)) {g : X → ℝ} {d : ℝ} (hd : 0 ≤ d) (hg : Rising.Rows.osc g d) :
+  Rising.Rows.osc (Rising.Classes.Channel.path t g) ((1 / 2) ^ t.length * d)
+Rising.Classes.Channel.cycle.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.Classes.Channel X)
+  (t : List (Rising.Classes.Channel X)) :
+  |∑ i, Rising.Classes.Channel.path (C :: t) (Rising.Classes.Channel.col i) i - 1| ≤ (1 / 2) ^ t.length
+Rising.Polymer.Gas.grouped_sum.{u_1, u_2} {V : Type u_1} {P : Type u_2} {G : Rising.Polymer.Gas V P} (S : Finset P)
+  (edges : P → ℕ) (sizes : ∀ p ∈ S, 31 ≤ edges p ∧ (G.supp p).card ≤ edges p)
+  (cyc : ∀ p ∈ S, edges p < 61 → ‖G.w p‖ ≤ 2 * (Rising.Polymer.disk / 2) ^ edges p)
+  (large : ∀ p ∈ S, 61 ≤ edges p → ∃ k, 61 * k ≤ 3 * edges p ∧ ‖G.w p‖ ≤ 5 ^ k * (Rising.Polymer.disk / 2) ^ edges p)
+  (count : ∀ (m : ℕ), ↑{p ∈ S | edges p = m}.card ≤ Rising.Polymer.growth ^ m) : ∑ p ∈ S, G.price (7 / 10) p ≤ 1 / 100
+Rising.Binary.parity (n : ℕ) (a : Bool) : Rising.Binary.wire (2 * n) a = a ∧ Rising.Binary.wire (2 * n + 1) a = !a
+Rising.Binary.mate.{u_1} {R : Type u_1} [CommMonoid R] (h : Bool → R) (a : Bool) :
+  (h a * h !a) = h Bool.false * h Bool.true
+Rising.Binary.sync (a b : Bool) : Rising.Binary.allowed a !b ∧ Rising.Binary.allowed (!a) b ↔ a = b
+Rising.Binary.choices (a : Bool) : (∑ b, if (!a && b) = Bool.true then 0 else 1) = Rising.Binary.branch a
+Rising.Binary.clauses.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] (a b : E → V) (t : ℕ) :
+  (∑ x, ∑ y, if Rising.Binary.consistent a b x y then ∏ i, Rising.Binary.branch (x i) ^ t else 0) =
+    ∑ x, if Rising.Binary.independent a b x then (2 ^ t) ^ Rising.Binary.selected x else 0
+Rising.SingleColor.independent.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq V] (a b : E → V)
+  (s : Finset V) : Rising.SingleColor.bad a b (Rising.SingleColor.cleaned a b s) = ∅
+Rising.SingleColor.penalized.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] [DecidableEq V] [Fintype V]
+  [DecidableEq E] (a b : E → V) (k : ℕ) :
+  (Finset.univ.powerset.sup fun s => k * Fintype.card E + s.card - (Rising.SingleColor.bad a b s).card) =
+    k * Fintype.card E + Rising.SingleColor.alpha a b
+Rising.Three.cycle_balance {a b c x y z : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ab : a * x = b * y)
+  (ac : a * (1 - x) = c * z) (bc : b * (1 - y) = c * (1 - z)) : x * (1 - y) * z = (1 - x) * y * (1 - z)
+Rising.Three.roots {x y z : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1) (hz : 0 < z ∧ z < 1)
+  (bal : x * (1 - y) * z = (1 - x) * y * (1 - z)) :
+  ∃ r s, 0 < s ∧ s ≤ r ∧ r < 1 ∧ r + s = 1 ∧ r * s = Rising.Three.delta x y z
+Rising.Three.power_trace (x y z : ℝ) {r s : ℝ} (hrs : r + s = 1) (hd : r * s = Rising.Three.delta x y z) (n : ℕ) :
+  (Rising.Three.kernel x y z ^ n).trace = 1 + (-r) ^ n + (-s) ^ n
+Rising.Three.cycles {x y z : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1) (hz : 0 < z ∧ z < 1)
+  (bal : x * (1 - y) * z = (1 - x) * y * (1 - z)) :
+  ∃ r, 0 < r ∧ r < 1 ∧ ∀ (n : ℕ), |(Rising.Three.kernel x y z ^ (n + 1)).trace - 1| ≤ r ^ n
+Rising.TreeClasses.Family.product.{u_1} {X : Type u_1} (A : Rising.TreeClasses.Family X) {f g : X → ℝ}
+  (hf : A.supported f) (hg : A.supported g) : A.supported fun x => f x * g x
+Rising.TreeClasses.Family.indicator.{u_1} {X : Type u_1} (A : Rising.TreeClasses.Family X) [Fintype X] (i : X) :
+  A.supported fun k => if A.same i k then 1 else 0
+Rising.TreeClasses.Family.stable.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (A : Rising.TreeClasses.Family X) [Fintype Y]
+  (B : Rising.TreeClasses.Family Y) (h : Y → ℝ) (P : X → Y → ℝ) (pos : ∀ (j : Y), 0 < h j)
+  (const : ∀ (i j : Y), B.same i j → h i = h j)
+  (child : ∀ (f : Y → ℝ), B.realizes f → A.realizes fun x => (Rising.TreeClasses.Family.branch h P x) f) {x y : X}
+  (eq : A.same x y) (a : Y) : (∑ j, if B.same a j then P x j else 0) = ∑ j, if B.same a j then P y j else 0
+Rising.Penalty.Edge.bounds.{u_1} {X : Type u_1} [Fintype X] (C : Rising.Penalty.Edge X) (i : X) :
+  0 ≤ C.loss i ∧ C.loss i ≤ 1 / 3
+Rising.Penalty.Edge.closed.{u_1} {X : Type u_1} [Fintype X] (C : Rising.Penalty.Edge X) : ∑ i, C.loss i ≤ 1
+Rising.Penalty.Edge.contract.{u_1} {X : Type u_1} [Fintype X] (C : Rising.Penalty.Edge X) {g : X → ℝ} {d : ℝ}
+  (hg : Rising.Rows.osc g d) : Rising.Rows.osc (C.act g) (1 / 2 * d)
+Rising.Penalty.Edge.row_change.{u_1} {X : Type u_1} [Fintype X] (C : Rising.Penalty.Edge X) (i : X) {g : X → ℝ} {d : ℝ}
+  (hg : Rising.Rows.osc g d) : Rising.Rows.mean (C.row i) g - Rising.Rows.mean C.u g ≤ C.loss i * d
+Rising.Penalty.Edge.path_contract.{u_1} {X : Type u_1} [Fintype X] (t : List (Rising.Penalty.Edge X)) {g : X → ℝ}
+  {d : ℝ} (_hd : 0 ≤ d) (hg : Rising.Rows.osc g d) :
+  Rising.Rows.osc (Rising.Penalty.Edge.path t g) ((1 / 2) ^ t.length * d)
+Rising.Penalty.Edge.cycle.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.Penalty.Edge X)
+  (t : List (Rising.Penalty.Edge X)) :
+  |∑ i, Rising.Penalty.Edge.path (C :: t) (Rising.Classes.Channel.col i) i - 1| ≤ (1 / 2) ^ t.length
+Rising.Prefix.extension.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] {u : X → ℝ} {P : X → Y → ℝ}
+  (h : Rising.Prefix.Budget u) (hp : ∀ (i : X), Rising.Prefix.Budget (P i)) :
+  Rising.Prefix.Budget fun t => u t.1 * P t.1 t.2
+Rising.Prefix.count.{u_1} {X : Type u_1} [Fintype X] {u : X → ℝ} (h : Rising.Prefix.Budget u) {r : ℝ} (hr : 0 < r) :
+  ↑{i | r ≤ u i}.card ≤ 1 / r
+Rising.Prefix.discarded.{u_1} {X : Type u_1} [Fintype X] {μ : X → ℝ} (h : Rising.Prefix.Budget μ) {u g : X → ℝ}
+  {r b : ℝ} (hr : 0 ≤ r) (hb : 0 ≤ b) (hg : ∀ (i : X), |g i| ≤ b * u i) :
+  |∑ i, μ i * g i - ∑ i with r ≤ u i, μ i * g i| ≤ b * r
+Rising.RankCut.bessel.{u_2, u_3} {Y : Type u_2} {I : Type u_3} [Fintype Y] [Fintype I] [DecidableEq I] (q f : Y → ℝ)
+  (e : I → Y → ℝ) (hq : ∀ (y : Y), 0 ≤ q y)
+  (orth : ∀ (i j : I), Rising.RankCut.ip q (e i) (e j) = if j = i then 1 else 0) :
+  ∑ i, Rising.RankCut.ip q f (e i) * Rising.RankCut.ip q f (e i) ≤ Rising.RankCut.ip q f f
+Rising.RankCut.energy.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {I : Type u_3} [Fintype X] [Fintype Y] [Fintype I]
+  [DecidableEq I] (p : X → ℝ) (q : Y → ℝ) (W : X → Y → ℝ) (e : I → Y → ℝ) (hp : ∀ (i : X), 0 ≤ p i)
+  (hq : ∀ (j : Y), 0 ≤ q j) (sp : ∑ i, p i = 1) (sq' : ∑ j, q j = 1) (hw : ∀ (i : X) (j : Y), |W i j| ≤ 2)
+  (orth : ∀ (i j : I), Rising.RankCut.ip q (e i) (e j) = if j = i then 1 else 0) :
+  ∑ i, Rising.RankCut.ip p (Rising.RankCut.op q W (e i)) (Rising.RankCut.op q W (e i)) ≤ 4
+Rising.RankCut.dimension.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {I : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype I] [DecidableEq I] (p : X → ℝ) (q : Y → ℝ) (W : X → Y → ℝ) (e : I → Y → ℝ) (hp : ∀ (i : X), 0 ≤ p i)
+  (hq : ∀ (j : Y), 0 ≤ q j) (sp : ∑ i, p i = 1) (sq' : ∑ j, q j = 1) (hw : ∀ (i : X) (j : Y), |W i j| ≤ 2)
+  (orth : ∀ (i j : I), Rising.RankCut.ip q (e i) (e j) = if j = i then 1 else 0) (s : ℕ)
+  (above : ∀ (i : I), 1 / 4 ^ s < Rising.RankCut.ip p (Rising.RankCut.op q W (e i)) (Rising.RankCut.op q W (e i))) :
+  Fintype.card I ≤ 4 ^ (s + 1)
+Rising.RankCut.projection.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] (p : X → ℝ) (q : Y → ℝ)
+  (W : X → Y → ℝ) (hq : ∀ (j : Y), 0 ≤ q j) (f g : Y → ℝ) (s : ℕ) (perp : Rising.RankCut.ip q (f - g) g = 0)
+  (below :
+    Rising.RankCut.ip p (Rising.RankCut.op q W (f - g)) (Rising.RankCut.op q W (f - g)) ≤
+      (1 / 4) ^ s * Rising.RankCut.ip q (f - g) (f - g)) :
+  Rising.RankCut.ip p (Rising.RankCut.op q W f - Rising.RankCut.op q W g)
+      (Rising.RankCut.op q W f - Rising.RankCut.op q W g) ≤
+    (1 / 4) ^ s * Rising.RankCut.ip q f f
+Rising.RankSeries.absolute.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] {W : E} {A : ℕ → E} {z : ℂ}
+  (h : Rising.RankSeries.Approx W A) (hz : ‖z‖ ≤ Rising.RankPrice.outer) :
+  Summable fun n => ‖Rising.RankSeries.step A z n‖
+Rising.RankSeries.close.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] {W : E} {A : ℕ → E} {z : ℂ}
+  (h : Rising.RankSeries.Approx W A) (hz : ‖z‖ ≤ Rising.RankPrice.outer) :
+  ‖Rising.RankSeries.eval A z - W‖ < Rising.RankPrice.delta
+Rising.RankSeries.endpoint.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] {W : E} {A : ℕ → E}
+  [CompleteSpace E] (h : Rising.RankSeries.Approx W A) : Rising.RankSeries.eval A 1 = W
+Rising.RankPrice.cuts {m v b r t k a p : ℕ} (leaves : b ≤ k) (pairs : 2 * r ≤ k)
+  (degree : a + 2 * v ≤ 2 * t + 4 * r + 2 * m + b) (split : 2 * p + 6 * v ≤ 6 * m + 2 * b + 2 * k) :
+  a ≤ 2 * t + 2 * (m - v) + 3 * k ∧ p ≤ 3 * (m - v) + 2 * k
+Rising.RankPrice.term {p a t e k : ℕ} (hp : p ≤ 3 * e + 2 * k) (ha : a ≤ 2 * t + 2 * e + 3 * k) :
+  5 ^ p * 3 ^ a * (10 * Rising.RankPrice.delta) ^ t ≤ 1125 ^ e * 675 ^ k * (90 * Rising.RankPrice.delta) ^ t
+Rising.RankPrice.dilute {m e : ℕ} (he : 61 * e ≤ m) : 1125 ^ e ≤ (9 / 8) ^ m
+Rising.RankPrice.after_sum {m e k : ℕ} (he : 61 * e ≤ m) :
+  (Rising.RankPrice.outer * Rising.RankPrice.slack / 2) ^ m * 1125 ^ e * 675 ^ k *
+      (1 + 90 * Rising.RankPrice.delta) ^ m ≤
+    675 ^ k * (9 * Rising.Polymer.disk / 16) ^ m
+Rising.Polymer.Gas.rank_sum.{u_1, u_2} {V : Type u_1} {P : Type u_2} {G : Rising.Polymer.Gas V P} (S : Finset P)
+  (edges : P → ℕ) (sizes : ∀ p ∈ S, 31 ≤ edges p ∧ (G.supp p).card ≤ edges p)
+  (cyc : ∀ p ∈ S, edges p < 61 → ‖G.w p‖ ≤ 2 * (Rising.Polymer.disk / 2) ^ edges p)
+  (large : ∀ p ∈ S, 61 ≤ edges p → ‖G.w p‖ ≤ (9 * Rising.Polymer.disk / 16) ^ edges p)
+  (count : ∀ (m : ℕ), ↑{p ∈ S | edges p = m}.card ≤ Rising.Polymer.growth ^ m) : ∑ p ∈ S, G.price (7 / 10) p ≤ 1 / 100
+Rising.Polymer.Gas.RankEstimates.zero_free.{u_1, u_2} {V : Type u_1} {P : Type u_2} {G : Rising.Polymer.Gas V P}
+  [DecidableEq V] {edges : P → ℕ} (h : G.RankEstimates edges) (A : Finset V) :
+  G.Z A ≠ 0 ∧ ∀ T ⊆ A, (7 / 10) ^ T.card * ‖G.Z (A \ T)‖ ≤ ‖G.Z A‖
+Rising.Marked.dominated {c q : ℂ} {P : ℝ} {m k v h : ℕ} (hp : 0 < P) (hv : v ≤ m + k) (hh : 31 * h ≤ m + 62 * k)
+  (hc : ‖c‖ ≤ 675 ^ k * (9 * Rising.Polymer.disk / 16) ^ m) (hr : ‖q‖ / P ≤ (102 / 100) ^ (2 * v) * 4 ^ h) :
+  ‖c * q‖ ≤ 12000 ^ k * ((2 / 3) ^ m * P)
+Rising.Marked.marked.{u_1} {I : Type u_1} (S : Finset I) (c q : I → ℂ) (P : I → ℝ) (m v h : I → ℕ) (k : ℕ)
+  (hp : ∀ i ∈ S, 0 < P i) (hv : ∀ i ∈ S, v i ≤ m i + k) (hh : ∀ i ∈ S, 31 * h i ≤ m i + 62 * k)
+  (hc : ∀ i ∈ S, ‖c i‖ ≤ 675 ^ k * (9 * Rising.Polymer.disk / 16) ^ m i)
+  (hr : ∀ i ∈ S, ‖q i‖ / P i ≤ (102 / 100) ^ (2 * v i) * 4 ^ h i) (hy : ∑ i ∈ S, (2 / 3) ^ m i * P i ≤ 5 ^ k) :
+  ‖∑ i ∈ S, c i * q i‖ ≤ 60000 ^ k
+Rising.RankPrice.final_constant (k : ℕ) : 60000 ^ k ≤ (2 ^ 16) ^ k
+Rising.Slopes.leaf_difference (w S D x y : ℝ) : (D - w * x) / (S - w) - (D - w * y) / (S - w) = -w * (x - y) / (S - w)
+Rising.Slopes.leaf_distinguishes {w S x y : ℝ} (D : ℝ) (hw : 0 < w) (hs : w < S) (hxy : x ≠ y) :
+  (D - w * x) / (S - w) ≠ (D - w * y) / (S - w)
+Rising.Slopes.avoid.{u_1} {I : Type u_1} (S : Finset I) (a b : I → ℝ) (hb : ∀ i ∈ S, b i ≠ 0) :
+  ∃ n ≤ S.card, ∀ i ∈ S, a i + ↑n * b i ≠ 0
+Rising.Slopes.amplify {f : ℝ → ℝ} {d c : ℝ} (hf : HasDerivAt f d 0) (h0 : 0 < f 0) {t : ℕ → ℝ} {r : ℕ → ℕ}
+  (ht : Filter.Tendsto t Filter.atTop (nhdsWithin 0 {0}ᶜ))
+  (hr : Filter.Tendsto (fun n => ↑(r n) * t n) Filter.atTop (nhds c)) :
+  Filter.Tendsto (fun n => (f (t n) / f 0) ^ r n) Filter.atTop (nhds (Real.exp (c * (d / f 0))))
+Rising.WeightedClass.Edge.lower.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C : Rising.WeightedClass.Edge X a) (i : X) : 2 * a / 3 ≤ C.norm i
+Rising.WeightedClass.Edge.upper.{u_1} {X : Type u_1} [Fintype X] {a : ℝ} (C : Rising.WeightedClass.Edge X a) (i : X) :
+  C.norm i ≤ 1
+Rising.WeightedClass.Edge.stochastic.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C : Rising.WeightedClass.Edge X a) (i : X) : ∑ j, C.row i j = 1
+Rising.WeightedClass.Edge.common.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C : Rising.WeightedClass.Edge X a) (i j : X) :
+  ∃ w, a / 3 ≤ ∑ x, w x ∧ (∀ (x : X), w x ≤ C.row i x) ∧ ∀ (x : X), w x ≤ C.row j x
+Rising.WeightedClass.Edge.contract.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C : Rising.WeightedClass.Edge X a) {g : X → ℝ} {d : ℝ} (hg : Rising.Rows.osc g d) :
+  Rising.Rows.osc (C.act g) ((1 - a / 3) * d)
+Rising.WeightedClass.Edge.pair.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C D : Rising.WeightedClass.Edge X a) (i j : X) : D.u j * (a ^ 2 / 3) ≤ ∑ k, C.row i k * D.row k j
+Rising.WeightedClass.Edge.along.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (t : List (Rising.WeightedClass.Edge X a)) {g : X → ℝ} {d : ℝ} (hg : Rising.Rows.osc g d) :
+  Rising.Rows.osc (Rising.WeightedClass.Edge.path t g) ((1 - a / 3) ^ t.length * d)
+Rising.WeightedClass.Edge.trace.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] {a : ℝ}
+  (C D : Rising.WeightedClass.Edge X a) (t : List (Rising.WeightedClass.Edge X a)) :
+  a ^ 2 / 3 ≤ ∑ i, Rising.WeightedClass.Edge.path (t ++ [C, D]) (Rising.Classes.Channel.col i) i
+Rising.BinaryGram.from_minor.{u_1} {X : Type u_1} [Fintype X] {x y : X → ℝ} {i j : X} (hne : x i * y j ≠ x j * y i) :
+  Rising.BinaryGram.independent x y
+Rising.BinaryGram.spread_injective.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} (hh : ∀ (i : X), 0 < h i)
+  (hs : 1 < Fintype.card X) (hi : Rising.BinaryGram.independent x y) :
+  Rising.BinaryGram.independent (Rising.BinaryGram.spread h x) (Rising.BinaryGram.spread h y)
+Rising.BinaryGram.overlap.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} (hh : ∀ (i : X), 0 < h i)
+  (hx : ∀ (i : X), 0 ≤ x i) (hy : ∀ (i : X), 0 ≤ y i) (xp : ∃ i, 0 < x i) (yp : ∃ i, 0 < y i)
+  (hs : 3 ≤ Fintype.card X) : ∃ i, 0 < Rising.BinaryGram.spread h x i ∧ 0 < Rising.BinaryGram.spread h y i
+Rising.BinaryGram.gram_det.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} (hh : ∀ (i : X), 0 < h i)
+  (hi : Rising.BinaryGram.independent x y) (hy : 0 < Rising.BinaryGram.gram h y y) :
+  Rising.BinaryGram.gram h x y ^ 2 < Rising.BinaryGram.gram h x x * Rising.BinaryGram.gram h y y
+Rising.BinaryGram.effective.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} (hh : ∀ (i : X), 0 < h i)
+  (hx : ∀ (i : X), 0 ≤ x i) (hy : ∀ (i : X), 0 ≤ y i) (hi : Rising.BinaryGram.independent x y)
+  (joint : ∃ i, 0 < x i ∧ 0 < y i) :
+  0 < Rising.BinaryGram.gram h x y ^ 2 ∧
+    Rising.BinaryGram.gram h x y ^ 2 < Rising.BinaryGram.gram h x x * Rising.BinaryGram.gram h y y
+Rising.BinaryGram.parallel.{u_1} {X : Type u_1} [Fintype X] (h x y : X → ℝ) (u v : Bool) :
+  Rising.BinaryGram.gram h (Rising.BinaryGram.val x y u) (Rising.BinaryGram.val x y !v) *
+      Rising.BinaryGram.gram h (Rising.BinaryGram.val x y !u) (Rising.BinaryGram.val x y v) =
+    if u = v then Rising.BinaryGram.gram h x y ^ 2 else Rising.BinaryGram.gram h x x * Rising.BinaryGram.gram h y y
+Rising.BinaryGram.pressure {a b : ℝ} (ha : 0 < a) (hab : a < b) : ∃ d, 3 ≤ d ∧ 1 < (↑d - 1) * (b - a) / (b + a)
+Rising.BinaryGram.wrapped_leaf.{u_1} {X : Type u_1} [Fintype X] (h x : X → ℝ) {i j : X} (he : h i = h j) :
+  Rising.BinaryGram.spread h (Rising.BinaryGram.spread h x) i -
+      Rising.BinaryGram.spread h (Rising.BinaryGram.spread h x) j =
+    h i ^ 2 * (x i - x j)
+Rising.WalkTrace.Chain.walks.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X) (n : ℕ)
+  (i j : X) : 0 < C.power n i j ↔ C.walk n i j
+Rising.WalkTrace.Chain.closed.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X) (n : ℕ) :
+  0 < C.weight n ↔ ∃ i, C.walk n i i
+Rising.WalkTrace.Chain.concat.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X) (m n : ℕ)
+  (i j : X) : C.power (m + n) i j = ∑ k, C.power m i k * C.power n k j
+Rising.WalkTrace.Chain.minorization.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X)
+  {r : ℕ} (support : ∀ (i j : X), C.walk r i j) : ∃ a, 0 < a ∧ a < 1 ∧ ∀ (i j : X), a * C.u j ≤ C.power r i j
+Rising.WalkTrace.Chain.damp.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X) {r : ℕ}
+  {a : ℝ} (lower : ∀ (i j : X), a * C.u j ≤ C.power r i j) (k s : ℕ) (j : X) :
+  Rising.Rows.osc (fun i => C.power (r * k + s) i j) ((1 - a) ^ k)
+Rising.WalkTrace.Chain.decay.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X) {r : ℕ}
+  {a : ℝ} (lower : ∀ (i j : X), a * C.u j ≤ C.power r i j) (k s : ℕ) (i j : X) :
+  |C.power (r * k + s) i j / C.u j - 1| ≤ (1 - a) ^ k / C.u j
+Rising.WalkTrace.Chain.trace_floor.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (C : Rising.WalkTrace.Chain X)
+  {r : ℕ} {a : ℝ} (lower : ∀ (i j : X), a * C.u j ≤ C.power r i j) (s : ℕ) : a ≤ C.weight (s + r)
+Rising.Tuning.grid {a b x : ℝ} (hab : a < b) (N : ℕ) (lo : ↑N * a ≤ x) (hi : x ≤ ↑N * b) :
+  ∃ i j, i + j = N ∧ |↑i * a + ↑j * b - x| < b - a
+Rising.Tuning.shift {a b x p r : ℝ} (hp : 0 < p) (hr : r < 0) (wide : Max.max p (-r) ≤ b - a) :
+  ∃ i j, a ≤ x - (↑i * p + ↑j * r) ∧ x - (↑i * p + ↑j * r) ≤ b
+Rising.Tuning.tune {a b p r : ℝ} (hab : a < b) (hp : 0 < p) (hr : r < 0) (x : ℝ) :
+  ∃ i j k l, |↑i * a + ↑j * b + ↑k * p + ↑l * r - x| < b - a
+Rising.Tuning.dense {S : Set ℝ} {p r : ℝ} (hp : 0 < p) (hr : r < 0) (ps : p ∈ S) (rs : r ∈ S)
+  (close : ∀ (ε : ℝ), 0 < ε → ∃ a ∈ S, ∃ b ∈ S, a < b ∧ b - a < ε) {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
+  ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, ∃ d ∈ S, ∃ i j k l, |↑i * a + ↑j * b + ↑k * c + ↑l * d - x| < ε
+Rising.Bundle.orthogonal.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (i j : X) :
+  ∑ k, Rising.Bundle.contrast i k * Rising.Bundle.contrast k j = ↑(Fintype.card X) * Rising.Bundle.contrast i j
+Rising.Bundle.Table.product.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] [Nonempty X] (r : ℝ)
+  (T U : Rising.Bundle.Table) (i j : Option X) :
+  (Rising.Bundle.Table.mul r T U).entry i j =
+    T.entry i Option.none * r * U.entry Option.none j +
+      (∑ x, T.entry i (Option.some x) * U.entry (Option.some x) j) / ↑(Fintype.card X)
+Rising.Bundle.Table.interaction.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] [Nonempty X] (β : ℝ) (i j : Option X) :
+  (Rising.Bundle.Table.potts β ↑(Fintype.card X)).entry i j = if i = j then β else 1
+Rising.Bundle.Table.residual (T : Rising.Bundle.Table) (r : ℝ) (n : ℕ) : (T.path r n).res = T.res ^ (n + 1)
+Rising.Bundle.Table.determinant (T : Rising.Bundle.Table) (r : ℝ) (n : ℕ) : r * (T.path r n).det = (r * T.det) ^ (n + 1)
+Rising.Bundle.Table.negative (β m r : ℝ) (n : ℕ) (hr : 0 < r) (h : β * (1 - (1 - β) / m) < 1) :
+  ((Rising.Bundle.Table.potts β m).path r (2 * n)).det < 0
+Rising.Bundle.split_eigenvalues {β c s : ℝ} (hc : 0 < c) (hs : 0 < s) (hb : β * s ^ 2 = c) :
+  (c + s) * (c - s) = s ^ 2 * (β * c - 1) ∧ (s - c) / (s + c) = (1 - √(β * c)) / (1 + √(β * c))
+Rising.Bundle.residual_smaller {β c s : ℝ} (hb : 0 < β) (hβ : β < c) (hc : c ≤ 1) (hs : 0 < s) (he : β * s ^ 2 = c) :
+  0 ≤ 1 - c ∧ 1 - c < s - c ∧ 0 < s - c
+Rising.Bundle.threshold {β c D : ℝ} (hb : 0 < β) (hc : 0 < c) (hu : c < 1) (hd : 1 < D)
+  (h : β ≤ ((D - 1) / (D + 1)) ^ 2) : 1 < D * ((1 - √(β * c)) / (1 + √(β * c)))
+Rising.Bundle.rounding {b k : ℝ} (hb : 0 < b) (hk : 0 < k) :
+  b - k < ↑(Rising.Bundle.copies b k) * k ∧ ↑(Rising.Bundle.copies b k) * k ≤ b
+Rising.Bundle.count_bound {b k c r : ℝ} {n : ℕ} (hb : 0 < b) (hc : 0 < c) (hr : 0 < r) (hk : c * r ^ n ≤ k) :
+  ↑(Rising.Bundle.copies b k) * r ^ n ≤ b / c
+Rising.Bundle.interaction_limit {b : ℝ} (hb : 0 < b) {K : ℕ → ℝ} (pos : ∀ (n : ℕ), 0 < K n)
+  (zero : Filter.Tendsto K Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => ↑(Rising.Bundle.copies b (K n)) * K n) Filter.atTop (nhds b)
+Rising.Bundle.negligible {b c r s : ℝ} (hb : 0 < b) (hc : 0 < c) (hs : 0 ≤ s) (hsr : s < r) {K : ℕ → ℝ}
+  (hk : ∀ (n : ℕ), c * r ^ n ≤ K n) :
+  Filter.Tendsto (fun n => ↑(Rising.Bundle.copies b (K n)) * s ^ n) Filter.atTop (nhds 0)
+Rising.Bundle.radius {b c r D : ℝ} (hb : 0 < b) (hc : 0 < c) (hr : 0 < r) (hd : 1 < D * r) {K : ℕ → ℝ}
+  (hk : ∀ (n : ℕ), c * r ^ n ≤ K n) : ∀ᶠ (n : ℕ) in Filter.atTop, 3 * ↑(Rising.Bundle.copies b (K n)) < D ^ n
+Rising.Bundle.odd_choice {b c r s D : ℝ} (hb : 0 < b) (hc : 0 < c) (hs : 0 ≤ s) (hsr : s < r) (hd : 1 < D * r)
+  {K : ℕ → ℝ} (hk : ∀ (n : ℕ), c * r ^ n ≤ K n) (zero : Filter.Tendsto K Filter.atTop (nhds 0)) {ε : ℝ} (he : 0 < ε) :
+  ∃ n t, Odd n ∧ 3 ≤ n ∧ 3 * ↑t < D ^ n ∧ |↑t * K n - b| < ε ∧ ↑t * s ^ n < ε
+Rising.Discount.keep {u a x y X Y H : ℝ} (hu : 0 < u) (hu1 : u ≤ 1) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hH : 1 ≤ H)
+  (huH : 1 ≤ u * H) (haH : 1 ≤ (1 - a) * H) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hxy : x + y = X + Y) (hxY : x ≤ Y)
+  (hp : H * Y < a * X) : x < u * a * y ∧ x + u * a * y < X
+Rising.Discount.Report.top (p : Rising.Discount.Report) : p.s ≤ p.k * p.X
+Rising.Discount.Report.coarse (p : Rising.Discount.Report) : p.W ≤ p.k * (p.k - 1) * p.X
+Rising.Discount.Report.sharp (p : Rising.Discount.Report) : p.W ≤ (p.k - 1) * (p.H + 1) * p.Y
+Rising.Discount.Report.balance (p : Rising.Discount.Report) : p.a / p.k ^ 2 ≤ p.lam ∧ p.lam ≤ p.H + 1
+Rising.Discount.Report.stop (p : Rising.Discount.Report) :
+  p.a ^ 2 / p.lam * (p.W + p.s) ≤ p.k ^ 2 * (p.k - 1) * (p.H + 1) * p.a * p.Y
+Rising.Discount.Report.other (p : Rising.Discount.Report) : p.lam * p.W ≤ p.k * p.a * p.X
+Rising.Discount.siblings {k H a x y : ℝ} (hk : 2 ≤ k) (ha : a ≤ 1) (hy : 0 ≤ y) (hb : a * x ≤ H * y) :
+  a * ((k - 1) * x + (k - 2) * y) ≤ ((k - 1) * H + k - 2) * y
+Rising.Discount.continue_bound {k H C z : ℝ} (hk : 2 ≤ k) (hH : 1 ≤ H) (hc : 0 ≤ C) (hz : 0 < z) :
+  have K := C * ((k - 1) * H + k - 1) / z;
+  C + (1 - z) * (K + ((k - 1) * H + k - 2) * C) ≤ K
+Rising.Discount.local_cost {n : ℕ} (hn : 2 ≤ n) : (↑n - 2) * Real.log 2 ≤ Rising.Discount.cost n
+Rising.Discount.cost_nn {n : ℕ} (hn : 2 ≤ n) : 0 ≤ Rising.Discount.cost n
+Rising.Discount.budget.{u_1} {X : Type u_1} [Fintype X] {d : X → ℕ} {a : X → ℝ} {B : ℝ} (low : ∀ (i : X), 2 ≤ d i)
+  (nn : ∀ (i : X), 0 ≤ a i) (total : ∑ i, a i ≤ B) (entropy : ∑ i, Rising.Discount.cost (d i) ≤ ∑ i, ↑(d i) * a i)
+  (j : X) (top : ∀ (i : X), d i ≤ d j) :
+  ↑(d j) ≤ 1 + Real.exp B ∧ (∑ i, (↑(d i) - 2)) * Real.log 2 ≤ (1 + Real.exp B) * B
+Rising.Discount.log_product.{u_1} {X : Type u_1} [Fintype X] {u : X → ℝ} {η : ℝ} (hη : 0 < η) (hu : ∀ (i : X), 0 < u i)
+  (prod : η ≤ ∏ i, u i) : ∑ i, Real.log (u i)⁻¹ ≤ Real.log η⁻¹
+Rising.Discount.path_budget.{u_1} {X : Type u_1} [Fintype X] {u : X → ℝ} {η : ℝ} (hu : ∀ (i : X), 0 < u i)
+  (le : ∀ (i : X), u i ≤ 1) (prod : η ≤ ∏ i, u i) (S : Finset X) : η ≤ ∏ i ∈ S, u i
+Rising.Discount.uniform {γ : ℝ} (hg : 0 ≤ γ) {n : ℕ} (hn : 0 < n) : Real.exp (-γ) ≤ (1 + γ / ↑n)⁻¹ ^ n
+Rising.Discount.return_to_strengths.{u_1} {X : Type u_1} {η : ℝ} (hη : 0 < η) (S : Finset X) (q w a : X → ℝ)
+  (hq : ∀ (i : X), 0 ≤ q i) (hw : ∀ (i : X), 0 ≤ w i) (ha : ∀ (i : X), 0 ≤ a i) (total : η ≤ ∏ i ∈ S, w i) (n : ℕ)
+  (hn : 0 < n) (hnS : S.card ≤ n) (bound : ∀ i ∈ S, w i * q i ≤ (1 + 2 / ↑n) * a i) :
+  ∏ i ∈ S, q i ≤ Real.exp 2 / η * ∏ i ∈ S, a i
+Rising.Window.equality_chain.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (A : X → X → ℝ) (n : ℕ) (i j : X) :
+  Rising.Window.copy A n i j = A i j
+Rising.Window.flip (A : Bool → Bool → ℝ) (n : ℕ) (i j : Bool) :
+  Rising.Window.alternate A (n + 1) i j = Rising.Window.alternate A n (!i) j
+Rising.Window.even_chain (A : Bool → Bool → ℝ) (m : ℕ) (i j : Bool) : Rising.Window.alternate A (2 * m) i j = A i j
+Rising.Window.radius {L : ℕ} (hL : 0 < L) {r d : ℝ} (hr : 0 ≤ r) (hd : 2 ≤ d) (lift : r ^ L ≤ d - 1) :
+  r ≤ 1 + (d - 2) / ↑L
+Rising.Window.excess {e n z : ℝ} (hn : 0 < n) (h : 1 + 2 * e / n ≤ 1 + z) : e ≤ n * z / 2
+Rising.Window.delete_edges.{u_2, u_3} {T : Type u_2} {E : Type u_3} [Fintype T] (s : Finset E) (p : T → ℝ)
+  (q : T → E → ℝ) {b : ℝ} (hb : 0 < b) (hp : ∀ (t : T), 0 ≤ p t) (hq : ∀ (t : T), ∀ e ∈ s, b ≤ q t e ∧ q t e ≤ 1) :
+  b ^ s.card * ∑ t, p t ≤ ∑ t, p t * ∏ e ∈ s, q t e ∧ ∑ t, p t * ∏ e ∈ s, q t e ≤ ∑ t, p t
+Rising.Window.log_error {z z' b : ℝ} {k : ℕ} (hp : 0 < z') (hb : 0 < b) (lo : b ^ k * z' ≤ z) (hi : z ≤ z') :
+  0 ≤ Real.log z' - Real.log z ∧ Real.log z' - Real.log z ≤ ↑k * Real.log b⁻¹
+Rising.LogWindow.core {b e n s : ℝ} (hb : 0 ≤ b) (hs : 0 ≤ s) (hs' : s ≤ 1 / 4) (he : e ≤ 2 * n + 2 * b)
+  (hlog : 2 * b * Real.log 2 ≤ e * s) : b ≤ 4 * n * s
+Rising.LogWindow.total.{u_1, u_2} {E : Type u_1} {X : Type u_2} [Fintype E] [Fintype X] [DecidableEq X] (cover : E → X)
+  (v : E → ℝ) {R : ℝ} (h : ∀ (i : X), ∑ e with cover e = i, v e ≤ R + 1) : ∑ e, v e ≤ ↑(Fintype.card X) * (R + 1)
+Rising.LogWindow.heat_bound {s c t : ℝ} (L : ℕ) (hs : 0 ≤ s) (hc : 0 < c)
+  (ht : t = Min.min 1 ((1 - ((1 + s) ^ L)⁻¹) / c)) : 0 ≤ t ∧ t ≤ 1 ∧ c * t ≤ ↑L * s
+Rising.LogWindow.price {x m t A w : ℝ} (hm : 0 < m) (hmx : m ≤ x) (hx : x ≤ 1) (ht : 0 ≤ t) (h : 1 - x ≤ A * w) :
+  0 ≤ Real.log (((1 - t) * x + t) / x) ∧ Real.log (((1 - t) * x + t) / x) ≤ t * A / m * w
+Rising.LogWindow.product.{u_1} {E : Type u_1} [Fintype E] (a w : E → ℝ) {C T : ℝ} (ha : ∀ (e : E), 0 < a e) (hc : 0 ≤ C)
+  (hw : ∑ e, w e ≤ T) (h : ∀ (e : E), 0 ≤ Real.log (a e) ∧ Real.log (a e) ≤ C * w e) :
+  Real.exp (-(C * T)) ≤ (∏ e, a e)⁻¹ ∧ (∏ e, a e)⁻¹ ≤ 1
+Rising.LogWindow.return_law.{u_2} {X : Type u_2} [Fintype X] (w a : X → ℝ) {z t : ℝ} (hz : z ≠ 0) (ht : t ≠ 0)
+  (h : ∑ i, w i * a i = t) (x : X) : w x / z * a x / ∑ i, w i / z * a i = w x * a x / t
+Rising.LogWindow.retries {p : ℝ} (h : p ≤ 1) (k : ℕ) : (1 - p) ^ k ≤ Real.exp (-(↑k * p))
+Rising.LogWindow.packed {b n L r g : ℝ} (hb : 2 ≤ b) (hn : 0 < n) (hL : 0 < L) (hsize : n ≤ 2 * b ^ 2 * L)
+  (hg : 2 * b ^ 3 ≤ g) (h : r ≤ 1 + (b - 2) / L) : r ≤ 1 + g / n
+Rising.BinaryGram.potts_ge.{u_1} {X : Type u_1} [Fintype X] {h x : X → ℝ} {b : ℝ} (hb : 0 ≤ b) (hh : ∀ (i : X), 0 < h i)
+  (hx : ∀ (i : X), 0 ≤ x i) (i : X) : Rising.BinaryGram.spread h x i ≤ Rising.BinaryGram.potts b h x i
+Rising.BinaryGram.potts_injective.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} {b : ℝ} (hb : 0 ≤ b) (hb' : b < 1)
+  (hh : ∀ (i : X), 0 < h i) (hs : 1 < Fintype.card X) (hi : Rising.BinaryGram.independent x y) :
+  Rising.BinaryGram.independent (Rising.BinaryGram.potts b h x) (Rising.BinaryGram.potts b h y)
+Rising.BinaryGram.potts_gram.{u_1} {X : Type u_1} [Fintype X] {h x y : X → ℝ} {b : ℝ} (hb : 0 ≤ b) (hb' : b < 1)
+  (hh : ∀ (i : X), 0 < h i) (hx : ∀ (i : X), 0 ≤ x i) (hy : ∀ (i : X), 0 ≤ y i) (xp : ∃ i, 0 < x i) (yp : ∃ i, 0 < y i)
+  (hs : 3 ≤ Fintype.card X) (hi : Rising.BinaryGram.independent x y) :
+  have v := Rising.BinaryGram.potts b h x;
+  have w := Rising.BinaryGram.potts b h y;
+  0 < Rising.BinaryGram.gram h v w ∧
+    Rising.BinaryGram.gram h v w ^ 2 < Rising.BinaryGram.gram h v v * Rising.BinaryGram.gram h w w
+PaperClaims.A :
+  ∃ a,
+    0 < a ∧
+      ∃ c,
+        0 < c ∧
+          ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+            [inst_3 : DecidableRel H.Adj] (k : ℕ),
+            H.maxDegree + 2 ≤ k →
+              ∀ (δ : ℝ),
+                0 < δ →
+                  δ ≤ 1 / 2 →
+                    PaperClaims.mixesBy H k (PaperClaims.P H k) δ (a * ↑(Fintype.card W) ^ c * Real.log (1 / δ)) ∧
+                      PaperClaims.mixesBy H k (PaperClaims.M H k) δ (a * ↑(Fintype.card W) ^ c * Real.log (1 / δ))
+PaperClaims.B (ε : ℝ) (hε : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+        [inst_3 : DecidableRel H.Adj] (k : ℕ),
+        H.maxDegree + 2 ≤ k →
+          (1 + ε) * ↑H.maxDegree ≤ ↑k →
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ ≤ 1 / 2 →
+                  PaperClaims.mixesBy H k (PaperClaims.P H k) δ
+                      (c * ↑(Fintype.card W) * Real.log (↑(Fintype.card W) / δ)) ∧
+                    PaperClaims.mixesBy H k (PaperClaims.M H k) δ
+                      (c * ↑(Fintype.card W) * Real.log (↑(Fintype.card W) / δ))
+CountClaims.C {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (ε δ : ℚ) (q : ℕ)
+  (hΔ : G.maxDegree ≤ q) (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) :
+  CountClaims.succeeds (CountClaims.colorProc G ε δ q) (CountClaims.count G q) (↑ε) (↑δ)
+    (CountClaims.budget (↑(Fintype.card V) + ↑G.edgeFinset.card + 2 * ↑G.edgeFinset.card / ↑ε + 2) ↑ε ↑δ)
+TreeClaims.D {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ) (q : ℕ)
+  [Nonempty V] (hl : ∀ (v : V), G.degree v + 1 ≤ (L v).card) (hp : ∀ (v : V), L v ⊆ Finset.range q) :
+  (∀ x ∈ TreeClaims.states G L,
+      ∀ y ∈ TreeClaims.states G L,
+        Relation.ReflTransGen
+          (fun u w => u ∈ TreeClaims.states G L ∧ w ∈ TreeClaims.states G L ∧ 0 < TreeClaims.K G L q u w) x y) ∧
+    (∀ x ∈ TreeClaims.states G L, ∀ y ∈ TreeClaims.states G L, 0 ≤ TreeClaims.K G L q x y) ∧
+      (∀ x ∈ TreeClaims.states G L, ∑ y ∈ TreeClaims.states G L, TreeClaims.K G L q x y = 1) ∧
+        (∀ x ∈ TreeClaims.states G L, ∀ y ∈ TreeClaims.states G L, TreeClaims.K G L q x y = TreeClaims.K G L q y x) ∧
+          TreeClaims.gap G L q (1 / (2 * ↑(Fintype.card V) * ↑q)) ∧
+            ∀ (δ : ℝ),
+              0 < δ →
+                ∀ x ∈ TreeClaims.states G L,
+                  ∀ (t : ℕ),
+                    2 * ↑(Fintype.card V) * ↑q * (↑(Fintype.card V) * Real.log ↑q + Real.log (1 / δ)) ≤ ↑t →
+                      1 / 2 *
+                          ∑ y ∈ TreeClaims.states G L,
+                            |TreeClaims.step G L q t x y - 1 / ↑(TreeClaims.states G L).card| ≤
+                        δ
+PaperClaims.E (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    0 < B ∧
+      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] [Nonempty W] (H : SimpleGraph W)
+        [inst_3 : DecidableRel H.Adj] (k : ℕ),
+        H.maxDegree + 2 ≤ k →
+          (1 + ε) * ↑H.maxDegree ≤ ↑k →
+            ∀ (f : (W → ℕ) → ℝ),
+              (∀ x ∈ PaperClaims.proper H k, 0 ≤ f x) →
+                PaperClaims.entropy (PaperClaims.proper H k) f ≤
+                  B * ∑ v, PaperClaims.avg (PaperClaims.proper H k) (PaperClaims.conditionalEntropy H k v f)
+CountClaims.F_count {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ)
+  (β : Sym2 V → ℚ) (ε δ : ℚ) (hβ : ∀ e ∈ G.edgeFinset, 0 ≤ β e ∧ β e ≤ 1)
+  (he : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - β e) ≤ ↑(L v).card) (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ)
+  (hδ1 : δ < 1) :
+  CountClaims.succeeds (CountClaims.pottsProc G L β ε δ) (CountClaims.partition G L β) (↑ε) (↑δ)
+    (CountClaims.budget (↑(Fintype.card V) + ↑G.edgeFinset.card + ↑(Finset.univ.biUnion L).card + 2) ↑ε ↑δ)
+PottsClaims.F_mix {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (L : V → Finset ℕ)
+  (B : Sym2 V → ℝ) [Nonempty V] (q : ℕ) (b : ℝ) (hb : 0 < b) (hl : ∀ (v : V), L v ⊆ Finset.range q)
+  (hne : ∀ (v : V), (L v).Nonempty) (hf : ∀ e ∈ G.edgeFinset, b ≤ B e ∧ B e ≤ 1)
+  (he : ∀ (v : V), ∑ e ∈ G.incidenceFinset v, (1 - B e) ≤ ↑(L v).card) (δ : ℝ) (hδ : 0 < δ) (hu : δ ≤ 1) (x : V → ℕ)
+  (hx : x ∈ Fintype.piFinset L) (t : ℕ)
+  (ht : PottsClaims.timeBound (Fintype.card V) G.edgeFinset.card q (Min.min b 1) δ ≤ ↑t) :
+  1 / 2 *
+      ∑ y ∈ Fintype.piFinset L,
+        |PottsClaims.steps G L B t x y -
+            PottsClaims.weight G L B y / ∑ z ∈ Fintype.piFinset L, PottsClaims.weight G L B z| ≤
+    δ

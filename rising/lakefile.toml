@@ -1,0 +1,265 @@
+name = "rising"
+version = "0.1.0"
+defaultTargets = ["AllResults"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "ColoringFiveQuarters"
+globs = ["ColoringFiveQuarters.+"]
+
+[[lean_lib]]
+name = "ColoringTriangleFree"
+globs = ["ColoringTriangleFree.+"]
+
+[[lean_lib]]
+name = "Endpoint"
+globs = ["Endpoint.+"]
+
+[[lean_lib]]
+name = "Optimal"
+
+[[lean_lib]]
+name = "Potts"
+globs = ["Potts.+"]
+
+[[lean_lib]]
+name = "Rising"
+
+[[lean_lib]]
+name = "SpareOne"
+globs = ["SpareOne", "SpareOne.+"]
+
+[[lean_lib]]
+name = "Thermal"
+globs = ["Thermal.+"]
+
+[[lean_lib]]
+name = "Bit"
+globs = ["Bit.+"]
+
+[[lean_lib]]
+name = "NoSpare"
+globs = ["NoSpare.+"]
+
+[[lean_lib]]
+name = "Comparisons"
+
+[[lean_lib]]
+name = "ExternalFields"
+
+[[lean_lib]]
+name = "HeatedPins"
+
+[[lean_lib]]
+name = "FieldVariance"
+
+[[lean_lib]]
+name = "WeightedPins"
+
+[[lean_lib]]
+name = "WarmUp"
+
+[[lean_lib]]
+name = "RareSites"
+
+[[lean_lib]]
+name = "FieldMixing"
+
+[[lean_lib]]
+name = "AllResults"
+
+[[lean_lib]]
+name = "Announcement"
+
+[[lean_lib]]
+name = "BalancedBounds"
+
+[[lean_lib]]
+name = "BalancedCompare"
+
+[[lean_lib]]
+name = "BalancedMoments"
+
+[[lean_lib]]
+name = "BalancedPath"
+
+[[lean_lib]]
+name = "BalancedRatio"
+
+[[lean_lib]]
+name = "BinaryEncoding"
+
+[[lean_lib]]
+name = "BinaryGram"
+
+[[lean_lib]]
+name = "BoundaryTilt"
+
+[[lean_lib]]
+name = "BundleRates"
+
+[[lean_lib]]
+name = "BundleTransfer"
+
+[[lean_lib]]
+name = "Claims"
+
+[[lean_lib]]
+name = "ClassBounds"
+
+[[lean_lib]]
+name = "ClassKernel"
+
+[[lean_lib]]
+name = "ClassTrace"
+
+[[lean_lib]]
+name = "CoreEntropy"
+
+[[lean_lib]]
+name = "Discounted"
+
+[[lean_lib]]
+name = "FactorCosts"
+
+[[lean_lib]]
+name = "FactorForest"
+
+[[lean_lib]]
+name = "FactorRadius"
+
+[[lean_lib]]
+name = "FactorSums"
+
+[[lean_lib]]
+name = "FactorWalk"
+
+[[lean_lib]]
+name = "FieldAmplifier"
+
+[[lean_lib]]
+name = "FieldPath"
+
+[[lean_lib]]
+name = "FieldReduction"
+
+[[lean_lib]]
+name = "FieldSuppression"
+
+[[lean_lib]]
+name = "FormalLoop"
+
+[[lean_lib]]
+name = "GroupLift"
+
+[[lean_lib]]
+name = "GroupObstruction"
+
+[[lean_lib]]
+name = "IndependentScore"
+
+[[lean_lib]]
+name = "JointIntervals"
+
+[[lean_lib]]
+name = "LinearFraction"
+
+[[lean_lib]]
+name = "LogWindow"
+
+[[lean_lib]]
+name = "MatrixContraction"
+
+[[lean_lib]]
+name = "MatrixHeating"
+
+[[lean_lib]]
+name = "MatrixLoss"
+
+[[lean_lib]]
+name = "MatrixTerminal"
+
+[[lean_lib]]
+name = "MatrixWalk"
+
+[[lean_lib]]
+name = "OverlapTilt"
+
+[[lean_lib]]
+name = "PenaltyPrune"
+
+[[lean_lib]]
+name = "PenaltyTrace"
+
+[[lean_lib]]
+name = "PositiveSpread"
+
+[[lean_lib]]
+name = "RankCut"
+
+[[lean_lib]]
+name = "RankDeletion"
+
+[[lean_lib]]
+name = "RankMarked"
+
+[[lean_lib]]
+name = "RankProduct"
+
+[[lean_lib]]
+name = "RankSeries"
+
+[[lean_lib]]
+name = "RatioTuning"
+
+[[lean_lib]]
+name = "ReportComparison"
+
+[[lean_lib]]
+name = "ReportFlow"
+
+[[lean_lib]]
+name = "ReportGap"
+
+[[lean_lib]]
+name = "ReportKernel"
+
+[[lean_lib]]
+name = "ReportLoss"
+
+[[lean_lib]]
+name = "RowConditioning"
+
+[[lean_lib]]
+name = "RowPowers"
+
+[[lean_lib]]
+name = "RowProjection"
+
+[[lean_lib]]
+name = "SoftPenalty"
+
+[[lean_lib]]
+name = "SplitLevel"
+
+[[lean_lib]]
+name = "ThreeState"
+
+[[lean_lib]]
+name = "TreeClasses"
+
+[[lean_lib]]
+name = "WalkTrace"
+
+[[lean_lib]]
+name = "WeakResolvent"
+
+[[lean_lib]]
+name = "WeightedClass"
+
+[[lean_lib]]
+name = "Window"

@@ -1,0 +1,9 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ea23e86ccd0e6d4d966a03db956599b88758223426bb3c278418424b386adafc  AllResults.lean
+84c822d44cacb4a4c80f2117d1cb937ce2ab519ad8acd0cb347b61284d60abee  imports.json
+leanchecker --verbose AllResults
+replaying AllResults
+Replay succeeded
+leanchecker --verbose --fresh AllResults
+replaying AllResults with --fresh
+Replay succeeded

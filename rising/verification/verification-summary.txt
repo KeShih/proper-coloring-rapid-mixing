@@ -1,0 +1,59 @@
+Lean companion verification
+
+The project was rebuilt in an empty output directory using the pinned external libraries.
+All 1,126 local modules are reachable from AllResults. Each source and dependency stamp matches.
+The incremental and clean builds agree on all 266 axiom reports.
+Local objects with identical bytes in both builds: 1126 of 1126.
+The two builds also agree on the 72 printed definitions and all theorem statements.
+The 338 source ranges agree in the two builds. The index links to 93 Lean source files.
+The axiom reports use only propext, Classical.choice and Quot.sound.
+The main report includes Endpoint.theoremA and Endpoint.polynomial_mixing.
+Both the regular and the fresh replay completed using the official Lean 4.33.1 kernel.
+These two invocations use the same kernel implementation.
+Warnings in imported project sources: 104. See dependency-warnings.txt.
+No warnings in AllResults.lean.
+Comment-stripped project sources were also checked for the identifiers sorry, sorryAx,
+admit, axiom, unsafe, native_decide, implemented_by, extern, ofReduceBool, ofReduceNat and skipKernelTC.
+This source scan supplements the kernel checks. It is not a proof of the prose in the manuscript.
+
+Recorded inputs
+ea23e86ccd0e6d4d966a03db956599b88758223426bb3c278418424b386adafc  AllResults.lean
+84c822d44cacb4a4c80f2117d1cb937ce2ab519ad8acd0cb347b61284d60abee  imports.json
+75369a3f38260cd317bb0d83a11e29753ee951082d83354e1f48aabbe5b63a7b  Claims.lean
+87113f69364916b5aa06757bd31863b063a51134c3799500e3f76357d39e636c  lake-manifest.json
+
+Selected local object hashes for the clean build on macOS arm64
+66054aa8e034a0dcf21a788d3fe451012106da65d86c4ee0f7473d585781db62  BinaryGram.olean
+d0cb2aad176bc27080a52c249d5089d4a1b4d500ab4ddde0609f5a7d4c253393  BundleTransfer.olean
+e622826398dc5d2f17cf23d7d807bbab1fc53866bd49534d21e988688a83fd37  CoreEntropy.olean
+c757a472ac0d7b2f922cc89b22eea645d12ede6f00ee0b105704933862c682d6  Discounted.olean
+379bef8e5b54c60e748e59e8ce53b3c5cf862d35e2b883c05f58f423dd3d40a7  LogWindow.olean
+383a725ddae52f5732ecdf9e1cce6359676d42d1965be64e790de530a256ac14  RatioTuning.olean
+e3b173527d13dbb737e55bdf233dee820e3c15717d2015f4152fbea25a794d81  SplitLevel.olean
+46800f45009ab3b42eedc239ad50200d782bfd6c4b7d791afc8c3506234ddeb5  Window.olean
+6c3dca9d51193827c0c60764c64bc45b30596c537c9128285627313ec33a8b18  PositiveSpread.olean
+88c8da37dc80aa14f5d8918d086a43fd9a889eea8b2573d6d38993ce5c0d8506  BundleRates.olean
+bed16eab9794d322b76957100e72ca7529d7e53fc6db0c6fb9d1300c5a37391d  RankSeries.olean
+492c86b469625f09dd21a5e9df9bfd614d2de1a26f6aa92596abda2e913fd263  WalkTrace.olean
+a800879e87db076d6338de6e2615767ed667fb1f26159c1a67b94dafceed7ed1  WeightedClass.olean
+d8b4b41e1b5f671027ab10aab98a1fd5763598ca76af8d7403dc15df3e3f4dce  Endpoint/Conclusion.olean
+56275bd2d1a04241116fe94a66c4270016c0023a03c1e6d651c1f50f70ce95c3  Optimal.olean
+47dd65b1fbe6aaf71cd4a44c472f03eb8b7fecb697505f42426e4098c182cd94  Claims.olean
+28ebeffa46ea7813ca578e5b8ee2b81782908199bd30304e32230429ebb5fb13  Thermal/Uniform.olean
+eb3fa19488a21f6a54b23a5838bd13e3c429dbef8b0d5ba1c295abe743147fd2  Rising.olean
+f64b369915268fae4dde9a85e6a4b4fae9ba285b7bed14131c8daaaaa88a620f  ExternalFields.olean
+1096d46ca80bcec2af7fd61ed44b0b5f1fba24e636659f1d3a4f166acfce7bdb  Comparisons.olean
+6c4d2504ddc5ea7c1531c056d5d7cc4732882c3d5ad1559dcf43613d0453e87c  FieldMixing.olean
+5a75475b48f0314191ae2594f7f20dd411cef349bdb29f3970acf6362876fe11  AllResults.olean
+
+The nine source checkouts matched the pinned revisions and had clean Git status.
+Pinned third-party package revisions
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f

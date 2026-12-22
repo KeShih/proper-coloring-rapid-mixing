@@ -1,0 +1,12 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c5293146a957e20780ccbf43b9781f44f393c7fe948294c80385c95c5f433787  BalancedCap.lean
+d6bfaeb75c42a80ac64f663a3320cc7a49230b9c68770e7e8df838d23545116f  Check.lean
+'Rising.BalancedCap.Edge.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.Path.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.cycle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.binary_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.binary_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.triangle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.BalancedCap.choose_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalancedCap
+Regular module replay passed.

@@ -2,7 +2,7 @@
 
 *Rapid Mixing with Two Spare Colors and Counting with None*
 
-**[v3-extend · 50 pages](paper/v3-extend.pdf)** &nbsp; · &nbsp; [Single-file TeX](paper/main.tex) &nbsp; · &nbsp; [v3-short · 13 pages](paper/v3.pdf) &nbsp; · &nbsp; [Lean proofs of A–F](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Theorem G and counting](uniform-potts/) &nbsp; · &nbsp; [Verification](#verifying-the-proofs)
+**[v4 · 72 pages](paper/v4/main.pdf)** &nbsp; · &nbsp; [TeX](paper/v4/main.tex) &nbsp; · &nbsp; [Companion: counting beyond the maximum degree · 54 pages](paper/v4/beyond.pdf) &nbsp; · &nbsp; [Lean archive](rising/) &nbsp; · &nbsp; [v3-extend · 50 pages](paper/v3-extend.pdf) &nbsp; · &nbsp; [v3-short · 13 pages](paper/v3.pdf) &nbsp; · &nbsp; [Lean proofs of A–F](proof-checks/README.md#theorems-a-f) &nbsp; · &nbsp; [Theorem G and counting](uniform-potts/) &nbsp; · &nbsp; [Verification](#verifying-the-proofs)
 
 How many colors does it take to sample a proper coloring by updating one vertex at a time? How many does it take to count colorings approximately? For a graph of maximum degree $\Delta$, **$\Delta+2$ colors suffice for rapid mixing, and $\Delta$ suffice for approximate counting**.
 
@@ -15,6 +15,16 @@ Both papers address the three questions in [Section 5 of Jerrum’s 1995 paper](
 | [C · Approximate counting](zero-spare/NoSpare/Ordinary.lean#L305) | $q\ge\Delta$ | An FPRAS counts proper colorings and detects zero counts exactly. Equality is included. |
 
 In A and B, the [heat bath](proof-checks/Claims.lean#L31) chooses a feasible color uniformly. [Jerrum’s chain](proof-checks/Claims.lean#L35) proposes a uniform color and rejects an improper proposal. Both choose a uniform vertex and start from any proper coloring. The error is total variation distance $0<\delta\le 1/2$.
+
+### New in v4
+
+**[The last proof](paper/v4/main.pdf#page=48) (Part V, pp. 48–56).** For $q\ge\Delta+2$ the comparison with single-site moves costs at most a polynomial in $n$. If it failed, there would be a sequence of random two-color trees whose expected sizes stay bounded while their sizes tend to infinity in probability.
+
+**[Applications of forest curvature](paper/v4/main.pdf#page=57) (Appendix A–C).** Theorems I, J and K treat serial and parallel exchanges, one graph at every temperature, and overlapping perturbations.
+
+**[Counting beyond the maximum degree](paper/v4/beyond.pdf).** Bounds on the non-backtracking spectral radius replace the maximum degree in Theorems H, H′ and L–P. Their proofs mostly use other methods and now form a [companion paper](paper/v4/beyond.pdf). [Appendix D](paper/v4/main.pdf#page=67) of v4 states the results.
+
+**[Lean archive](rising/).** The source archive contains the import closure of 1,126 modules and the axiom reports of 266 audited declarations. Its [`Comparisons.lean`](rising/Comparisons.lean) derives the coloring, Potts and list-coloring regimes of Theorems 1.1, 1.3 and 1.4 of Boban et al. ([arXiv:2612.26738](https://arxiv.org/abs/2612.26738)) from Theorem G and Proposition A.2 of v4. [`balanced-cap/`](balanced-cap/) accompanies the archive. The archive README refers to the section numbers of an earlier draft; the Formal proofs section of [v4](paper/v4/main.pdf#page=69) gives the current scope.
 
 ### New in v3-extend
 
