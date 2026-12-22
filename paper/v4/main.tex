@@ -441,31 +441,10 @@ f89ce14098adbd26f3c7c4c0f68bff6198ff3fbac55f18d67fa15b7fc6b0fb9c613fb43d774de60f
 \begin{abstract}
 \hypersetup{linkcolor=graphink}
 \normalsize
-\noindent We prove Jerrum's rapid mixing conjecture. On every finite simple graph of maximum degree~$\Delta$, \hyperref[thm:main]{Jerrum's chain and the single-site heat bath} mix in polynomial time for~$q\ge\Delta+2$. We give an \hyperref[thm:count]{FPRAS for counting proper colorings} for~$q\ge\Delta$, with exact detection of zero counts. Both polynomial bounds are uniform in~$q$ and~$\Delta$.
+\noindent We introduce \textbf{\hyperref[sec:forest]{forest curvature}} and use it to prove Jerrum's rapid mixing conjecture. On every finite simple graph of maximum degree~$\Delta$, \hyperref[thm:main]{Jerrum's chain and the single-site heat bath} mix in polynomial time for~$q\ge\Delta+2$. If also~$q\ge(1+\varepsilon)\Delta$, \hyperref[thm:at]{entropy factorizes} with a constant depending only on~$\varepsilon$, and both chains mix in the \hyperref[thm:fast]{optimal order~$n\log n$}. We give an \hyperref[thm:count]{FPRAS for counting proper colorings} for~$q\ge\Delta$, with exact detection of zero counts. All bounds are uniform in~$q$ and~$\Delta$.
 
 \medskip
-\noindent The common estimate comes from \hyperref[sec:forest]{forest curvature}. Fix two colors and exchange them on a connected component of the subgraph they induce. Keeping only the components that are trees gives a \hyperref[flag:gap]{variance inequality}. A tree with one vertex is a single-site move. The proof of the conjecture asks how much the inequality loses when we discard every larger tree.
-
-\medskip
-\noindent\textbf{One spare color.}
-For lists with~$|L_v|\ge\deg(v)+1$, the \hyperref[thm:tree]{lazy tree-flip chain} has spectral gap at least~$1/(2nq)$, even when every single-site move is blocked. Here~$n$ is the number of vertices and~$q$ the palette size.
-
-\medskip
-\noindent\textbf{No spare colors.}
-Adding a private blank at each vertex lets us use the same inequality for counting. For the antiferromagnetic list Potts model with explicit lists, rational activities~$h_v(a)\in[0,1]$ and rational edge factors~$\beta_e\in[0,1]$, we give an \hyperref[cor:fields]{FPRAS and an exact zero test} whenever
-\begin{equation*}
- \sum_{a\in L_v}h_v(a)\ \ge\ \sum_{e\ni v}(1-\beta_e)
- \qquad\text{at every vertex~$v$}\,.
-\end{equation*}
-For nonempty lists, positive activities and edge factors in~$[b,1]$ with fixed~$b>0$, this condition also gives \hyperref[prf:Fii]{polynomial heat-bath mixing} at fixed palette size.
-
-\medskip
-\noindent\textbf{A fixed relative surplus.}
-For~$q\ge\Delta+2$ and~$q\ge(1+\varepsilon)\Delta$, both single-site chains mix in order~$n\log n$ at error~$1/4$ on \hyperref[prf:overlap]{each graph}, uniformly in the degree and palette size. The upper bound follows from \hyperref[thm:at]{entropy factorization}. A \hyperref[thm:uniform-potts]{temperature-uniform version} holds for the Potts heat bath with common edge factor~$\beta$ when~$q\ge2$ and~$q\ge(1+\varepsilon)(1-\beta)\Delta$, excluding exactly the pairs with~$q=\Delta+1$ and~$\varepsilon\Delta\le1$.
-
-\medskip
-\noindent\textbf{Two spare colors.}
-For~$q\ge\Delta+2$ the \hyperref[sec:comparison]{comparison with single-site moves} costs at most a polynomial in~$n$. If this failed, there would be a sequence of random two-color trees whose expected sizes stay bounded while their sizes tend to infinity in probability.
+\noindent Forest curvature concerns exchanging two colors on a component of the subgraph they induce. Keeping only the components that are trees still \hyperref[flag:gap]{bounds the variance}, and a tree with one vertex is a single-site move. The same inequality gives a \hyperref[thm:tree]{tree-flip chain} with spectral gap at least~$1/(2nq)$ when each list has one spare color, \hyperref[cor:fields]{counting for antiferromagnetic list Potts models} down to the effective-degree threshold, with \hyperref[prf:Fii]{polynomial heat-bath mixing} at fixed positive temperature and palette size, and \hyperref[thm:uniform-potts]{optimal Potts mixing} uniformly in the temperature, apart from necessary exceptions at~$q=\Delta+1$.
 \end{abstract}
 
 \clearpage
