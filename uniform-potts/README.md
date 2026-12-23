@@ -1,6 +1,6 @@
 # Uniform Potts mixing and rational counting in Lean
 
-This package accompanies [*A Proof of Jerrum’s Conjecture on Graph Colorings*](../paper/v3-extend.pdf) (v3-extend). It uses Lean 4.33.1 and the Mathlib revision pinned by the Lake manifest. See [Bit.lean](Bit.lean) for the checked targets, [the proof audit](reports/bit-replay.txt) for the results and [the counting notes](Counting.md) for the cost model.
+This package accompanies [*A Proof of Jerrum’s Conjecture on Graph Colorings*](../paper/v4/main.pdf). It uses Lean 4.33.1 and the Mathlib revision pinned by the Lake manifest. See [Bit.lean](Bit.lean) for the checked targets, [the proof audit](reports/bit-replay.txt) for the results and [the counting notes](Counting.md) for the cost model.
 
 ## Theorems
 

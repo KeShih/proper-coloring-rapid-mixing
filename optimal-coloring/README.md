@@ -1,6 +1,6 @@
 # Mixing bounds for the two single-site chains
 
-This package proves Theorems A, B and E of the [v3 announcement](../paper/v3.pdf). It imports [Potts](../potts/) and the earlier coloring proofs through local Lake dependencies. Run the commands below from a checkout of the whole repository.
+This package proves Theorems A, B and E of the [paper](../paper/v4/main.pdf). It imports [Potts](../potts/) and the earlier coloring proofs through local Lake dependencies. Run the commands below from a checkout of the whole repository.
 
 For a finite simple graph on $n\ge 1$ vertices, let $\Delta$ be its maximum degree and $q\ge\Delta+2$ the number of colors. A step chooses one vertex uniformly. Heat bath $P$ samples uniformly from the available colors, including the current color. Jerrum's chain $M$ samples from the whole palette and rejects an illegal proposal. Both mixing times use the worst proper start and total variation error $0<\delta\le 1/2$.
 

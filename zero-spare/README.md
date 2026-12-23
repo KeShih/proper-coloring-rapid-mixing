@@ -45,7 +45,7 @@ Public lists $A(v)\subseteq\{0,\dots,p-1\}$ with $|A(v)|\ge\deg(v)$ are extended
 
 **The one extra hypothesis for lists.** Write $N_k$ for the number of partial colorings with exactly $k$ blanks. `list_count` assumes `Proliferation G A p K`, that is, $N_{k+1}\le K N_k$ for all $k$, with $K\ge1$.
 - For ordinary colorings, the bounded Brooks repair proves it (`NoSpare.Brooks.ord_proliferation`, $K=n(1+nq)^3$).
-- For general lists with $|A(v)|\ge\deg(v)$ it remains an explicit assumption. It must fail when the instance has no proper coloring, for example an edge whose two lists equal the same singleton.
+- For general lists with $|A(v)|\ge\deg(v)$ it is an explicit assumption of this package. It must fail when the instance has no proper coloring, for example an edge whose two lists equal the same singleton. [`Potts.Backfill.degree_list_count`](../potts/Potts/Backfill/DegreeList.lean) in the Potts package proves it on every colorable instance, decides colorability exactly and gives an unconditional FPRAS.
 
 Everything up to the estimate of $Z_a$ holds without this hypothesis.
 
