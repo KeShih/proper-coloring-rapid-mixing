@@ -1,0 +1,28 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+43063cf1305952736425296e39c6f58be9cdabb71487f529ba3110b16b14401e  ForestResults.lean
+8b09a76d84b993beb63146343344683d908f2e1dc3c6e64c1d34f5be3bfc28bf  ../rising/SHA256SUMS
+
+Run from forest/ with the pinned dependencies and local audit objects.
+LEAN_NUM_THREADS=1 python3 -B -u check.py -j 1 --resume --replay
+
+Kernel commands and return codes
+leanchecker --verbose ForestResults                      exit 0
+leanchecker --verbose --fresh ForestResults              exit 0
+
+Selected output
+AllResults.lean passed 266 axiom checks.
+ForestResults.lean passed 23 axiom checks.
+Rechecking axiom dependencies in the combined environment.
+AllResults.lean passed 266 axiom checks.
+ForestResults.lean passed 23 axiom checks.
+Checked 1126 archive modules and 178 additional modules.
+replaying ForestResults
+replaying ForestResults with --fresh
+All requested checks passed.
+
+Python runs both commands with check=True. Either nonzero exit would stop
+the run before the last line above.
+
+Both invocations use the official Lean kernel. The first replays the
+entry point in the environment of its imports. The second replays the
+imported constants as well, starting from an empty environment.

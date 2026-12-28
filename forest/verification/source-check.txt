@@ -1,0 +1,44 @@
+Source verification
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+8b09a76d84b993beb63146343344683d908f2e1dc3c6e64c1d34f5be3bfc28bf  ../rising/SHA256SUMS
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+d24f97417094ffd076ec28453a28a3b2f639669d93a4ee2f7060f47a5f9e890f  lake-manifest.json
+43063cf1305952736425296e39c6f58be9cdabb71487f529ba3110b16b14401e  ForestResults.lean
+9e048a507af8127e9130832ed7c2353d266ea3ff628347ee9aac58d54e32e1a0  check.py
+e634f4a021670ff5843b081412290259459ac76b74717b56ff44fd1305e57f67  verification/statement-queries.txt
+a359350ff4da404b4b0d02384b0d1f668e8be6faef5bf0bcdc70719d0f034b5d  verification/axioms.txt
+e459208386357bd1e6f7cc0199949b6a09266e132d98d154a479e2bae7558f23  verification/statements.txt
+
+The base library consists of 1,126 project modules. The local run reused a
+trusted build of the pinned sources, with the source and dependency stamps
+checked by rising/rebuild.py. The 178 extension modules were compiled from
+source in a separate, initially empty audit directory. The final run below
+reused matching stamps and recompiled ForestResults.lean.
+
+The statement file records 86 definitions and types and 23 theorem signatures.
+All 289 axiom reports were obtained again in the combined environment and
+compared with the records. Allowed axioms are propext, Classical.choice and
+Quot.sound. See verification/replay.txt for the two official kernel checks.
+
+Diagnostics from the 178 additional modules
+0 errors, 18 warnings. Each line below gives the first line of one diagnostic.
+
+Proofs/EntSeq.lean:117:0: warning: automatically included section variable(s) unused in theorem `Forest.Ent.le_seqCost`:
+Proofs/EntSeq.lean:24:0: warning: automatically included section variable(s) unused in theorem `Forest.Ent.rim_mono`:
+Proofs/EntSeq.lean:62:0: warning: automatically included section variable(s) unused in theorem `Forest.Ent.grow_pos`:
+Proofs/EntSeq.lean:78:0: warning: automatically included section variable(s) unused in theorem `Forest.Ent.grow_drop`:
+Proofs/EstCount.lean:249:5: warning: Variable name `hC` is not explicitly referenced.
+Proofs/EstExtend.lean:75:46: warning: Variable name `hC` is not explicitly referenced.
+Proofs/EstExtend.lean:75:82: warning: Variable name `hr` is not explicitly referenced.
+Proofs/EstFill.lean:328:62: warning: Variable name `hv` is not explicitly referenced.
+Proofs/EstPartial.lean:112:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+Proofs/EstSepBound.lean:69:57: warning: Variable name `hη0` is not explicitly referenced.
+Proofs/EstSepBound.lean:69:73: warning: Variable name `hη1` is not explicitly referenced.
+Proofs/EstSeparate.lean:79:33: warning: Variable name `he` is not explicitly referenced.
+Proofs/EstTail2.lean:103:5: warning: Variable name `hp` is not explicitly referenced.
+Proofs/EstTape.lean:94:41: warning: Variable name `hη1` is not explicitly referenced.
+Proofs/EstZero.lean:74:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+Proofs/EstZeroConv.lean:379:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+Proofs/EstZeroConv.lean:384:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+Proofs/RRSmall.lean:200:47: warning: Variable name `hb` is not explicitly referenced.

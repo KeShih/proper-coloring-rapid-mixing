@@ -1,0 +1,22 @@
+name = "forest"
+version = "0.1.0"
+defaultTargets = ["ForestResults"]
+
+[[require]]
+name = "rising"
+path = "../rising"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+[[lean_lib]]
+name = "ForestResults"

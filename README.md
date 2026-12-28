@@ -2,7 +2,7 @@
 
 *Rapid Mixing with Two Spare Colors and Counting with None*
 
-**[Paper · 72 pages](paper/v4/main.pdf)** &nbsp; · &nbsp; [TeX source](paper/v4/main.tex) &nbsp; · &nbsp; [Companion paper: counting beyond the maximum degree · 54 pages](paper/v4/beyond.pdf) &nbsp; · &nbsp; [Lean 4 proofs](rising/) &nbsp; · &nbsp; [What is verified](#formal-verification)
+**[Paper · 72 pages](paper/v4/main.pdf)** &nbsp; · &nbsp; [TeX source](paper/v4/main.tex) &nbsp; · &nbsp; [Companion paper: counting beyond the maximum degree · 54 pages](paper/v4/beyond.pdf) &nbsp; · &nbsp; [Lean 4 proofs](forest/) &nbsp; · &nbsp; [What is verified](#formal-verification)
 
 Let $G$ be a finite simple graph with $n\ge 1$ vertices and maximum degree $\Delta$, and let $q$ be the number of colors. **For $q\ge\Delta+2$, Jerrum’s chain and the single-site heat bath mix in polynomial time on every graph. For $q\ge\Delta$, proper colorings can be counted approximately.** This settles the questions in [Section 5 of Jerrum’s 1995 paper](https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/colorJ.pdf#page=8). All bounds are uniform in $q$ and $\Delta$. The main theorems are proved in Lean 4.
 
@@ -13,14 +13,14 @@ Both chains choose a uniform vertex. The [heat bath](proof-checks/Claims.lean#L3
 | Theorem | Hypothesis | Conclusion | Lean entry point |
 | --- | --- | --- | --- |
 | **A** · Jerrum’s conjecture | $q\ge\Delta+2$ | $t_{\mathrm{mix}}(P,\delta)$ and $t_{\mathrm{mix}}(M,\delta)$ are at most $A n^C\log(1/\delta)$ for absolute constants $A,C$ | [`Optimal.polynomial_mixing_time`](optimal-coloring/Announcement.lean#L107) |
-| **B** · Optimal order | $q\ge\Delta+2$ and $q\ge(1+\varepsilon)\Delta$ | Both chains mix in at most $C_\varepsilon n\log(n/\delta)$ steps. On every graph they need at least $c_\varepsilon n\log(n/\delta)$ | [`Optimal.optimal_mixing_time`](optimal-coloring/Optimal.lean#L65) (upper bound) |
-| **C** · Approximate counting | $q\ge\Delta$, given in binary | An FPRAS for the number of proper colorings, with exact detection of zero counts | [`NoSpare.Ordinary.ordinary_target`](zero-spare/NoSpare/Ordinary.lean#L305) |
+| **B** · Optimal order | $q\ge\Delta+2$ and $q\ge(1+\varepsilon)\Delta$ | Both chains mix in at most $C_\varepsilon n\log(n/\delta)$ steps. For $n\ge n_0(\varepsilon)$ and $\delta\le 1/4$, both need at least $c_\varepsilon n\log(n/\delta)$ on every graph | [upper bound](optimal-coloring/Optimal.lean#L65) · [graphwise lower bound](forest/Proofs/Lower.lean) |
+| **C** · Approximate counting | $q\ge\Delta$, given in binary | An FPRAS for the number of proper colorings, with exact detection of zero counts | [`Forest.Solutions.theoremC`](forest/Proofs/Colorings.lean) |
 | **D** · Tree flips | lists with $\lvert L_v\rvert\ge\deg(v)+1$ | The tree-flip chain has spectral gap at least $1/(2nq)$ and reaches distance $\delta$ after $2nq(n\log q+\log(1/\delta))$ steps | [`SpareOne.sampler_gap`](spare-one/SpareOne/Mixing.lean#L89), [`sampler_mixing`](spare-one/SpareOne/Mixing.lean#L95) |
-| **E** · Entropy factorization | $q\ge\Delta+2$ and $q\ge(1+\varepsilon)\Delta$ | $`\mathrm{Ent}_\mu f\le K_\varepsilon\sum_v\mathbb{E}_\mu[\mathrm{Ent}_v f]`$ for the uniform law $\mu$ | [`Optimal.uniform_tensorization`](optimal-coloring/Optimal.lean#L19) |
-| **F** · List Potts at the effective degree | $\lvert L_v\rvert\ge\sum_{e\ni v}(1-\beta_e)$ | (i) An exact positivity test and an FPRAS for rational $\beta_e\in[0,1]$. (ii) Polynomial heat-bath mixing for $\beta_e\in[b,1]$ with fixed $q$ and $b>0$ | [`Potts.Final.list_potts_fpras_names`](potts/Potts/Counting/FinalRelabel.lean#L197), [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean#L89) |
+| **E** · Entropy factorization | $q\ge\Delta+2$ and $q\ge(1+\varepsilon)\Delta$ | $`\mathrm{Ent}_\mu f\le K_\varepsilon\sum_v\mathbb{E}_\mu[\mathrm{Ent}_v f]`$ for the uniform law $\mu$ | [`Forest.Solutions.entropyRate`](forest/Proofs/Entropy.lean) |
+| **F** · List Potts at the effective degree | $\lvert L_v\rvert\ge\sum_{e\ni v}(1-\beta_e)$ | (i) An exact positivity test and an FPRAS for rational $\beta_e\in[0,1]$. (ii) Polynomial heat-bath mixing for $\beta_e\in[b,1]$ with fixed $q$ and $b>0$ | [`Forest.Solutions.sharp`](forest/Proofs/Estimator.lean), [`Potts.list_potts_mixing`](potts/Potts/Mixing/HeatBath.lean#L89) |
 | **G** · Optimal Potts mixing | $q\ge 2$ and $q\ge(1+\varepsilon)(1-\beta)\Delta$, except $q=\Delta+1$ with $\varepsilon\Delta\le 1$ | Entropy factorization and $t_{\mathrm{mix}}(P_\beta,\delta)\le C_\varepsilon n\log(n/\delta)$, uniformly in $\beta\in[0,1]$ | [`Thermal.theoremG`](uniform-potts/Thermal/Uniform.lean#L53) |
 
-The constants depend only on what their subscripts show. Details:
+The constants depend only on what their subscripts show.
 
 - **Counting lists.** Theorem F(i) at $\beta_e=0$ counts proper list colorings with $\lvert L_v\rvert\ge\deg(v)$ and detects zero counts exactly. With full lists and a common $\beta$ the condition reads $q\ge(1-\beta)\Delta$, equality included. Galanis, Guo, He, Štefankovič and Vigoda proved NP-hardness below this threshold.
 - **Necessary exceptions.** The pairs excluded in Theorem G are necessary. At $q=\Delta+1$, a coloring of $K_q$ with distinct colors freezes the heat bath as $\beta\to 0$.
@@ -33,8 +33,8 @@ The constants depend only on what their subscripts show. Details:
 ### Appendices A–C
 
 - **Theorem I (serial and parallel exchanges).** Take lists with $S=\min_i(\lvert L_i\rvert-\deg(i))\ge 1$. (i) If $1+\Delta/S\le r$, tree flips and flip dynamics mix in $C_{r,\alpha}\,n\,(q/S)\log(n/\delta)$ steps. For flip dynamics this requires $\min(P_1,P_2)\ge\alpha>0$. For ordinary colorings with $q\ge(1+\varepsilon)\Delta$ and $q\ge\Delta+1$ this is $O_\varepsilon(n\log(n/\delta))$, even on graphs with frozen colorings. (ii) The Wang–Swendsen–Kotecký chain flips every component of a random color pair at once. It mixes in $C_q\log(n/\delta)$ rounds. Lean: `Rising.serial_chains` and `Rising.Parallel.mixing`.
-- **Theorem J (one graph at every temperature).** Add an optional pair update with probability $\eta$ to the Potts heat bath. Under the condition of Theorem G, disjoint copies of $K_{\Delta+1}$ then give the worst mixing time among graphs of maximum degree $\Delta$, up to factors depending only on $\varepsilon$, simultaneously for all $\beta$ and $\eta$. The time is of order $(n/r)\log(n/\delta)$, where $r=\beta+\eta$ at $q=\Delta+1$ and $r=1$ otherwise. Lean: `Rising.Low.theoremJ` covers $q=\Delta+1$ at fixed degree with $\beta+\eta>0$, and `Rising.Low.slack` gives the upper bound away from the exceptional pairs.
-- **Theorem K (overlapping perturbations).** Theorem G survives multiplication of the weight by factors $R_F\in[1-\alpha_F,1]$ on overlapping sets, provided $\max_i\sum_{F\ni i}\lvert F\rvert\alpha_F\le\varepsilon/(4(1+\varepsilon))$.
+- **Theorem J (one graph at every temperature).** Allow a pair update with probability $\eta\in[0,1]$. Take $\Delta<n$, $q\ge 2$ and $q\ge(1+\varepsilon)(1-\beta)\Delta$, including the exceptional pairs of Theorem G. Put $r=\beta+\eta$ at $q=\Delta+1$ and $r=1$ otherwise. If $r>0$, the worst mixing time among graphs of maximum degree at most $\Delta$ is of order $(n/r)\log(n/\delta)$ for $n\ge n_0(\varepsilon)$ and $\delta\le 1/4$. Disjoint copies of $K_{\Delta+1}$ with isolated vertices left over attain this order simultaneously for every $\beta,\eta$. If $r=0$ the chain on that graph is reducible. [Lean proof](forest/Proofs/J.lean).
+- **Theorem K (overlapping perturbations).** Theorem G survives multiplication of the weight by factors $R_F\in[1-\alpha_F,1]$ on overlapping sets, provided $\max_i\sum_{F\ni i}\lvert F\rvert\alpha_F\le\varepsilon/(4(1+\varepsilon))$. The [Lean proof](forest/Proofs/K.lean) also covers all feasible pinnings. See the [weighted-list version](forest/Proofs/C1.lean).
 
 ### Counting beyond the maximum degree
 
@@ -65,30 +65,32 @@ With $\Delta+1$ colors every vertex of a properly colored $(\Delta+1)$-clique is
 
 ## Formal verification
 
-All Lean code uses Lean 4.33.1 and Mathlib. [`rising/AllResults.lean`](rising/AllResults.lean) is a single entry point. Its import closure contains 1,126 modules. It prints the axioms of 266 declarations, including every entry point above. Only `propext`, `Classical.choice` and `Quot.sound` appear. Both the regular and the `--fresh` kernel replay succeed ([summary](rising/verification/verification-summary.txt), [statements](rising/verification/statements.txt)).
+[`ForestResults.lean`](forest/ForestResults.lean) imports the [base library](rising/AllResults.lean) and the additional proofs. The combined Lean 4.33.1 build covers **1,304 project modules**. The [266 original axiom reports](rising/verification/axioms.txt) and [23 additional reports](forest/verification/axioms.txt) use only `propext`, `Classical.choice` and `Quot.sound`. The [replay record](forest/verification/replay.txt) covers the combined entry point.
 
-[`Claims.lean`](proof-checks/Claims.lean) restates Theorems A–F as seven self-contained statements. They define the transition matrices, total variation distance, entropy and counting guarantees directly. On a Lean 4.36.0 port they passed `lake comparator --paranoid` with six checkers, from source and from exports: Lean’s kernel in default and paranoid mode, Lean4Lean, nanoda, con-leche and con-ron. The original 4.33.1 export passed a version-matched panel ([report](proof-checks/)). The two Lean modes share one kernel implementation. The heat-bath bound `Endpoint.theoremA` behind Theorem A passed the same six checkers in both Lean versions ([`endpoint/`](endpoint/)).
+- **Counting.** In [Theorem C](forest/Proofs/Colorings.lean) the deterministic zero test and randomized estimator are fixed bit programs. The palette size is binary. The estimator receives one fair bit per unit of the time budget and may leave bits unread. The [list Potts estimator](forest/Proofs/Estimator.lean) satisfies both the error guarantee and the fair-bit bound of Propositions 11.3–11.4. The extensions to exceptional vertices and external fields use the [register cost model](uniform-potts/Counting.md).
+- **Entropy and mixing.** The additional proofs cover [nonlinear observations](forest/Proofs/Nonlinear.lean), the [explicit dependence on relative surplus](forest/Proofs/Entropy.lean), the [lower bound on every graph](forest/Proofs/Lower.lean) and the uniform statements of [J](forest/Proofs/J.lean) and [K](forest/Proofs/K.lean).
+- **Theorem A.** The complete Lean proof uses the earlier routing argument. For the proof in Part V, Lean checks the [score equation and gain identity](forest/Proofs/Scores.lean) and the [final contradiction](forest/Proofs/LastStep.lean). Deriving the weighted comparisons and mass bounds for the chosen trees remains outside that formalization.
 
-**Outside the formal proofs.**
-- The Lean proof of Theorem A uses an earlier routing argument, not the argument of Part V.
-- The lower bound of order $n\log(n/\delta)$ on every graph (Section 15) and the uniform extremal comparison in Theorem J are mathematical arguments.
-- Theorem K and Proposition 7.2, which only the companion paper uses, have mathematical proofs. Lean checks selected steps.
-- For the counting results, Lean proves exact zero detection and the relative-error probability. It also bounds random bits, output width and work in an [explicit register cost model](uniform-potts/Counting.md). Implementing the primitives on a bit machine and the sharper running time of Proposition 11.4 are left to the paper.
-- The explicit dependence of the entropy constant on $\varepsilon$ has a separate mathematical proof. Some formal proofs use different intermediate arguments or polynomial prefactors, for example the mixing bound of Corollary 1.2.
-- The companion paper has mathematical proofs, with [selected steps in Lean](paper/v4/beyond.pdf#page=52).
+The [paper](paper/v4/main.pdf#page=69) describes the scope and remaining differences. The [companion paper](paper/v4/beyond.pdf#page=52) has separate mathematical proofs and selected Lean checks.
 
-The [Formal proofs section](paper/v4/main.pdf#page=69) of the paper gives the complete scope. The archive README cites section numbers of an earlier draft. This README uses the numbering of the paper.
+### Independent checks of the announcement
 
-To rebuild and replay everything, run
+[`Claims.lean`](proof-checks/Claims.lean) restates Theorems A–F as seven self-contained statements. They define the transition matrices, total variation distance, entropy and counting guarantees directly. On a Lean 4.36.0 port they passed `lake comparator --paranoid` with six checkers, from source and from exports. The panel used Lean’s kernel in default and paranoid mode, Lean4Lean, nanoda, con-leche and con-ron. The original 4.33.1 export passed a version-matched panel ([report](proof-checks/)). The two Lean modes share one kernel implementation. The heat-bath bound `Endpoint.theoremA` behind Theorem A passed the same six checkers in both Lean versions ([`endpoint/`](endpoint/)).
+
+These reports apply to the announcement. The additional declarations in `forest/` have been checked with the official Lean kernel.
+
+### Rebuild and replay
+
+From a clean checkout with Lean 4.33.1 and Python 3.9 or later, run
 
 ```sh
 cd rising
-shasum -a 256 -c SHA256SUMS        # on Linux: sha256sum -c SHA256SUMS
 lake exe cache get
-python3 -B rebuild.py -j 2 --replay
+cd ../forest
+python3 -B check.py -j 2 --replay
 ```
 
-Each package below also builds and replays on its own. Its README gives the commands and the recorded replay.
+See the [verification instructions](forest/README.md) for the pinned inputs, cache reuse and the difference between regular and fresh replay.
 
 ### Further formal results
 
@@ -108,7 +110,8 @@ The Lean packages refer to each other by relative paths. Keep the layout of a fu
 | Directory | Contents | Results |
 | --- | --- | --- |
 | [`paper/v4/`](paper/v4/) | The paper and the companion paper, with single-file TeX sources | |
-| [`rising/`](rising/) | The complete Lean archive: the import closure of every formalized result in the paper, axiom reports, replays and an offline statement browser | all; only here: I, J, Corollary 1.2, Proposition 16.1 |
+| [`forest/`](forest/) | Combined Lean entry point, additional proofs, printed definitions and replay instructions | B, C, E, F(i), J, K, selected steps in Part V |
+| [`rising/`](rising/) | Pinned base library with an offline [statement browser](rising/verification/index.html) | A–G, I, Corollaries 1.1–1.2, Proposition 16.1 and related results |
 | [`endpoint/`](endpoint/) | The forest curvature inequality and heat-bath mixing at $q\ge\Delta+2$, with a Lean 4.36.0 port and multi-checker records | A (heat bath) |
 | [`spare-one/`](spare-one/) | Tree flips with one spare color, and counting at $q=\Delta+1$ | D |
 | [`zero-spare/`](zero-spare/) | Private blanks and counting for every $q\ge\Delta$ | C |

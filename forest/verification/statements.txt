@@ -1,0 +1,501 @@
+structure Forest.Bit.Program : Type
+number of parameters: 0
+fields:
+  Forest.Bit.Program.states : ℕ
+  Forest.Bit.Program.extraStacks : ℕ
+  Forest.Bit.Program.table : Fin (self.states + 1) →
+      (Fin (self.extraStacks + 1) → Option Bool) → Forest.Bit.Instruction self.states self.extraStacks
+constructor:
+  Forest.Bit.Program.mk (states extraStacks : ℕ)
+    (table : Fin (states + 1) → (Fin (extraStacks + 1) → Option Bool) → Forest.Bit.Instruction states extraStacks) :
+    Forest.Bit.Program
+inductive Forest.Bit.Instruction : ℕ → ℕ → Type
+number of parameters: 2
+constructors:
+Forest.Bit.Instruction.halt : {s k : ℕ} → Forest.Bit.Instruction s k
+Forest.Bit.Instruction.step : {s k : ℕ} → Forest.Bit.Move s k → Forest.Bit.Instruction s k
+Forest.Bit.Instruction.coin : {s k : ℕ} → (Bool → Forest.Bit.Move s k) → Forest.Bit.Instruction s k
+Forest.Bit.Instruction.ask : {s k : ℕ} → (Bool → Forest.Bit.Move s k) → Forest.Bit.Instruction s k
+def Forest.Bit.Program.exec : (P : Forest.Bit.Program) →
+  Option Forest.Bit.Oracle → ℕ → P.State → Forest.Bit.Bits → Option Forest.Bit.Bits :=
+fun P oracle x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => P.State → Forest.Bit.Bits → Option Forest.Bit.Bits) x
+    (Forest.Bit.Program.exec._f P oracle) x_1 x_2
+def Forest.Bit.Program.run : Forest.Bit.Program →
+  ℕ →
+    Forest.Bit.Bits →
+      optParam Forest.Bit.Bits [] → optParam (Option Forest.Bit.Oracle) Option.none → Option Forest.Bit.Bits :=
+fun P fuel input coins oracle => P.exec oracle fuel { pc := 0, stack := fun i => if i = 0 then input else [] } coins
+structure Forest.Bit.Budget : Type
+number of parameters: 0
+fields:
+  Forest.Bit.Budget.coeff : ℕ
+  Forest.Bit.Budget.power : ℕ
+constructor:
+  Forest.Bit.Budget.mk (coeff power : ℕ) : Forest.Bit.Budget
+@[reducible] def Forest.Bit.Tape : ℕ → Type :=
+fun b => Fin b → Bool
+def Forest.Bit.frame : Forest.Bit.Bits → Forest.Bit.Bits :=
+fun s => List.replicate (List.length s) Bool.true ++ Bool.false :: s
+def Forest.Bit.Budget.atSize : Forest.Bit.Budget → ℕ → ℕ :=
+fun p s => (p.coeff + 1) * (s + 2) ^ p.power
+def Forest.Bit.graph : {n : ℕ} → Forest.Graph n → Forest.Bit.Bits :=
+fun {n} G => Forest.Bit.nat n ++ Forest.Bit.vec fun i => Forest.Bit.vec fun j => [Decidable.decide (G.Adj i j)]
+def Forest.Bit.nat : ℕ → Forest.Bit.Bits :=
+fun n => Forest.Bit.frame n.bits
+def Forest.Bit.rat : ℚ → Forest.Bit.Bits :=
+fun x => Decidable.decide (x.num < 0) :: (Forest.Bit.nat x.num.natAbs ++ Forest.Bit.nat x.den)
+def Forest.Bit.chance : {b : ℕ} → (Forest.Bit.Tape b → Prop) → ℝ :=
+fun {b} event => ↑(Finset.filter event Finset.univ).card / 2 ^ b
+def Forest.unitError : ℚ → Prop :=
+fun x => 0 < x ∧ x < 1
+def Forest.precision : ℚ → ℕ :=
+fun δ => ⌈Real.log (1 / ↑δ)⌉₊
+def Forest.randInput : Forest.Bit.Bits → ℚ → ℚ → Forest.Bit.Bits :=
+fun w ε δ => Forest.detInput w ε ++ Forest.Bit.rat δ
+def Forest.zeroTest : {I : Type} → Forest.Problem I → (I → Prop) → Prop :=
+fun {I} P ok =>
+  ∃ M B,
+    ∀ (i : I),
+      ok i → M.run (B.atSize (List.length (P.input i))) (P.input i) = Option.some [Decidable.decide (P.Z i = 0)]
+def Forest.relative : Option Forest.Bit.Bits → ℚ → ℚ → Prop :=
+fun answer z ε => ∃ y, answer = Option.some (Forest.Bit.rat y) ∧ |y - z| ≤ ε * z
+def Forest.estimate : Forest.Bit.Program → Forest.Bit.Bits → ℚ → ℚ → ℚ → ℕ → ℕ → Bool → Prop :=
+fun M w z ε δ fuel b exactZeros =>
+  have out := fun t => M.run fuel w (List.ofFn t);
+  (∀ (t : Forest.Bit.Tape b),
+      ∃ y, out t = Option.some (Forest.Bit.rat y) ∧ 0 ≤ y ∧ (exactZeros = Bool.true → (y = 0 ↔ z = 0))) ∧
+    1 - ↑δ ≤ Forest.Bit.chance fun t => Forest.relative (out t) z ε
+def Forest.randomizedCount : {I : Type} → Forest.Problem I → (I → Prop) → Bool → (I → ℚ → ℚ → ℕ → Prop) → Prop :=
+fun {I} P ok exactZeros coinLimit =>
+  ∃ M B,
+    ∀ (i : I),
+      ok i →
+        ∀ (ε δ : ℚ),
+          Forest.unitError ε →
+            Forest.unitError δ →
+              have w := Forest.randInput (P.input i) ε δ;
+              have t := B.atSize (List.length w + ⌈1 / ε⌉₊ + Forest.precision δ);
+              ∃ b ≤ t, coinLimit i ε δ b ∧ Forest.estimate M w (P.Z i) ε δ t b exactZeros
+structure Forest.CountInput : Type
+number of parameters: 0
+parents:
+  Forest.CountInput.toNetwork : Forest.Network
+fields:
+  Forest.Network.n : ℕ
+  Forest.Network.graph : Forest.Graph self.n
+  Forest.CountInput.L : Fin self.n → Finset ℕ
+  Forest.CountInput.β : Fin self.n → Fin self.n → ℚ
+constructor:
+  Forest.CountInput.mk (toNetwork : Forest.Network) (L : Fin toNetwork.n → Finset ℕ)
+    (β : Fin toNetwork.n → Fin toNetwork.n → ℚ) : Forest.CountInput
+field notation resolution order:
+  Forest.CountInput, Forest.Network
+def Forest.CountInput.word : Forest.CountInput → Forest.Bit.Bits :=
+fun g =>
+  (Forest.Bit.frame (Forest.graphWord g.toNetwork) ++
+      Forest.Bit.vec fun i => Forest.Bit.seq (List.map Forest.Bit.nat ((g.L i).sort fun x1 x2 => x1 ≤ x2))) ++
+    Forest.edgeWords g.graph fun i j => Forest.Bit.rat (g.β i j)
+def Forest.CountInput.edgeWeight : (g : Forest.CountInput) → (Fin g.n → ℕ) → ℚ :=
+fun g x => ∏ e ∈ g.activeEdges, if x e.1 = x e.2 then g.β e.1 e.2 else 1
+def Forest.CountInput.Z : Forest.CountInput → ℚ :=
+fun g => ∑ x ∈ Fintype.piFinset g.L, g.edgeWeight x
+def Forest.CountInput.factors : Forest.CountInput → Prop :=
+fun g => ∀ (i j : Fin g.n), g.graph.Adj i j → g.β i j = g.β j i ∧ 0 ≤ g.β i j ∧ g.β i j ≤ 1
+def Forest.CountInput.effective : (g : Forest.CountInput) → Fin g.n → ℚ :=
+fun g i => ∑ j ∈ Forest.nbr g.graph i, (1 - g.β i j)
+def Forest.CountInput.valid : Forest.CountInput → Prop :=
+fun g => g.factors ∧ ∀ (i : Fin g.n), g.effective i ≤ ↑(g.L i).card
+def Forest.CountInput.N : Forest.CountInput → ℕ :=
+fun g => g.n + g.activeEdges.card + g.Q + 2
+def Forest.CountInput.sharpLimit : ℝ → Forest.CountInput → ℚ → ℚ → ℕ → Prop :=
+fun C s η δ b => ↑b ≤ C * ↑s.N ^ 9 * (↑η)⁻¹ ^ 4 * Real.log (↑s.N / ↑η) ^ 3 * (1 + Real.log (1 / ↑δ))
+def Forest.Estimator114 : Prop :=
+Forest.zeroTest Forest.CountInput.problem Forest.CountInput.valid ∧
+  ∃ M B C,
+    0 < C ∧
+      ∀ (g : Forest.CountInput),
+        g.valid →
+          ∀ (η δ : ℚ),
+            Forest.unitError η →
+              Forest.unitError δ →
+                have s := { g := g, η := η, δ := δ };
+                have w := Forest.randInput g.word η δ;
+                have t := B.atSize (List.length w + ⌈1 / η⌉₊ + Forest.precision δ);
+                s.tapeLength ≤ t ∧
+                  Forest.CountInput.sharpLimit C g η δ s.tapeLength ∧
+                    (∀ (u : Forest.Bit.Tape s.tapeLength),
+                        M.run t w (List.ofFn u) = Option.some (Forest.Bit.rat (s.output (List.ofFn u)))) ∧
+                      Forest.estimate M w g.Z η δ t s.tapeLength Bool.true
+def Forest.SharpCount : Prop :=
+Forest.zeroTest Forest.CountInput.problem Forest.CountInput.valid ∧
+  ∃ C,
+    0 < C ∧
+      Forest.randomizedCount Forest.CountInput.problem Forest.CountInput.valid Bool.true
+        (Forest.CountInput.sharpLimit C)
+structure Forest.PaletteInput : Type
+number of parameters: 0
+parents:
+  Forest.PaletteInput.toNetwork : Forest.Network
+fields:
+  Forest.Network.n : ℕ
+  Forest.Network.graph : Forest.Graph self.n
+  Forest.PaletteInput.q : ℕ
+constructor:
+  Forest.PaletteInput.mk (toNetwork : Forest.Network) (q : ℕ) : Forest.PaletteInput
+field notation resolution order:
+  Forest.PaletteInput, Forest.Network
+def Forest.ordinary : Forest.Problem Forest.PaletteInput :=
+{ input := fun g => Forest.Bit.frame (Forest.graphWord g.toNetwork) ++ Forest.Bit.nat g.q, vertices := fun g => g.n,
+  Z := fun g => (Forest.potts g.q 0).Z g.toNetwork }
+def Forest.BinaryCount : Prop :=
+have ok := fun g => Forest.degMax g.graph ≤ g.q;
+Forest.zeroTest Forest.ordinary ok ∧ Forest.randomizedCount Forest.ordinary ok Bool.true fun x x_1 x_2 x_3 => True
+def Forest.NonlinearGeneral : Prop :=
+∀ (n q : ℕ) (A : Forest.ListModel n q),
+  A.valid →
+    ∀ (U : Forest.Readings n q),
+      U.admissible A →
+        ∀ (J : Finset (Fin U.m)),
+          (∀ j ∈ J, (U.S j).card = 1) →
+            ∀ (Φ : U.Values J → ℝ), U.separateLip A J Φ → Forest.var A.weight (U.replace J Φ) ≤ U.cost A
+def Forest.NonlinearProduct : Prop :=
+∀ (n q : ℕ) (A : Forest.ListModel n q),
+  A.valid →
+    ∀ (S : Finset (Fin n)),
+      (∀ i ∈ S, A.active i ∧ 0 < A.spare i) →
+        ∀ (g : Fin n → Fin q → ℝ),
+          (∀ i ∈ S, ∀ a ∈ A.palette i, 0 ≤ g i a ∧ g i a ≤ 1) →
+            (Forest.var A.weight fun x => ∏ i ∈ S, g i (x i)) ≤
+              ∑ i ∈ S, A.activity i / A.spare i * Forest.var A.weight fun x => g i (x i)
+def Forest.Nonlinear : Prop :=
+Forest.NonlinearGeneral ∧ Forest.NonlinearProduct
+def Forest.mass : {n q : ℕ} → Forest.Weight n q → ℝ :=
+fun {n q} W => ∑ x, W x
+def Forest.prob : {n q : ℕ} → Forest.Weight n q → Forest.Coloring n q → ℝ :=
+fun {n q} W x => W x / Forest.mass W
+def Forest.pottsWeight : {n : ℕ} → Forest.Graph n → (q : ℕ) → ℝ → Forest.Weight n q :=
+fun {n} G q β x => β ^ Forest.mono G x
+def Forest.pin : {n q : ℕ} → Forest.Weight n q → Finset (Fin n) → Forest.Coloring n q → Forest.Weight n q :=
+fun {n q} W S a x => if Forest.agreeOff S x a then W x else 0
+def Forest.tensorizes : {n q : ℕ} → Forest.Weight n q → Finset (Fin n) → ℝ → Prop :=
+fun {n q} W S C =>
+  ∀ (f : Forest.Weight n q),
+    (∀ (x : Forest.Coloring n q), 0 ≤ f x) → Forest.entropy W f ≤ C * ∑ i ∈ S, Forest.siteEntropy W f i
+def Forest.EntropyRate : Prop :=
+∃ A,
+  0 < A ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        have κ := ε / (1 + ε);
+        have C := Real.exp (A * κ⁻¹ ^ 2 * Real.log (2 / κ));
+        ∀ (n q : ℕ) (G : Forest.Graph n),
+          Forest.degMax G + 2 ≤ q →
+            (1 + ε) * ↑(Forest.degMax G) ≤ ↑q → Forest.tensorizes (Forest.pottsWeight G q 0) Finset.univ C
+def Forest.redraw : {n q : ℕ} → Forest.Weight n q → Finset (Fin n) → Forest.Transition n q :=
+fun {n q} W s x y => if Forest.agreeOff s x y then W y / ∑ z, if Forest.agreeOff s x z then W z else 0 else 0
+def Forest.single : {n q : ℕ} → Forest.Weight n q → Finset (Fin n) → Forest.Transition n q :=
+fun {n q} W S x y => (∑ i ∈ S, Forest.redraw W {i} x y) / ↑S.card
+def Forest.pairStep : {n : ℕ} → Forest.Graph n → (q : ℕ) → ℝ → ℝ → Forest.Transition n q :=
+fun {n} G q β η =>
+  have W := Forest.pottsWeight G q β;
+  fun x y =>
+  (∑ i,
+      have A := Forest.nbr G i;
+      if A.Nonempty then (1 - η) * Forest.redraw W {i} x y + (η * ∑ j ∈ A, Forest.redraw W {i, j} x y) / ↑A.card
+      else Forest.redraw W {i} x y) /
+    ↑n
+def Forest.proposalStep : {n : ℕ} → Forest.Graph n → (q : ℕ) → Forest.Transition n q :=
+fun {n} G q x y =>
+  (∑ i,
+      ∑ a,
+        have z := Function.update x i a;
+        have next := if Forest.mono G z = 0 then z else x;
+        if next = y then 1 else 0) /
+    (↑n * ↑q)
+def Forest.near : {n q : ℕ} → Forest.Weight n q → Forest.Transition n q → ℝ → ℕ → Prop :=
+fun {n q} W K δ t => ∀ (x : Forest.Coloring n q), 0 < W x → (∑ y, |Forest.steps K t x y - Forest.prob W y|) / 2 ≤ δ
+def Forest.firstTime : {n q : ℕ} → Forest.Weight n q → Forest.Transition n q → ℝ → ℕ → Prop :=
+fun {n q} W K δ t => IsLeast {s | Forest.near W K δ s} t
+def Forest.mixesBy : {n q : ℕ} → Forest.Weight n q → Forest.Transition n q → ℝ → ℝ → Prop :=
+fun {n q} W K δ R => ∃ t, Forest.firstTime W K δ t ∧ ↑t ≤ R
+def Forest.needsTime : {n q : ℕ} → Forest.Weight n q → Forest.Transition n q → ℝ → ℝ → Prop :=
+fun {n q} W K δ R => ∀ (t : ℕ), Forest.near W K δ t → R ≤ ↑t
+def Forest.legalBlocks : {n : ℕ} → Forest.Graph n → Forest.BlockLaw n → Prop :=
+fun {n} G b =>
+  (∀ (s : Finset (Fin n)), 0 ≤ b s) ∧
+    ∑ s, b s = 1 ∧
+      (∀ (s : Finset (Fin n)), 0 < b s → (∃ i, s = {i}) ∨ ∃ i j, G.Adj i j ∧ s = {i, j}) ∧
+        ∀ (i : Fin n), (∑ s, if i ∈ s then b s else 0) ≤ 2 / ↑n
+def Forest.blockStep : {n q : ℕ} → Forest.Weight n q → Forest.BlockLaw n → Forest.Transition n q :=
+fun {n q} W b x y => ∑ s, b s * Forest.redraw W s x y
+def Forest.GraphwiseLower : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ c n₀,
+      0 < c ∧
+        ∀ (n q : ℕ),
+          n₀ ≤ n →
+            1 ≤ n →
+              ∀ (G : Forest.Graph n) (δ : ℝ),
+                0 < δ →
+                  δ ≤ 1 / 4 →
+                    have R := c * Forest.nlog n δ;
+                    (Forest.degMax G + 2 ≤ q ∧ (1 + ε) * ↑(Forest.degMax G) ≤ ↑q →
+                        Forest.needsTime (Forest.pottsWeight G q 0) (Forest.proposalStep G q) δ R) ∧
+                      ∀ (β : ℝ),
+                        Forest.surplus ε (Forest.degMax G) q β →
+                          have W := Forest.pottsWeight G q β;
+                          Forest.needsTime W (Forest.single W Finset.univ) δ R ∧
+                            ∀ (b : Forest.BlockLaw n),
+                              Forest.legalBlocks G b → Forest.needsTime W (Forest.blockStep W b) δ R
+def Forest.surplus : ℝ → ℕ → ℕ → ℝ → Prop :=
+fun ε Δ q β => 2 ≤ q ∧ 0 ≤ β ∧ β ≤ 1 ∧ (1 + ε) * (1 - β) * ↑Δ ≤ ↑q
+def Forest.allowed : ℝ → ℕ → ℕ → ℝ → Prop :=
+fun ε Δ q β => Forest.surplus ε Δ q β ∧ ¬(q = Δ + 1 ∧ ε * ↑Δ ≤ 1)
+def Forest.reducible : {n q : ℕ} → Forest.Weight n q → Forest.Transition n q → Prop :=
+fun {n q} W K => ∃ x y, 0 < W x ∧ 0 < W y ∧ ∀ (t : ℕ), Forest.steps K t x y = 0
+def Forest.cliqueUnion : (n : ℕ) → ℕ → Forest.Graph n :=
+fun n Δ =>
+  { Adj := fun i j => i ≠ j ∧ ↑i / (Δ + 1) = ↑j / (Δ + 1) ∧ ↑i / (Δ + 1) < n / (Δ + 1), symm := ⋯, loopless := ⋯ }
+def Forest.rate : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun Δ q β η => if q = Δ + 1 then β + η else 1
+def Forest.J_zero : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∀ (n Δ q : ℕ),
+      Δ < n →
+        ∀ (β η : ℝ),
+          Forest.surplus ε Δ q β →
+            0 ≤ η →
+              η ≤ 1 →
+                Forest.rate Δ q β η = 0 →
+                  have U := Forest.cliqueUnion n Δ;
+                  Forest.reducible (Forest.pottsWeight U q β) (Forest.pairStep U q β η)
+def Forest.J_upper : ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun n Δ q β η δ C =>
+  ∀ (G : Forest.Graph n),
+    Forest.degMax G ≤ Δ →
+      0 < Forest.mass (Forest.pottsWeight G q β) ∧
+        Forest.mixesBy (Forest.pottsWeight G q β) (Forest.pairStep G q β η) δ
+          (C * Forest.nlog n δ / Forest.rate Δ q β η)
+def Forest.J_lower : ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun n Δ q β η δ c =>
+  have U := Forest.cliqueUnion n Δ;
+  Forest.degMax U ≤ Δ ∧
+    ∃ t,
+      Forest.firstTime (Forest.pottsWeight U q β) (Forest.pairStep U q β η) δ t ∧
+        c * Forest.nlog n δ / Forest.rate Δ q β η ≤ ↑t
+def Forest.J_positive : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ c C n₀,
+      0 < c ∧
+        0 < C ∧
+          ∀ (n Δ q : ℕ),
+            n₀ ≤ n →
+              Δ < n →
+                ∀ (β η δ : ℝ),
+                  Forest.surplus ε Δ q β →
+                    0 ≤ η →
+                      η ≤ 1 →
+                        0 < Forest.rate Δ q β η →
+                          0 < δ → δ ≤ 1 / 4 → Forest.J_upper n Δ q β η δ C ∧ Forest.J_lower n Δ q β η δ c
+def Forest.J : Prop :=
+Forest.J_zero ∧ Forest.J_positive
+structure Forest.Perturb (n q : ℕ) : Type
+number of parameters: 2
+fields:
+  Forest.Perturb.m : ℕ
+  Forest.Perturb.scope : Fin self.m → Finset (Fin n)
+  Forest.Perturb.α : Fin self.m → ℝ
+  Forest.Perturb.R : Fin self.m → Forest.Weight n q
+constructor:
+  Forest.Perturb.mk {n q : ℕ} (m : ℕ) (scope : Fin m → Finset (Fin n)) (α : Fin m → ℝ) (R : Fin m → Forest.Weight n q) :
+    Forest.Perturb n q
+def Forest.Perturb.valid : {n q : ℕ} → Forest.Perturb n q → Prop :=
+fun {n q} B =>
+  ∀ (j : Fin B.m),
+    2 ≤ (B.scope j).card ∧
+      0 ≤ B.α j ∧
+        B.α j < 1 ∧
+          (∀ (x : Forest.Coloring n q), 1 - B.α j ≤ B.R j x ∧ B.R j x ≤ 1) ∧
+            ∀ (x y : Forest.Coloring n q), (∀ i ∈ B.scope j, x i = y i) → B.R j x = B.R j y
+def Forest.Perturb.tilt : {n q : ℕ} → Forest.Perturb n q → Forest.Weight n q → Forest.Weight n q :=
+fun {n q} B W x => W x * ∏ j, B.R j x
+def Forest.Perturb.load : {n q : ℕ} → Forest.Perturb n q → Fin n → ℝ :=
+fun {n q} B i => ∑ j, if i ∈ B.scope j then ↑(B.scope j).card * B.α j else 0
+def Forest.pinnedBounds : {n q : ℕ} → Forest.Weight n q → ℝ → Prop :=
+fun {n q} W C =>
+  ∀ (S : Finset (Fin n)) (a : Forest.Coloring n q),
+    S.Nonempty →
+      0 < Forest.mass (Forest.pin W S a) →
+        have p := Forest.pin W S a;
+        Forest.tensorizes p S C ∧
+          ∀ (δ : ℝ), 0 < δ → δ ≤ 1 / 2 → Forest.mixesBy p (Forest.single p S) δ (C * Forest.nlog S.card δ)
+def Forest.RR.Criterion : Prop :=
+∀ (T K b L : ℝ),
+  1 ≤ T →
+    1 ≤ K →
+      0 < b →
+        b ≤ 1 →
+          0 ≤ L →
+            ∃ C,
+              0 < C ∧
+                ∀ (n q : ℕ) (W : Forest.Weight n q) (J : Fin n → Fin n → ℝ),
+                  Forest.RR.Local W J T K b L → Forest.pinnedBounds W C
+def Forest.K : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ C,
+      0 < C ∧
+        ∀ (n q : ℕ),
+          1 ≤ n →
+            ∀ (G : Forest.Graph n) (β : ℝ),
+              Forest.allowed ε (Forest.degMax G) q β →
+                ∀ (B : Forest.Perturb n q),
+                  B.valid →
+                    (∀ (i : Fin n), B.load i ≤ ε / (4 * (1 + ε))) →
+                      have W := B.tilt (Forest.pottsWeight G q β);
+                      0 < Forest.mass W ∧ Forest.pinnedBounds W C
+def Forest.WeightedPerturbations : Prop :=
+∀ (ζ η : ℝ),
+  0 < ζ →
+    0 < η →
+      η < 1 →
+        ∃ C,
+          0 < C ∧
+            ∀ (n q : ℕ),
+              1 ≤ n →
+                ∀ (A : Forest.ListModel n q) (B : Forest.Perturb n q),
+                  A.data →
+                    B.valid →
+                      have d := Forest.robustDegree A B;
+                      have S := InfSet.sInf (Set.range fun i => A.activity i - d i);
+                      have D := SupSet.sSup (Set.range d);
+                      0 < S →
+                        ζ * D ≤ S →
+                          (∀ e ∈ Forest.edges A.G, 1 - A.β e.1 e.2 ≤ (1 - η) * Max.max 1 S) →
+                            0 < Forest.mass (B.tilt A.weight) ∧ Forest.pinnedBounds (B.tilt A.weight) C
+structure Forest.MainText : Prop
+number of parameters: 0
+fields:
+  Forest.MainText.nonlinear : Forest.Nonlinear
+  Forest.MainText.runningTime : Forest.Estimator114
+  Forest.MainText.entropyRate : Forest.EntropyRate
+  Forest.MainText.lower : Forest.GraphwiseLower
+constructor:
+  Forest.MainText.mk (nonlinear : Forest.Nonlinear) (runningTime : Forest.Estimator114)
+    (entropyRate : Forest.EntropyRate) (lower : Forest.GraphwiseLower) : Forest.MainText
+structure Forest.Score.Reports (X Y : Type) [Fintype X] : Type
+number of parameters: 3
+fields:
+  Forest.Score.Reports.w : Y → X → ℝ
+  Forest.Score.Reports.nonneg : ∀ (y : Y) (x : X), 0 ≤ self.w y x
+  Forest.Score.Reports.nonnull : ∀ (y : Y), 0 < ∑ x, self.w y x
+  Forest.Score.Reports.good : Y → Bool
+  Forest.Score.Reports.base : Y
+  Forest.Score.Reports.good_base : self.good self.base = Bool.true
+  Forest.Score.Reports.support : ∀ (x : X), 0 < self.w self.base x
+constructor:
+  Forest.Score.Reports.mk {X Y : Type} [Fintype X] (w : Y → X → ℝ) (nonneg : ∀ (y : Y) (x : X), 0 ≤ w y x)
+    (nonnull : ∀ (y : Y), 0 < ∑ x, w y x) (good : Y → Bool) (base : Y) (good_base : good base = Bool.true)
+    (support : ∀ (x : X), 0 < w base x) : Forest.Score.Reports X Y
+def Forest.Score.Reports.mass : {X Y : Type} → [inst : Fintype X] → Forest.Score.Reports X Y → Y → ℝ :=
+fun {X Y} [Fintype X] R y => ∑ x, R.w y x
+def Forest.Score.Reports.mean : {X Y : Type} → [inst : Fintype X] → Forest.Score.Reports X Y → (X → ℝ) → Y → ℝ :=
+fun {X Y} [Fintype X] R v y => (∑ x, R.w y x * v x) / R.mass y
+def Forest.Score.Reports.H : {X Y : Type} → [inst : Fintype X] → Forest.Score.Reports X Y → (X → ℝ) → Y → X → ℝ :=
+fun {X Y} [Fintype X] R v y x => if R.good y = Bool.true then v x - R.mean v y else 0
+def Forest.Score.Reports.operator : {X Y : Type} →
+  [inst : Fintype X] → [Fintype Y] → Forest.Score.Reports X Y → (X → ℝ) → (X → ℝ) →ₗ[ℝ] X → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] R r =>
+  { toFun := fun v x => r x * v x + ∑ y, R.w y x * R.H v y x, map_add' := ⋯, map_smul' := ⋯ }
+def Forest.Score.Reports.rhs : {X Y : Type} →
+  [inst : Fintype X] → [Fintype Y] → Forest.Score.Reports X Y → (Y → ℝ) → X → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] R d x => ∑ y, R.w y x * d y
+def Forest.Score.Reports.average : {X Y : Type} →
+  [inst : Fintype X] → [Fintype Y] → Forest.Score.Reports X Y → (X → ℝ) → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] R g => (∑ y, ∑ x, R.w y x * g x) / ∑ y, R.mass y
+def Forest.Score.Reports.diff : {X Y : Type} →
+  [inst : Fintype X] → [Fintype Y] → Forest.Score.Reports X Y → (X → ℝ) → Y → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] R g y => R.mean g y - R.average g
+structure Forest.LastStep.Marks : Type
+number of parameters: 0
+fields:
+  Forest.LastStep.Marks.count : ℕ
+  Forest.LastStep.Marks.weight : Fin self.count → ℝ
+  Forest.LastStep.Marks.nonneg : ∀ (i : Fin self.count), 0 ≤ self.weight i
+  Forest.LastStep.Marks.size : Fin self.count → ℕ
+  Forest.LastStep.Marks.inside : Fin self.count → ℕ
+constructor:
+  Forest.LastStep.Marks.mk (count : ℕ) (weight : Fin count → ℝ) (nonneg : ∀ (i : Fin count), 0 ≤ weight i)
+    (size inside : Fin count → ℕ) : Forest.LastStep.Marks
+def Forest.LastStep.Marks.mass : Forest.LastStep.Marks → ℝ :=
+fun a => ∑ i, a.weight i
+def Forest.LastStep.Marks.first : Forest.LastStep.Marks → ℝ :=
+fun a => ∑ i, a.weight i * ↑(a.size i)
+def Forest.LastStep.Marks.localFirst : Forest.LastStep.Marks → ℝ :=
+fun a => ∑ i, a.weight i * ↑(a.inside i)
+def Forest.LastStep.Marks.small : Forest.LastStep.Marks → ℕ → ℝ :=
+fun a m => ∑ i, if a.size i ≤ m then a.weight i else 0
+def Forest.LastStep.negligible : (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun n x => ∀ (p : ℕ), ∀ᶠ (j : ℕ) in Filter.atTop, |x j| * ↑(n j) ^ p ≤ 1
+Forest.Solutions.nonlinear_general : Forest.NonlinearGeneral
+Forest.Solutions.nonlinear_product : Forest.NonlinearProduct
+Forest.Solutions.nonlinear : Forest.Nonlinear
+Forest.Est.estimator_correct (s : Forest.Estimator.Setup) (hvalid : s.g.valid) (hη0 : 0 < s.η) (hη1 : s.η < 1)
+  (hδ0 : 0 < s.δ) (hδ1 : s.δ < 1) : 1 - ↑s.δ ≤ Forest.Bit.chance fun u => |s.output (List.ofFn u) - s.g.Z| ≤ s.η * s.g.Z
+Forest.Solutions.estimator : Forest.Estimator114
+Forest.Solutions.sharp : Forest.SharpCount
+Forest.Solutions.binary : Forest.BinaryCount
+Forest.estimate_pad {M : Forest.Bit.Program} {input : Forest.Bit.Bits} {z ε δ : ℚ} {fuel b k : ℕ} {exactZeros : Bool}
+  (hb : b ≤ k) (h : Forest.estimate M input z ε δ fuel b exactZeros) : Forest.estimate M input z ε δ fuel k exactZeros
+Forest.ordinary_card (n : ℕ) (G : SimpleGraph (Fin n)) (q : ℕ) :
+  Forest.ordinary.Z { n := n, graph := G, q := q } = ↑{x | ∀ (i j : Fin n), G.Adj i j → x i ≠ x j}.card
+Forest.Solutions.theoremC :
+  ∃ D M B₀ B,
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (q : ℕ),
+      G.maxDegree ≤ q →
+        have z := ↑{x | ∀ (i j : Fin n), G.Adj i j → x i ≠ x j}.card;
+        have w := Forest.Bit.frame (Forest.Bit.graph G) ++ Forest.Bit.nat q;
+        D.run (B₀.atSize (List.length w)) w = Option.some [Decidable.decide (z = 0)] ∧
+          ∀ (ε δ : ℚ),
+            0 < ε →
+              ε < 1 →
+                0 < δ →
+                  δ < 1 →
+                    have u := Forest.randInput w ε δ;
+                    have t := B.atSize (List.length u + ⌈1 / ε⌉₊ + ⌈Real.log (1 / ↑δ)⌉₊);
+                    (∀ (a : Forest.Bit.Tape t),
+                        ∃ y, M.run t u (List.ofFn a) = Option.some (Forest.Bit.rat y) ∧ 0 ≤ y ∧ (y = 0 ↔ z = 0)) ∧
+                      1 - ↑δ ≤
+                        Forest.Bit.chance fun a =>
+                          ∃ y, M.run t u (List.ofFn a) = Option.some (Forest.Bit.rat y) ∧ |y - z| ≤ ε * z
+Forest.Solutions.entropyRate : Forest.EntropyRate
+Forest.Solutions.lower : Forest.GraphwiseLower
+Forest.Solutions.j_zero : Forest.J_zero
+Forest.Solutions.j_positive : Forest.J_positive
+Forest.Solutions.j : Forest.J
+Forest.RR.criterion : Forest.RR.Criterion
+Forest.Solutions.c1 : Forest.WeightedPerturbations
+Forest.Solutions.k : Forest.K
+Forest.Solutions.mainText : Forest.MainText
+Forest.Score.Reports.energy {X Y : Type} [Fintype X] [Fintype Y] (R : Forest.Score.Reports X Y) (r v : X → ℝ) :
+  ∑ x, (R.operator r) v x * v x = ∑ x, r x * v x ^ 2 + ∑ y, ∑ x, R.w y x * R.H v y x ^ 2
+Forest.Score.Reports.score_equation {X Y : Type} [Fintype X] [Fintype Y] (R : Forest.Score.Reports X Y) (ρ : X → ℝ)
+  (hρ : ∀ (x : X), 0 < ρ x) (m : Y → X → ℝ) (hw : ∀ (y : Y) (x : X), R.w y x = ρ x * m y x) (r : X → ℝ)
+  (hr : ∀ (x : X), 0 ≤ r x) (g : X → ℝ) (hrg : ∀ (x : X), r x * g x = 0) :
+  ∃ v,
+    (∀ (x : X), r x * v x + ∑ y, m y x * (R.H v y x - R.diff g y) = 0) ∧
+      (∑ y, ∑ x, R.w y x * g x * R.H v y x) / ∑ y, R.mass y = (∑ y, R.mass y * R.diff g y ^ 2) / ∑ y, R.mass y
+Forest.LastStep.Marks.obstruction (a : Forest.LastStep.Marks) (m : ℕ) {K C e d : ℝ} (hK : 0 < K)
+  (pair : a.first ≤ K * a.localFirst + e) (loc : a.localFirst ≤ 1 / (2 * K) * a.first + C * a.mass + d) :
+  (↑m - 2 * K * C) * a.mass ≤ ↑m * a.small m + 2 * (e + K * d)
+Forest.LastStep.no_slow_sequence (a : ℕ → Forest.LastStep.Marks) (n : ℕ → ℕ)
+  (hn : Filter.Tendsto n Filter.atTop Filter.atTop) (p : ℕ)
+  (mass : ∀ᶠ (j : ℕ) in Filter.atTop, 1 ≤ (a j).mass * ↑(n j) ^ p)
+  (small : ∀ (m : ℕ), Forest.LastStep.negligible n fun j => (a j).small m) {K C : ℝ} (hK : 0 < K) {e d : ℕ → ℝ}
+  (he : Forest.LastStep.negligible n e) (hd : Forest.LastStep.negligible n d)
+  (pair : ∀ᶠ (j : ℕ) in Filter.atTop, (a j).first ≤ K * (a j).localFirst + e j)
+  (loc : ∀ᶠ (j : ℕ) in Filter.atTop, (a j).localFirst ≤ 1 / (2 * K) * (a j).first + C * (a j).mass + d j) : False

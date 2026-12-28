@@ -26,7 +26,7 @@ The seven links in the second column open [Claims.lean](Claims.lean). Each state
 
 | Scope | Recorded evidence |
 | --- | --- |
-| Five original libraries | [Clean build](logs/build.log) of all [1,105 modules](inputs/library.tsv), with cached third-party dependencies. [1,151 tracked files](inputs/sources.sha256) matched the audited snapshot. |
+| Five original libraries | [Clean build](logs/build.log) of all [1,105 modules](inputs/library.tsv), with cached third-party dependencies. The [package manifest](inputs/sources.sha256) covers 1,151 files. |
 | Library statements | [420 axiom reports](logs/axioms.log) from the five package check files. [Seven audit proofs](logs/claims.log) and [39 export roots](logs/targets.log) were also checked. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | Project-wide kernel replay | [24,712 declarations](logs/replay.log), including 18,180 theorems in 1,105 library modules and two audit modules. The replay rechecked 327 repeated proofs under fresh names and excluded 31 generated runtime helpers with checked definitions. It traced 81,787 declarations including dependencies. |
 | Statement comparison | Comparator checks [seven names](inputs/targets.json) against the [formal questions](inputs/Unified.lean.in). Only the questions have placeholders. In the export inventories, `unified` is `question.ndjson` and `unifiedWrong` is `negative.ndjson`. The solution imports no question file. |
@@ -70,5 +70,7 @@ From the repository root, run
 ```sh
 python3 -B proof-checks/verify.py
 ```
+
+The manifest includes two documentation updates since the audit. The [mixing README](../optimal-coloring/README.md) links to the full paper and the [counting README](../zero-spare/README.md) links to the degree-list theorem. All Lean source hashes are unchanged.
 
 This checks the recorded files locally. [Rebuild and replay the proofs](REPRODUCE.md) to perform a fresh verification.

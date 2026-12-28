@@ -8,3 +8,6 @@ __pycache__/
 lean/.lake
 lean/run_logs/
 lean/run_logs_driver.out
+
+# Isolated Lean source builds and replay logs
+.audit-build/
